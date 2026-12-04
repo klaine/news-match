@@ -149,7 +149,10 @@ file in the repo root holds that domain for Pages: keep it.
   `rounds.json` is looked up in the archive, newest month first (`archivedRound`); an id that was
   replaced is found in the latest version's `supersedes`, and the hash is rewritten to that
   version's id. `#link-note` above the first story says it was linked (and when it is from an
-  earlier edition, has changed, or couldn't be found). The address bar carries the hash only while
+  earlier edition, has changed, or couldn't be found). While a story from an earlier edition is
+  on screen, the dateline above the title (`showDate`) shows the day it was first seen and "From
+  the archive" instead of today's date, and so do the saved image and its file name; it goes back
+  to today with the next story. The address bar carries the hash only while
   that story is on screen (`setHash`). The Share link button (`shareLink`) gives the link to the
   story on screen: the share sheet on touch devices, the clipboard elsewhere. `getDoc` fetches
   each archive and analysis file once, for links and the framing panel alike; outlets no longer in

@@ -314,7 +314,7 @@ footer p + p { margin-top: 4px; }
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
   </button>
-  <p class="dateline"><time id="today"></time></p>
+  <p class="dateline"><time id="today"></time><span id="archived" hidden> · From the archive</span></p>
   <h1>News Match</h1>
   <p class="lede">Same story, different newsroom. Connect each article to the outlet that published it: <span class="only-wide">drag a line between the dots, or tap one and then the other.</span><span class="only-narrow">tap an article, then the outlet you think wrote it.</span></p>
   <p class="edition" id="edition"></p>
@@ -449,16 +449,22 @@ function headline(text) {
 
 // ------------------------------------------------------------------ loading
 
-// Today's date above the title, so a screenshot shows when it was played.
-function showToday() {
-  const now = new Date();
+// The date above the title, so a screenshot or saved image shows when the story ran: today, or
+// for a linked story from an earlier edition (it carries the archive's `month`) the day it was
+// first seen, marked "From the archive".
+function showDate(round) {
+  const old = !!(round && round.month && round.first_seen);
+  const d = old ? new Date(round.first_seen) : new Date();
   const pad = (n) => String(n).padStart(2, '0');
-  $('today').dateTime = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-  $('today').textContent = now.toLocaleDateString(undefined, { dateStyle: 'full' });
+  $('today').dateTime = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  $('today').textContent = d.toLocaleDateString(undefined, { dateStyle: 'full' });
+  $('archived').hidden = !old;
 }
+// The dateline as the saved image prints it.
+const datelineText = () => $('today').textContent + ($('archived').hidden ? '' : $('archived').textContent);
 
 async function load() {
-  showToday();
+  showDate();
   try {
     const r = await fetch('rounds.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -599,7 +605,6 @@ function setMode(m) {
 // `first` is a linked story, played first whether or not it was seen before; `note` is shown
 // above the first story.
 function newGame(first, note) {
-  showToday();  // a tab left open overnight
   // The linked story isn't dealt a second time, as itself or as another version of it.
   const urls = new Set(first ? first.articles.map((a) => a.url) : []);
   const rounds = roundsFor(mode).filter((r) => !r.articles.some((a) => urls.has(a.url)));
@@ -627,6 +632,7 @@ function newGame(first, note) {
 
 function startRound() {
   const round = game.rounds[game.idx];
+  showDate(round);  // also catches a tab left open overnight
   const arts = shuffle(round.articles);
   let outs = shuffle(arts.map((a) => a.outlet));
   while (outs.every((o, i) => o === arts[i].outlet)) outs = shuffle(outs);  // never straight across
@@ -1304,7 +1310,7 @@ function renderStory() {
   ctx.font = T.date.font;
   ctx.textBaseline = 'middle';
   ctx.fillStyle = col.muted;
-  ctx.fillText($('today').textContent.toUpperCase(), P, top + 9);
+  ctx.fillText(datelineText().toUpperCase(), P, top + 9);
   spaced(-1.4);
   ctx.font = T.title.font;
   ctx.fillStyle = col.text;
@@ -1676,6 +1682,7 @@ $('share').addEventListener('click', shareLink);
 // ------------------------------------------------------------------ results
 
 function finish() {
+  showDate();
   setHash(null);
   $('game').hidden = true;
   $('end').hidden = false;
