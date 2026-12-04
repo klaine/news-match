@@ -8,8 +8,8 @@ file in the repo root holds that domain for Pages: keep it.
 - `index.html` is the whole game (inline CSS and JS, no build, no dependencies). It loads only
   `rounds.json`, same-origin. Serve locally with `python3 -m http.server` from this folder (it
   can't fetch from `file://`).
-- `404.html` sends any path that doesn't exist to `/` (Pages serves it for every 404, still with
-  status 404). `python3 -m http.server` doesn't use it: open `/404.html` to try it locally.
+- `404.html` sends any path that doesn't exist to `/`, keeping the hash so a story link survives
+  (Pages serves it for every 404, still with status 404). `python3 -m http.server` doesn't use it: open `/404.html` to try it locally.
 - `fetch_news.py` writes `rounds.json`, using only the standard library. Browsers can't read most
   RSS feeds (no CORS), so nothing is fetched from the page. `--debug` prints each group, which is
   how to tune it. It refuses to overwrite `rounds.json` when fewer than `MIN_ROUNDS_TO_WRITE`
@@ -57,7 +57,7 @@ file in the repo root holds that domain for Pages: keep it.
   saved image, label an analysis with the model that made it (`analysedBy`, from the record's
   `model` and `effort`). It loads
   `archive/index.json` and the newest two months' `analysis/` and `archive/` files once, a moment
-  after the page loads, and like the analysis page falls back to an analysis made for an id in the
+  after the page loads (plus the month of a linked story from further back), and like the analysis page falls back to an analysis made for an id in the
   round's `supersedes`.
 - Analysis page: `analysis.html` shows the analyses on their own, for the current edition or any
   archived month. The game links to it only from the framing panel, once a story is over (it
@@ -74,7 +74,8 @@ file in the repo root holds that domain for Pages: keep it.
   - Each card shows every article's headline and summary with the phrases the model quoted
     highlighted (`quoteRanges`, `highlighted`), coloured by the kind of difference (`KINDS`): the
     headline is searched first, then the summary. Outlets carry a `left`/`right` badge from
-    `lean`. The detail lists other readings of the same story (its `supersedes` ids).
+    `lean`. The detail lists other readings of the same story (its `supersedes` ids). "Play this
+    story" opens the game on it (`./#round=<id>`).
   - Overview: median spread; the outlet most often named and for what; standard groups with both
     a left- and a right-leaning outlet against those without (the model isn't told leanings);
     how often a story read again landed in the same band as before (`agreement`); a histogram;
@@ -121,6 +122,17 @@ file in the repo root holds that domain for Pages: keep it.
   `news-match:v1`: `stats` for Standard, `polarStats` for Polarized. Ending a story also marks the
   other mode's round of the same story (one sharing an article) as played, so switching modes
   doesn't replay a story with its answers fresh in mind.
+- Story links: `/#round=<id>` opens the game on that story (`openLink`). It is the first story of
+  a game in the round's own mode (set for the visit, not saved), played even if seen before, and
+  the rest are dealt as usual, minus any round sharing an article with it. An id not in
+  `rounds.json` is looked up in the archive, newest month first (`archivedRound`); an id that was
+  replaced is found in the latest version's `supersedes`, and the hash is rewritten to that
+  version's id. `#link-note` above the first story says it was linked (and when it is from an
+  earlier edition, has changed, or couldn't be found). The address bar carries the hash only while
+  that story is on screen (`setHash`). The Share link button (`shareLink`) gives the link to the
+  story on screen: the share sheet on touch devices, the clipboard elsewhere. `getDoc` fetches
+  each archive and analysis file once, for links and the framing panel alike; outlets no longer in
+  `rounds.json` get their names from `archive/index.json` (`pastOutlets`).
 - Check and Skip both end a story in `endRound(skipped)`. Skip is for browsing: it replaces the
   lines with the right answers in the cards' own colours and names each card's outlet, but scores
   nothing (`game.results` gets `'skip'`, and `cur.skipped` keeps the lines out of green/red). It

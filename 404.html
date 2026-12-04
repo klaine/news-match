@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>News Match · who wrote which?</title>
-<!-- GitHub Pages serves this for every path that doesn't exist: send it to the game. -->
-<script>location.replace('/');</script>
+<!-- GitHub Pages serves this for every path that doesn't exist: send it to the game, keeping
+     a link to one story (#round=<id>). -->
+<script>location.replace('/' + location.hash);</script>
 <meta http-equiv="refresh" content="0; url=/">
 <style>
   :root { color-scheme: light dark; }

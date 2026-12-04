@@ -1017,6 +1017,10 @@ function renderRound(it) {
     jumpToRound();
   });
   tags.append(link);
+  // The game opens on this story (and finds an archived one itself).
+  const play = el('a', 'tag', 'Play this story');
+  play.href = `./#round=${encodeURIComponent(it.id)}`;
+  tags.append(play);
   body.append(meta, el('p', 'topic', it.topics.join(' · ') || 'Group ' + it.id));
   body.append(withMasks(el('p', 'reason'), result.score_reason || ''), tags);
   top.append(score, body);

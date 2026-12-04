@@ -166,6 +166,8 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.05; letter-spa
 .btn:disabled { opacity: .45; cursor: default; }
 .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .status { font-size: 14px; color: var(--muted); }
+.link-note { margin-bottom: 12px; padding: 9px 12px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 8px 8px 0; font-size: 14px; color: var(--muted); }
+.link-note b { color: var(--text); }
 .status b { color: var(--text); }
 
 /* The AI framing analysis of the story, shown once it is checked or skipped. */
@@ -327,6 +329,7 @@ footer p + p { margin-top: 4px; }
   <p class="message" id="message">Loading today's stories…</p>
 
   <section id="game" hidden aria-labelledby="round-label">
+    <p class="link-note" id="link-note" hidden></p>
     <div class="bar">
       <span id="round-label">Story <b id="round-no">1</b> of <b id="round-count">8</b></span>
       <span>Matched <b id="score">0</b> of <b id="score-total">0</b></span>
@@ -343,6 +346,7 @@ footer p + p { margin-top: 4px; }
       <button class="btn" id="clear"><span class="only-wide">Clear lines</span><span class="only-narrow">Clear picks</span></button>
       <button class="btn" id="skip" title="Show who wrote what, without scoring this story">Skip</button>
       <button class="btn" id="save" title="Save this story as a JPEG image">Save image</button>
+      <button class="btn" id="share" title="A link that opens the game on this story">Share link</button>
       <span class="status" id="status" aria-live="polite"></span>
     </div>
     <section class="framing" id="framing" aria-label="Framing analysis" hidden></section>
@@ -424,7 +428,9 @@ $('theme').addEventListener('click', () => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeButton);
 themeButton();
 
-const outletName = (id) => (data.outlets[id] && data.outlets[id].name) || id;
+// archive/index.json names every outlet ever archived, for a linked story from one since dropped.
+let pastOutlets = {};
+const outletName = (id) => ((data.outlets[id] || pastOutlets[id] || {}).name) || id;
 
 // Outlet names in titles and summaries arrive as "[outlet]"; render them as a chip.
 function setMasked(node, text) {
@@ -470,7 +476,6 @@ async function load() {
   const outlets = Object.keys(data.outlets).length;
   $('edition').textContent = `${data.rounds.length} stories from ${outlets} outlets · updated ` +
     when.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  $('message').hidden = true;
   const polar = roundsFor('polar').length > 0;
   $('mode-polar').disabled = !polar;
   $('mode-polar').title = polar ? '' : 'No polarized stories in this edition yet.';
@@ -478,9 +483,95 @@ async function load() {
   $('modes').hidden = false;
   $('mode-note').hidden = false;
   renderModes();
-  newGame();
-  setTimeout(loadAnalyses, 1500);  // ready by the first Check
+  const id = linkedId();
+  if (id) {
+    $('message').textContent = 'Finding the linked story…';
+    await openLink(id);
+  } else {
+    newGame();
+  }
+  $('message').hidden = true;
+  setTimeout(() => loadAnalyses(), 1500);  // ready by the first Check
 }
+
+// ------------------------------------------------------------------ a link to one story
+
+// `#round=<id>` (the form analysis.html uses too) opens the game on that story: it is the first
+// story of a game in its mode, and the rest are dealt as usual. The address bar carries it only
+// while that story is on screen, so a reload stays on it and a later story never has a stale link.
+const linkedId = () => new URLSearchParams(location.hash.slice(1)).get('round');
+const storyUrl = (id) => `${location.origin}${location.pathname}#round=${encodeURIComponent(id)}`;
+function setHash(id) {
+  if ((linkedId() || null) === id) return;
+  history.replaceState(null, '', id ? `#round=${encodeURIComponent(id)}` : location.pathname + location.search);
+}
+
+// Each archive and analysis file is fetched once, whoever asks.
+const docs = new Map();
+function getDoc(url) {
+  if (!docs.has(url)) {
+    docs.set(url, (async () => {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+      return r.json();
+    })());
+  }
+  return docs.get(url);
+}
+async function archiveIndex() {
+  const index = await getDoc('archive/index.json');
+  pastOutlets = index.outlets || {};
+  return index;
+}
+
+// A story that has left the page is in the archive, newest months first. Its entry is replaced
+// when its articles change, so an older id is found in the `supersedes` of the latest version.
+async function archivedRound(id) {
+  const months = ((await archiveIndex()).months || []).slice().sort().reverse();
+  for (const month of months) {
+    const rounds = (await getDoc(`archive/${month}.json`).catch(() => ({}))).rounds || {};
+    if (rounds[id]) return { round: rounds[id], month, updated: false };
+    const later = Object.values(rounds).find((r) => (r.supersedes || []).includes(id));
+    if (later) return { round: later, month, updated: true };
+  }
+  return null;
+}
+
+let linkRun = 0;
+async function openLink(id) {
+  const run = ++linkRun;
+  let kind = ['all', 'polar'].find((m) => roundsFor(m).some((r) => r.id === id));
+  let round = kind && roundsFor(kind).find((r) => r.id === id);
+  let note = '';
+  if (!round) {
+    const hit = await archivedRound(id).catch((err) => { console.warn(err); return null; });
+    if (run !== linkRun) return;  // another link was opened meanwhile
+    if (hit) {
+      kind = hit.round.kind === 'polar' ? 'polar' : 'all';
+      // `month` tells showFraming which analysis file to load for it.
+      round = roundsFor(kind).find((r) => r.id === hit.round.id) || { ...hit.round, month: hit.month };
+      if (round.month) {
+        const seen = new Date(round.first_seen).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+        note = ` It is from an earlier edition, first seen on ${seen}.`;
+      }
+      if (hit.updated) note += ' Its articles have changed since the link was made.';
+    }
+  }
+  if (!round) {
+    setHash(null);
+    newGame(null, [el('b', '', 'That link’s story couldn’t be found.'), ' Here are today’s stories instead.']);
+    return;
+  }
+  mode = kind;  // for this visit: the saved mode is the player's own choice
+  renderModes();
+  setHash(round.id);
+  newGame(round, [el('b', '', 'You opened a link to this story.'), note, ' Today’s stories follow it.']);
+}
+
+window.addEventListener('hashchange', () => {
+  const id = linkedId();
+  if (data && data.rounds && data.rounds.length && id && !(cur && cur.round.id === id && !$('game').hidden)) openLink(id);
+});
 
 // The stories each mode plays. rounds.json has no polarized list in editions made before it.
 function roundsFor(m) {
@@ -505,15 +596,22 @@ function setMode(m) {
   newGame();  // switching starts a new game
 }
 
-function newGame() {
+// `first` is a linked story, played first whether or not it was seen before; `note` is shown
+// above the first story.
+function newGame(first, note) {
   showToday();  // a tab left open overnight
-  const rounds = roundsFor(mode);
+  // The linked story isn't dealt a second time, as itself or as another version of it.
+  const urls = new Set(first ? first.articles.map((a) => a.url) : []);
+  const rounds = roundsFor(mode).filter((r) => !r.articles.some((a) => urls.has(a.url)));
   const seen = new Set(readStore().seen || []);
   const fresh = rounds.filter((r) => !seen.has(r.id));
   const old = shuffle(rounds.filter((r) => seen.has(r.id)));
+  const n = PER_GAME - (first ? 1 : 0);
+  const rest = shuffle(fresh.slice(0, n).concat(old).slice(0, n));
   game = {
     mode,
-    rounds: shuffle(fresh.slice(0, PER_GAME).concat(old).slice(0, PER_GAME)),
+    rounds: first ? [first, ...rest] : rest,
+    linked: !!first, note,
     idx: 0, matched: 0, total: 0, byOutlet: {}, results: [],
     played: [],  // per round: its articles, each with the outlet the player picked as `guess`
   };
@@ -575,6 +673,9 @@ function startRound() {
   $('skip').hidden = false;
   $('next').hidden = true;
   $('framing').hidden = true;
+  $('link-note').hidden = !(game.note && game.idx === 0);
+  $('link-note').replaceChildren(...(game.note || []));
+  setHash(game.linked && game.idx === 0 ? round.id : null);
   renderDots();
   update();
   window.scrollTo({ top: Math.min(window.scrollY, $('game').offsetTop - 12) });
@@ -880,30 +981,33 @@ const toTen = (rec) => {
 };
 
 // A story on the page was first seen this month or, around a month's start, the one before, so
-// only the newest two months of the archive are loaded. The archive gives each round's
-// `supersedes`, for a round whose analysis was made for an earlier version of the story.
-let framingData = null;
-function loadAnalyses() {
-  framingData ||= (async () => {
-    const get = async (url) => {
-      const r = await fetch(url, { cache: 'no-cache' });
-      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-      return r.json();
-    };
-    const months = ((await get('archive/index.json')).months || []).slice().sort().slice(-2);
-    const docs = await Promise.all(months.map((m) => Promise.all([
-      get(`analysis/${m}.json`).catch(() => ({ analyses: {} })),
-      get(`archive/${m}.json`).catch(() => ({ rounds: {} })),
-    ])));
-    const analyses = {};
-    const supersedes = {};
-    for (const [an, ar] of docs) {
-      Object.assign(analyses, an.analyses);
+// only the newest two months of the archive are loaded, plus `extra`: the month of a linked
+// story from further back. The archive gives each round's `supersedes`, for a round whose
+// analysis was made for an earlier version of the story.
+const framingData = { analyses: {}, supersedes: {} };
+const framingMonths = new Map();
+function loadMonth(m) {
+  if (!framingMonths.has(m)) {
+    framingMonths.set(m, (async () => {
+      const [an, ar] = await Promise.all([
+        getDoc(`analysis/${m}.json`).catch(() => ({})),
+        getDoc(`archive/${m}.json`).catch(() => ({})),
+      ]);
       Object.values(an.analyses || {}).forEach(toTen);
-      for (const [id, r] of Object.entries(ar.rounds || {})) supersedes[id] = r.supersedes || [];
-    }
-    return { analyses, supersedes };
-  })().catch((err) => { console.warn(err); return { analyses: {}, supersedes: {} }; });
+      Object.assign(framingData.analyses, an.analyses);
+      for (const [id, r] of Object.entries(ar.rounds || {})) framingData.supersedes[id] = r.supersedes || [];
+    })());
+  }
+  return framingMonths.get(m);
+}
+async function loadAnalyses(extra) {
+  try {
+    const months = ((await archiveIndex()).months || []).slice().sort().slice(-2);
+    if (typeof extra === 'string' && !months.includes(extra)) months.push(extra);
+    await Promise.all(months.map(loadMonth));
+  } catch (err) {
+    console.warn(err);
+  }
   return framingData;
 }
 
@@ -918,7 +1022,7 @@ function analysisFor(round, fd) {
 function outletIdFor(label) {
   const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   const key = norm(label);
-  return Object.keys(data.outlets).find((o) => norm(o) === key || norm(outletName(o)) === key);
+  return Object.keys({ ...pastOutlets, ...data.outlets }).find((o) => norm(o) === key || norm(outletName(o)) === key);
 }
 function labelOutlet(label) {
   const id = outletIdFor(label);
@@ -943,7 +1047,7 @@ async function showFraming(round) {
   box.className = 'framing empty';
   box.replaceChildren(el('p', '', 'Loading the framing analysis…'));
   box.hidden = false;
-  const fd = await loadAnalyses();
+  const fd = await loadAnalyses(round.month);
   if (!cur || cur.round !== round || !cur.checked) return;  // moved on meanwhile
   const found = analysisFor(round, fd);
   if (!found) {
@@ -1546,9 +1650,33 @@ async function saveImage() {
 
 $('save').addEventListener('click', saveImage);
 
+// A link to the story on screen. Touch devices get the share sheet, others the clipboard.
+async function shareLink() {
+  if (!cur) return;
+  const url = storyUrl(cur.round.id);
+  if (coarse.matches && navigator.share) {
+    try {
+      await navigator.share({ title: document.title, url });
+      return;
+    } catch (err) {
+      if (err.name === 'AbortError') return;  // closed the share sheet
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    $('share').textContent = 'Link copied';
+    setTimeout(() => { $('share').textContent = 'Share link'; }, 2000);
+  } catch {
+    window.prompt('Link to this story:', url);  // no clipboard access (not https, or refused)
+  }
+}
+
+$('share').addEventListener('click', shareLink);
+
 // ------------------------------------------------------------------ results
 
 function finish() {
+  setHash(null);
   $('game').hidden = true;
   $('end').hidden = false;
   const pct = game.total ? Math.round((100 * game.matched) / game.total) : 0;
@@ -1640,8 +1768,8 @@ function renderRecap() {
   });
 }
 
-$('again').addEventListener('click', newGame);
-$('again-bottom').addEventListener('click', newGame);
+$('again').addEventListener('click', () => newGame());
+$('again-bottom').addEventListener('click', () => newGame());
 $('mode-all').addEventListener('click', () => setMode('all'));
 $('mode-polar').addEventListener('click', () => setMode('polar'));
 
