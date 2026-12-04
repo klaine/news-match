@@ -8,6 +8,9 @@ file in the repo root holds that domain for Pages: keep it.
 - `index.html` is the whole game (inline CSS and JS, no build, no dependencies). It loads only
   `rounds.json`, same-origin. Serve locally with `python3 -m http.server` from this folder (it
   can't fetch from `file://`).
+- Navigation: every page starts with the same row (`.nav`, copied into each file): Play (with the
+  logo mark), Archive, Analysis, the current one marked `aria-current="page"` and underlined in
+  the accent colour, and the light/dark button at the end. Change it in all three files.
 - `404.html` sends any path that doesn't exist to `/`, keeping the hash so a story link survives
   (Pages serves it for every 404, still with status 404). `python3 -m http.server` doesn't use it: open `/404.html` to try it locally.
 - `fetch_news.py` writes `rounds.json`, using only the standard library. Browsers can't read most
@@ -60,8 +63,9 @@ file in the repo root holds that domain for Pages: keep it.
   after the page loads (plus the month of a linked story from further back), and like the analysis page falls back to an analysis made for an id in the
   round's `supersedes`.
 - Analysis page: `analysis.html` shows the analyses on their own, for the current edition or any
-  archived month. The game links to it only from the framing panel, once a story is over (it
-  names the outlets). It reads `rounds.json`, `archive/index.json` (the months, and every
+  archived month. It names the outlets, so the game's own links to a story's analysis are only in
+  the framing panel, once that story is over; the Analysis tab in the navigation is always there,
+  and its tooltip says it gives the answers away. It reads `rounds.json`, `archive/index.json` (the months, and every
   outlet's name and `lean`, written by `write_archive`), `archive/YYYY-MM.json` and
   `analysis/YYYY-MM.json`. A round with no analysis of its own shows the one made for an id in
   its `supersedes`, tagged "earlier version analysed". Any `[outlet]` in the model's text is
@@ -86,8 +90,7 @@ file in the repo root holds that domain for Pages: keep it.
     (`pairStats`); and the median by day, or by week when the view spans more than three weeks
     (`trendBuckets`).
 - Archive page: `search.html` searches and browses every archived story, newest first under day
-  headings, `PAGE` (30) at a time. The game links to it from its footer: unlike the analysis page
-  it names no outlet unless asked. It reads `rounds.json` (for "On the page now"),
+  headings, `PAGE` (30) at a time. Unlike the analysis page it names no outlet unless asked. It reads `rounds.json` (for "On the page now"),
   `archive/index.json` and every `archive/YYYY-MM.json`, newest month first, drawing again as
   each arrives; it never loads `analysis/`.
   - A story (`buildStories`) is a standard round plus any polarized pair sharing an article with
@@ -108,7 +111,7 @@ file in the repo root holds that domain for Pages: keep it.
   `[outlet]` mask keeps its spelling so it still renders as a chip.
 - Light and dark: both pages key their dark colours on `data-theme` on the root, set by a small
   script in `<head>` before the first paint from `theme` in the store (shared by both pages) or,
-  unset, the system setting. The round sun/moon button in the header corner (`#theme`) flips it
+  unset, the system setting. The round sun/moon button at the end of the navigation row (`#theme`) flips it
   and saves it. There is no `prefers-color-scheme` block in the CSS: the script is the one place
   that decides.
 - Outlets and their feeds are the `OUTLETS` list. Column 4 holds names masked as `[outlet]` in every
