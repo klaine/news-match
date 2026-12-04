@@ -166,6 +166,14 @@ td.kinds { font-size: 12.5px; color: var(--muted); }
 .tag { padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-weight: 600; text-decoration: none; }
 .tag.live { background: var(--accent); color: #fff; }
 a.tag:hover { color: var(--text); }
+/* The links under a card's tags: to the story's rounds in the game, and to the archive page. */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
+.btn { display: inline-block; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn.primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+.btn.quiet { border-color: transparent; background: none; padding-left: 4px; padding-right: 4px; color: var(--muted); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.btn.quiet:hover { color: var(--text); border-color: transparent; }
 .articles { list-style: none; padding: 0 18px 14px; display: grid; gap: 10px; font-size: 14px; }
 .articles li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
 @media (max-width: 560px) { .articles li { grid-template-columns: 1fr; gap: 2px; } }
@@ -514,6 +522,16 @@ async function load() {
       ].filter(Boolean).join('\n').toLowerCase();
       state.rounds.push(it);
     }
+  }
+
+  // A story's standard round and its polarized pair are two archive entries that share an
+  // article: each card links to the other one's round in the game.
+  const stdByUrl = new Map();
+  for (const it of state.rounds) if (!it.polar) for (const a of it.entry.articles) stdByUrl.set(a.url, it);
+  for (const it of state.rounds) {
+    if (!it.polar) continue;
+    const std = it.entry.articles.map((a) => stdByUrl.get(a.url)).find(Boolean);
+    if (std) { it.other = std; std.other ||= it; }
   }
 
   readHash();
@@ -1008,7 +1026,21 @@ function renderRound(it) {
   if (it.earlier) tags.append(el('span', 'tag', 'earlier version analysed'));
   const by = analysedBy(it.rec);
   if (by) tags.append(el('span', 'tag', by));
-  const link = el('a', 'tag', 'Link to this story');
+  // Links to the story's rounds in the game (which finds an archived one itself), as on the
+  // archive page, then to its place there and to this card.
+  const playHref = (id) => `./#round=${encodeURIComponent(id)}`;
+  const acts = el('div', 'acts');
+  const play = el('a', 'btn primary', it.polar ? 'Play this pair' : 'Play this story');
+  play.href = playHref(it.id);
+  acts.append(play);
+  if (it.other) {
+    const alt = el('a', 'btn', it.other.polar ? 'Play its polarized pair' : 'Play the standard round');
+    alt.href = playHref(it.other.id);
+    acts.append(alt);
+  }
+  const inArchive = el('a', 'btn quiet', 'Find in the archive');
+  inArchive.href = `search.html#round=${encodeURIComponent(it.id)}`;
+  const link = el('a', 'btn quiet', 'Link to this analysis');
   link.href = hashFor({ round: it.id });
   link.addEventListener('click', (e) => {
     e.preventDefault();
@@ -1017,13 +1049,9 @@ function renderRound(it) {
     writeHash();
     jumpToRound();
   });
-  tags.append(link);
-  // The game opens on this story (and finds an archived one itself).
-  const play = el('a', 'tag', 'Play this story');
-  play.href = `./#round=${encodeURIComponent(it.id)}`;
-  tags.append(play);
+  acts.append(inArchive, link);
   body.append(meta, el('p', 'topic', it.topics.join(' · ') || 'Group ' + it.id));
-  body.append(withMasks(el('p', 'reason'), result.score_reason || ''), tags);
+  body.append(withMasks(el('p', 'reason'), result.score_reason || ''), tags, acts);
   top.append(score, body);
 
   // The texts the model read, with its quotes marked: a quote is looked for in its outlet's

@@ -75,8 +75,10 @@ file in the repo root holds that domain for Pages: keep it.
   - Each card shows every article's headline and summary with the phrases the model quoted
     highlighted (`quoteRanges`, `highlighted`), coloured by the kind of difference (`KINDS`): the
     headline is searched first, then the summary. Outlets carry a `left`/`right` badge from
-    `lean`. The detail lists other readings of the same story (its `supersedes` ids). "Play this
-    story" opens the game on it (`./#round=<id>`).
+    `lean`. The detail lists other readings of the same story (its `supersedes` ids). Under the
+    tags, a row of links (`.acts`, as on the archive page): "Play this story" or "Play this pair"
+    (`./#round=<id>`), the story's other round (`it.other`: the pair or standard round sharing
+    an article), "Find in the archive" (`search.html#round=<id>`) and a link to the card itself.
   - Overview: median spread; the outlet most often named and for what; standard groups with both
     a left- and a right-leaning outlet against those without (the model isn't told leanings);
     how often a story read again landed in the same band as before (`agreement`); a histogram;
@@ -100,7 +102,7 @@ file in the repo root holds that domain for Pages: keep it.
   - Filters: month, kind of round, outlet, and one topic word (chips for the commonest in the
     results). Outlets (off by default) names each article's outlet and makes the headline a link
     to the original, whose address would otherwise name it. The whole state is in the URL hash
-    (`readHash`, `writeHash`), and `#round=<id>` scrolls to that story.
+    (`readHash`, `writeHash`), and `#round=<id>` scrolls to that story and outlines it.
 - Headlines are shown in capitals everywhere (cards, results, saved image, archive page), through `headline()`,
   because some outlets capitalise every word of a title and that alone would give them away. The
   `[outlet]` mask keeps its spelling so it still renders as a chip.

@@ -493,8 +493,8 @@ function render() {
   renderTopics(found, tests);
 
   // A link to one story (#round=<id>): make sure the page drawn reaches it.
-  const target = state.round && !state.jumped ? found.findIndex((s) => s.ids.has(state.round)) : -1;
-  if (target >= state.shown) state.shown = Math.ceil((target + 1) / PAGE) * PAGE;
+  const target = state.round ? found.findIndex((s) => s.ids.has(state.round)) : -1;
+  if (!state.jumped && target >= state.shown) state.shown = Math.ceil((target + 1) / PAGE) * PAGE;
 
   const box = $('results');
   box.textContent = '';
@@ -526,11 +526,13 @@ function render() {
   $('more').hidden = left <= 0;
   $('more').textContent = `Show ${Math.min(PAGE, left)} more`;
 
-  if (target >= 0) {
-    const card = box.querySelector(`[data-id="${CSS.escape(found[target].id)}"]`);
-    state.jumped = true;
+  // It keeps its outline when the page is drawn again (an older month arriving, a switch
+  // flipped), but is scrolled to only once.
+  const card = target >= 0 && box.querySelector(`[data-id="${CSS.escape(found[target].id)}"]`);
+  if (card) {
     card.classList.add('target');
-    card.scrollIntoView({ block: 'center' });
+    if (!state.jumped) card.scrollIntoView({ block: 'center' });
+    state.jumped = true;
   }
 }
 
