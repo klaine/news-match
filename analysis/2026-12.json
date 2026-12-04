@@ -179,6 +179,18 @@
    },
    "scale": 10
   },
+  "05a70f2adf": {
+   "analysed_at": "2026-12-04T09:45:42Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "partial": true,
+    "score_reason": "Both outlets rely on the same official statement, and the core facts match. Dailymail's wording ('secretive', 'fire kills five', 'Officials claim') adds drama and mild skepticism of the centre, and it may be aimed at a readership that prefers sensational headlines. The Guardian's framing stays closer to the facility's own words, though its visible text is truncated, so its omissions may partly reflect the excerpt rather than editorial choice. Dailymail shows the stronger framing, but the gap is moderate rather than sharp."
+   },
+   "scale": 10
+  },
   "0716bef17b": {
    "analysed_at": "2026-12-01T19:22:07Z",
    "effort": "high",
@@ -234,6 +246,52 @@
      "El-Sayed is the incoming or newly elected senator and Vance is vice president."
     ],
     "summary": "All four outlets report the polite Vance-El-Sayed meeting after a bitter campaign, but the NY Post and Breitbart frame El-Sayed more harshly through insults and doubtful wording, while ABC stays neutral."
+   },
+   "scale": 10
+  },
+  "08eec15286": {
+   "analysed_at": "2026-12-04T09:45:28Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline uses the informal sports verb \"tanks\" to describe the performance, which is more colloquial and negative than a plain report of the result.",
+      "outlet": "guardian",
+      "quote": "Tiger Woods tanks on return"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian gives the score (\"a round of 77\") and frames the result with sympathetic context (\"clear, extenuating circumstances\", \"much better times lie ahead\"). This softens the negative headline and tells readers why the result happened.",
+      "outlet": "guardian",
+      "quote": "there are clear, extenuating circumstances attached to a first competitive round in 867 days"
+     },
+     {
+      "kind": "omission",
+      "observation": "Breitbart reports the last-place finish but omits the score and any mention of the circumstances behind the layoff beyond the \"two-year hiatus\". Readers get the result without the context the Guardian provides.",
+      "outlet": "breitbart",
+      "quote": "finished last in the 20-man field for the Hero World Challenge"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The phrase \"Golf master\" is a flattering title applied to Woods. It is a small label that the Guardian does not use, though it is not strongly loaded.",
+      "outlet": "breitbart",
+      "quote": "Golf master Tiger Woods"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both outlets report the same result, and the differences are mostly in what each includes. The Guardian's \"tanks\" headline is the harshest wording, but its body context is sympathetic. Breitbart is more neutral in tone, with a flattering \"Golf master\" label and less context, possibly because of shorter coverage or a different editorial approach. Neither article shows strong framing, and these are only summaries, so fuller text could change the picture.",
+    "shared_facts": [
+     "Tiger Woods returned to competition after a long layoff of roughly two years.",
+     "The return was at the Hero World Challenge, a 20-man field.",
+     "Woods finished last in the field.",
+     "The return round was played on a Thursday."
+    ],
+    "summary": "Both outlets report Tiger Woods finishing last on his return at the Hero World Challenge, with the Guardian's harsher headline offset by more context and Breitbart giving less detail."
    },
    "scale": 10
   },
@@ -407,6 +465,58 @@
      "The U.S. ambassador called the attackers \"Israeli terrorists\" and urged Israel to arrest them, as the NYT summary reports and Breitbart's summary also implies by quoting the same label"
     ],
     "summary": "Both outlets report the same vandalism and arson at West Bank churches and blame Israeli extremists, but Breitbart hedges the attribution with scare quotes and \"Alleged\" and stresses the damage, while the NYT states the attack as fact and sources the terrorism label to the U.S. ambassador."
+   },
+   "scale": 10
+  },
+  "135cd29353": {
+   "analysed_at": "2026-12-04T09:44:41Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Uses the broad label 'Native Americans' for people the other two outlets describe as Indigenous people from South America or the Amazon. The label is less precise about who they were and where they came from.",
+      "outlet": "dailymail",
+      "quote": "remains of Native Americans who died in 'human zoo'"
+     },
+     {
+      "kind": "omission",
+      "observation": "Says nothing about how the people came to Paris or how they were exhibited, and gives no historical or colonial context. The framing centres on ritual and repatriation.",
+      "outlet": "dailymail",
+      "quote": "so they can receive the proper rituals"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Frames the story as a closing historical reckoning ('A tragic chapter of history is closing'). It mentions the count of six people and the two territories, but gives little detail on the display conditions.",
+      "outlet": "abc",
+      "quote": "A tragic chapter of history is closing"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Describes the exhibition in vivid, morally charged terms ('kept like animals', 'exhibited semi-naked like animals', 'play-act as savages'). It also explains how the people were lured by promises, which puts the harm and deception at the centre.",
+      "outlet": "scmp",
+      "quote": "exhibited semi-naked like animals in so-called \"human zoos\""
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Foregrounds coercion, prejudice and deaths, and frames the exhibition as the story's core. Quoted phrases like 'savages' are presented as what the exhibitors made the people perform, so the wording reads as the outlet's critique rather than a direct quote from a source.",
+      "outlet": "scmp",
+      "quote": "Some died of"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The three texts agree on the core facts, and the differences are mostly in emphasis and detail. SCMP's summary is the most vividly condemnatory, with terms like 'kept like animals', while Dailymail is the most sparse and omits the colonial context, possibly because of a shorter, headline-driven format. None of the articles quotes a source, so the differences come from the outlets' own wording and choice of detail, not from sourcing, and no outlet shows strong or partisan framing.",
+    "shared_facts": [
+     "France is returning the remains of Indigenous people who were displayed in Paris's 'human zoo'.",
+     "The remains are going back to South America, specifically French Guiana (and Suriname per ABC).",
+     "The return comes 134 years after the people were displayed in Paris.",
+     "The remains are being repatriated to their home, described as ancestral land or home."
+    ],
+    "summary": "All three outlets report the same repatriation of remains from Paris's human zoo, but SCMP stresses the cruelty of the display, ABC stresses historical closure, and Dailymail focuses on ritual with minimal context."
    },
    "scale": 10
   },
@@ -589,6 +699,64 @@
    },
    "scale": 10
   },
+  "1bb5940355": {
+   "analysed_at": "2026-12-04T09:46:24Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Describes Russia as a \"belligerent country\" in the article's own voice, a characterization CBS does not use. This adds a hostile label to the story's background.",
+      "outlet": "nypost",
+      "quote": "belligerent country"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Frames Sherrill's action as a \"victory lap\" in the headline and summary, which casts her response as self-promotion rather than a policy stance. CBS reports the same event without this framing.",
+      "outlet": "nypost",
+      "quote": "Sherrill takes victory lap"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Calls the deal \"controversial\" in the headline, an evaluative label. CBS does not add that label and attributes the criticism to the governor instead.",
+      "outlet": "nypost",
+      "quote": "controversial Trump-Putin deal"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Puts the sharpest criticism in the governor's own words, \"corrupt and illegal,\" so the strong charge is attributed to a named official rather than the outlet's voice.",
+      "outlet": "cbs",
+      "quote": "\"corrupt and illegal.\""
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline is neutral and factual (\"blocked from entering\"), describing the action without evaluative terms.",
+      "outlet": "cbs",
+      "quote": "blocked from entering New Jersey port"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Reports that \"the last of three tankers\" left, while CBS reports two tankers turned away. This is probably a timing difference, since CBS was published earlier, but the counts differ and the texts do not explain it.",
+      "outlet": "nypost",
+      "quote": "the last of three tankers"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "Both outlets report the same core facts, and CBS keeps its tone close to neutral by attributing the harshest criticism to Sherrill. The NY Post's text adds evaluative framing (\"victory lap,\" \"belligerent country,\" \"controversial\"), which likely reflects its editorial tone and possibly a skeptical view of the governor, though the summary is truncated and this rests on short texts. The tone gap is real but moderate, with no outright contradictions between the texts.",
+    "shared_facts": [
+     "New Jersey Gov. Mikie Sherrill (D) opposed the arrival of Russian diesel tankers at a New Jersey port.",
+     "The tankers were carrying Russian diesel toward the US as part of a deal President Trump announced.",
+     "New Jersey turned the tankers away or blocked them, and they left or turned around.",
+     "Sherrill publicly criticized the Trump-Putin fuel deal."
+    ],
+    "summary": "Both outlets report that New Jersey turned away Russian diesel tankers tied to Trump's deal, but the NY Post frames Sherrill's response with mocking and loaded language while CBS attributes the criticism to her in direct quotes."
+   },
+   "scale": 10
+  },
   "1c9e1c2463": {
    "analysed_at": "2026-12-02T16:12:30Z",
    "effort": "high",
@@ -651,6 +819,57 @@
      "Israel responded with arrests or enforcement steps (Fox says Israel vows arrests; DW says the military dismantled some settler outposts)."
     ],
     "summary": "All four outlets report the same church arsons and attribute them to Israeli extremists or settlers, but Breitbart and Fox use the most loaded framing, while the NYT is the most neutral and DW centres the pope's condemnation."
+   },
+   "scale": 10
+  },
+  "1f14bbdd51": {
+   "analysed_at": "2026-12-04T09:46:04Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline frames the story around national party strength, saying Democrats get their 'biggest majority since 1992' and that Johnson 'flips' the district. The summary repeats the 260-seat total. This puts the national partisan stakes first, while the other article leads with the local race.",
+      "outlet": "nypost",
+      "quote": "giving Democrats their biggest majority since 1992"
+     },
+     {
+      "kind": "omission",
+      "observation": "The article never names the Republican incumbent who lost, Brad Finstad, and does not say who requested the recount. Readers get the seat change but not who lost or who challenged the count.",
+      "outlet": "nypost",
+      "quote": "Democrat Jake Johnson won Minnesota's 1st District after a recount"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary describes the win as 'narrowly defeating Republican Rep. Brad Finstad', which adds a sense of closeness and identifies the incumbent. The word 'narrowly' is a characterization, though it is consistent with a recount.",
+      "outlet": "abc",
+      "quote": "narrowly defeating Republican Rep. Brad Finstad"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The summary says the recount was 'requested by Finstad', which credits the loser with starting the process. This is a procedural fact the other article leaves out. It is factual, but it shapes how the recount reads.",
+      "outlet": "abc",
+      "quote": "following a recount requested by Finstad"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The ABC text is neutral and centers on the individual race, the margin, and the procedure. It does not mention the wider House majority.",
+      "outlet": "abc",
+      "quote": "Democrat Jake Johnson wins Minnesota US House district following recount"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The two texts differ mainly in what they include. The NY Post frames the win around the national House majority and the word 'flips', which possibly suits an audience that follows partisan seat totals, and it leaves out the losing candidate's name and who requested the recount. ABC is more neutral and procedural, though 'narrowly' and the note that Finstad requested the recount are small framing choices. Neither article uses strongly loaded language, so the gap is modest.",
+    "shared_facts": [
+     "Democrat Jake Johnson won Minnesota's 1st congressional district after a recount.",
+     "The result came after a recount, and the outcome was a Democratic gain in the House seat.",
+     "Both outlets published within about half an hour of each other, on 2026-12-04."
+    ],
+    "summary": "Both outlets report that Democrat Jake Johnson won Minnesota's 1st District after a recount, but the NY Post emphasizes the national House majority while ABC focuses on the narrow race and the recount request."
    },
    "scale": 10
   },
@@ -887,6 +1106,57 @@
      "The change is described as a removal of the committee chief by the governing party."
     ],
     "summary": "All four outlets report the same Labour decision not to renew the Nobel chair, but the NY Post and NYT add more evaluative framing, while Euronews stays closest to neutral wording."
+   },
+   "scale": 10
+  },
+  "266f2a5dae": {
+   "analysed_at": "2026-12-04T09:44:18Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline calls recipients \"convicted criminals\" and the action a \"massive clemency wave\". These labels stress criminality and scale, and the other two outlets do not use them.",
+      "outlet": "dailymail",
+      "quote": "massive clemency wave"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline adds \"sweeping\" to describe the pardons, a more evaluative word than the neutral \"pardons and commutations\" used by CBS and the Guardian.",
+      "outlet": "dailymail",
+      "quote": "sweeping pardons and commutations"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian places the action in historical context, comparing it with the January 6 pardons as the largest single-day clemency act of the second term. This frames the scale for readers but does not characterise the recipients.",
+      "outlet": "guardian",
+      "quote": "largest act of single-day clemency since issuing sweeping pardons for January 6 rioters"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "CBS attributes its detail to anonymous sources and names the pardon czar Alice Johnson calling families. This is an operational detail that is more reporting-driven than the other two, and it leaves out the comparison with earlier clemency.",
+      "outlet": "cbs",
+      "quote": "sources said"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Daily Mail gives a precise count of 63 and no sourcing or context beyond the single day, while the Guardian and CBS give the approximate figure and provide more background.",
+      "outlet": "dailymail",
+      "quote": "granted pardons and commutations to 63 individuals"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences are mostly in headline framing, and they are concentrated in the Daily Mail, which uses the loaded label \"convicted criminals\" and the evaluative terms \"sweeping\" and \"massive clemency wave\". The Guardian and CBS use more neutral wording and add context or sourcing. The divergence probably reflects tabloid headline style rather than a different account of the facts, since all three report the same action and count.",
+    "shared_facts": [
+     "Trump issued pardons and commutations on Thursday to more than 60 people",
+     "The clemency was a single-day action, and the articles treat it as a large batch",
+     "Each article reports the figure of more than 60 or 63 recipients"
+    ],
+    "summary": "All three outlets report Trump's Thursday batch of more than 60 pardons and commutations, but the Daily Mail frames it with loaded, sensational language while the Guardian and CBS stick to more neutral description and context."
    },
    "scale": 10
   },
@@ -1162,6 +1432,58 @@
    },
    "scale": 10
   },
+  "32c258d47b": {
+   "analysed_at": "2026-12-04T09:44:26Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline says Rogan was \"dethroned as king of airwaves\", a framing of decline and defeat that the other two articles do not use. It presents the change as a loss of status rather than a stated personal choice.",
+      "outlet": "dailymail",
+      "quote": "dethroned as king of airwaves"
+     },
+     {
+      "kind": "omission",
+      "observation": "Neither the headline nor the summary mentions the \"dirty business\" quote or Trump. The summary instead centres on Rogan's feelings and his worries about the rich and powerful, which shifts attention from his stated reason to his personal emotions.",
+      "outlet": "dailymail",
+      "quote": "doesn't like how politics makes him feel"
+     },
+     {
+      "kind": "word choice",
+      "observation": "\"Political machine\" and \"wash his hands\" cast politics as a corrupt system Rogan is escaping. These are the writer's characterisations rather than Rogan's words, though the quote \"It's a dirty business\" does support the tone.",
+      "outlet": "latimes",
+      "quote": "wash his hands of the political machine"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The LA Times says Rogan's support of Trump \"waned in 2026\". This is an interpretive claim about a shift in his position that the other outlets do not make, and it is not supported by any sourcing in the text given.",
+      "outlet": "latimes",
+      "quote": "whose support of Donald Trump waned in 2026"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The CBC uses the most neutral language, reporting that Rogan \"has announced\" the change and attributing the \"dirty business\" phrase directly. It adds the 2024 endorsement as context without evaluative wording.",
+      "outlet": "cbc",
+      "quote": "has announced that he no longer wants to interview politicians"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences are mostly in framing rather than facts. The Daily Mail's \"dethroned\" headline and its focus on Rogan's feelings, along with the LA Times' \"political machine\" and \"waned\" language, go further from the CBC's plain reporting. These may reflect tabloid and opinion-leaning house styles, or possibly the writers' own interpretations, and the strength of the framing is moderate rather than extreme.",
+    "shared_facts": [
+     "Joe Rogan says he no longer wants to talk politics or invite politicians on his podcast.",
+     "Rogan describes politics as a \"dirty business\".",
+     "Rogan endorsed or supported Donald Trump, and the CBC ties this to the 2024 election.",
+     "The statement came from Rogan's own remarks, and the LA Times reports he made it to guest Bobby Lee."
+    ],
+    "summary": "All three outlets report the same Rogan statement that he will no longer discuss politics or host politicians, but the Daily Mail frames it as a fall from status, the LA Times adds interpretive language about a waning Trump alliance, and the CBC stays closest to the neutral facts."
+   },
+   "scale": 10
+  },
   "33f1659001": {
    "analysed_at": "2026-12-02T16:13:40Z",
    "effort": "high",
@@ -1205,6 +1527,102 @@
      "The bodies were identified as the missing women."
     ],
     "summary": "Both outlets report the same confirmed homicide case of four women from the Flint area, but Fox uses dramatic, shock-driven wording while the Guardian stays factual and quotes police on the victims."
+   },
+   "scale": 10
+  },
+  "34424914f6": {
+   "analysed_at": "2026-12-04T09:47:31Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Fox centres the consequence for readiness, saying ICE 'weakened officer readiness' and tying the cut to officers being sent into the field. This frames the story around operational risk.",
+      "outlet": "fox",
+      "quote": "ICE 'weakened officer readiness' for thousands of recruits"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox gives a precise figure, 'cutting basic training up to 45 percent for over 2,200 deportation officers.' The number adds specificity and makes the scale of the cut concrete, though the 'up to' qualifier limits how far it can be read.",
+      "outlet": "fox",
+      "quote": "cutting basic training up to 45 percent for over 2,200 deportation officers"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox uses the phrase 'deportation wing' in its headline, which is a more evocative label than the plain 'workforce' or 'hiring' language CBS uses.",
+      "outlet": "fox",
+      "quote": "in deportation wing"
+     },
+     {
+      "kind": "word choice",
+      "observation": "CBS uses the verb 'slashed' for the training cut, which is a strong word, though it is a common descriptor for a sharp reduction.",
+      "outlet": "cbs",
+      "quote": "ICE slashed training for thousands of newly hired deportation officers"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "CBS places the cut in the context of rapid hiring, saying the training was reduced 'as it ramped up hiring' and 'as it expanded its workforce.' This presents a possible administrative explanation or pressure, and gives less weight to the readiness consequence. It gives no exact percentage or headcount.",
+      "outlet": "cbs",
+      "quote": "as it expanded its workforce"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The two framings differ mainly in emphasis: Fox foregrounds operational readiness, a precise figure and a 'deportation wing' label, while CBS foregrounds the hiring expansion as context and uses 'slashed'. Only headlines and summaries were provided, so differences could reflect article length rather than editorial line, and neither text shows clear partisan loading. Fox's framing is somewhat more pointed, but the gap is small.",
+    "shared_facts": [
+     "A federal watchdog report (DHS watchdog in Fox's text) found that ICE reduced or cut basic training for newly hired deportation officers.",
+     "The training reduction affected thousands of new deportation officers.",
+     "The report concerns training protocols or readiness for officers before field deployment."
+    ],
+    "summary": "Both outlets report the same watchdog finding that ICE cut training for thousands of new deportation officers, with Fox stressing readiness risks and a specific 45 percent figure and CBS stressing the hiring expansion."
+   },
+   "scale": 10
+  },
+  "3713a3150c": {
+   "analysed_at": "2026-12-04T09:43:46Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "This is a pre-hearing preview that frames the hearing as a list of questions to come. It uses the hedged term \"allegations\" and does not mention the affair, so it gives the least sense of the personal scandal.",
+      "outlet": "breitbart",
+      "quote": "4 Key Subjects Jensen Huang Will Face Questions On"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "CBS places the affair at the center of the national security story (\"amid national security concerns tied to his affair with an alleged Chinese spy\"). This gives the personal scandal a prominent role in the framing, and it is the only summary that uses the word \"spy\" (hedged as \"alleged\"). The \"most intense moments\" angle stresses drama.",
+      "outlet": "cbs",
+      "quote": "tied to his affair with an alleged Chinese spy"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NPR states that Huang \"acknowledged\" the smuggling, using the stronger word \"smuggled\" in its own voice rather than \"diverted\" or \"allegations.\" It describes the woman more cautiously (\"allegedly tied to Chinese intelligence\"), so the factual claim about chips is presented as a concession while the affair stays hedged.",
+      "outlet": "npr",
+      "quote": "Huang acknowledged for the first time that Nvidia's advanced AI chips were smuggled to China"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "NBC uses the adjective \"fiery\" to characterize the hearing and promises \"multiple revelations,\" which emphasizes conflict and drama. Its summary does not mention the affair, and it presents the testimony as a source of news rather than a set of disputed allegations.",
+      "outlet": "nbc",
+      "quote": "6 takeaways from the Senate's fiery hearing"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis and word choice rather than in facts. CBS foregrounds the affair and NBC uses dramatic language like \"fiery,\" while NPR's \"smuggled\" presents the chip claim more firmly than the other outlets. Breitbart's preview timing (published before the hearing) and its omission of the affair likely reflect a different editorial angle and format, not a strong slant, though this is a guess based on the short summaries alone.",
+    "shared_facts": [
+     "Nvidia CEO Jensen Huang testified before a Senate committee (the Banking, Housing and Urban Affairs Committee) on Thursday.",
+     "The hearing concerned allegations that restricted advanced AI chips were moved to China.",
+     "Huang's testimony involved his personal relationship with a woman who is allegedly tied to Chinese intelligence (named by CBS and NPR; not mentioned in the Breitbart or NBC summaries)."
+    ],
+    "summary": "All four outlets cover the same Huang Senate hearing on chip diversion to China, with the main differences being CBS's and NBC's dramatic emphasis, NPR's firmer wording about smuggling, and Breitbart's pre-hearing preview that leaves out the affair."
    },
    "scale": 10
   },
@@ -1339,6 +1757,58 @@
    },
    "scale": 10
   },
+  "3a26457bb7": {
+   "analysed_at": "2026-12-04T09:42:47Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline says Johnson 'flips' the district, a partisan-switch framing. The text also stresses the national stakes ('its biggest majority since 1992') and leaves out Finstad's name and the recount's origin, which makes the story read more as a party scorecard.",
+      "outlet": "nypost",
+      "quote": "Jake Johnson flips Minn. House district"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The summary places the win inside a national narrative, 'Adding to the Democrats' midterm wave', and says Johnson 'unseated' the incumbent. This frames the race as part of a broader partisan trend rather than as a single local result.",
+      "outlet": "nyt",
+      "quote": "Adding to the Democrats’ midterm wave"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary is the most procedural. It uses the neutral 'narrowly defeating' and says the recount was 'requested by Finstad', which gives the Republican's role in the process. It gives no national context.",
+      "outlet": "abc",
+      "quote": "narrowly defeating Republican Rep. Brad Finstad following a recount requested by Finstad"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary puts Johnson's biography first ('a high school math teacher running for office for the first time'). This is a personal, human-interest angle that the other outlets treat more briefly or not at all, though it is not loaded.",
+      "outlet": "nbc",
+      "quote": "a high school math teacher running for office for the first time"
+     },
+     {
+      "kind": "omission",
+      "observation": "The NY Post text does not name the Republican Johnson defeated. It also omits the recount's origin, which the ABC text includes.",
+      "outlet": "nypost",
+      "quote": "Democrat Jake Johnson won Minnesota's 1st District after a recount"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The core facts match across the four texts, and the differences are mostly in emphasis and framing. The NY Post ('flips', the 1992 comparison) and the NYT ('midterm wave', 'unseated') use more partisan-scale language, possibly reflecting their editorial focus on national House control. ABC is the most neutral and procedural, and NBC focuses on Johnson's personal background. None of the framings is strongly loaded, and the texts do not contradict each other.",
+    "shared_facts": [
+     "Democrat Jake Johnson won Minnesota's 1st congressional district after a recount.",
+     "The result pushes the Democratic House majority to 260 seats.",
+     "Johnson is a former high school math teacher (named in the NYT and NBC texts).",
+     "Johnson defeated Republican Rep. Brad Finstad (named in the ABC and NBC texts; the NYT calls him a Republican incumbent and the NY Post does not name him)."
+    ],
+    "summary": "All four outlets report the same recount-confirmed Democratic win that brings the House majority to 260, with the NY Post and NYT framing it in national partisan terms while ABC and NBC stay closer to the local facts."
+   },
+   "scale": 10
+  },
   "3c0068d9f0": {
    "analysed_at": "2026-12-03T18:17:33Z",
    "effort": "high",
@@ -1394,6 +1864,58 @@
      "The story involves a reported paramour of Huang who is described as an accused Chinese intelligence asset."
     ],
     "summary": "Both outlets report Rep. Brian Mast's claim that NVIDIA's lawyer contradicted CEO Jensen Huang, but Breitbart states the contradiction as fact and leads with the 'not truthful' accusation while CBS attributes and hedges the claims more carefully."
+   },
+   "scale": 10
+  },
+  "3c76409fc2": {
+   "analysed_at": "2026-12-04T09:46:47Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames the BBC plans as being in disarray, which goes beyond reporting the policy debate. It also presents the Trump criticism as a threat through the phrase 'punishment tariffs', putting the US response at the centre.",
+      "outlet": "dailymail",
+      "quote": "plans in chaos"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary says the government has been 'edging towards imposing' the fee, which suggests a plan being pushed through. The Guardian's wording reads as a politician reconsidering an option.",
+      "outlet": "dailymail",
+      "quote": "edging towards imposing the licence fee"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Mail stresses the Trump attack and possible US tariffs. Its summary does not mention the earlier rejection of the model or the grassroots backlash.",
+      "outlet": "dailymail",
+      "quote": "Trump attacks 'Netflix tax'"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian leads with the 'Exclusive' label and the 'believed to' sourcing, and frames the story around the internal political shift and the domestic backlash. It does not mention Trump in the summary.",
+      "outlet": "guardian",
+      "quote": "Exclusive: PM believed to have shown fresh interest"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Guardian summary leaves out the US President's attack and the tariff fears, which the Mail puts in the headline. Readers of the Guardian piece would see a domestic story only.",
+      "outlet": "guardian",
+      "quote": "mounting political and grassroots backlash"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "Both outlets report the same core story, so the factual overlap is strong. The Daily Mail's wording ('chaos', 'edging towards', 'punishment tariffs') is more dramatic and puts the Trump angle first, which possibly reflects a tabloid preference for conflict and a sharper, more critical tone toward the government. The Guardian's framing is more measured and sourced ('believed to'), though the exclusive label and focus on backlash may suit its own editorial lean. Neither summary gives direct quotes, so the difference rests mainly on headline choices and emphasis, and the Mail's framing is the more loaded of the two.",
+    "shared_facts": [
+     "Prime Minister Burnham has shown renewed interest in a levy on all households to fund or replace the BBC licence fee",
+     "The idea would extend the licence-fee model to people who use streaming services such as Netflix",
+     "The Netflix-tax idea has drawn political or public backlash",
+     "The plan was previously rejected or doubted over concerns it would look like a new tax"
+    ],
+    "summary": "Both outlets report Burnham reviving a household levy to replace the licence fee, but the Daily Mail frames it as chaos with a Trump tariff threat, while the Guardian presents it as an exclusive about internal reconsideration and domestic backlash."
    },
    "scale": 10
   },
@@ -1511,6 +2033,52 @@
    },
    "scale": 10
   },
+  "407c599e9a": {
+   "analysed_at": "2026-12-04T09:43:20Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls the midterm result a \"landslide Democratic victory\", a stronger characterization than the other outlets use. It also adds context about a separate Trump call with Schumer and a personal note that the two are \"New York natives\", which the others do not mention.",
+      "outlet": "nypost",
+      "quote": "landslide Democratic victory"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline frames the call as \"Cordial\", a tone judgment about the conversation that the other outlets do not make. The summary is otherwise factual and centred on the call being the first since the election.",
+      "outlet": "nyt",
+      "quote": "Cordial Call"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The only source for the call is \"Jeffries' office said\", so the account rests on one side's statement. The text does not name a Trump-side source, and the headline quotes the call's focus as 'healthcare and immigration' in a way that presents the readout as the official framing.",
+      "outlet": "fox",
+      "quote": "Jeffries' office said"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The headline starts with \"Report:\" and the summary attributes the details to \"Punchbowl News's Jake Sherman\", so the account is second-hand. It adds criminal justice reform as a topic, which no other outlet mentions, and tags Jeffries as \"(D-NY)\".",
+      "outlet": "breitbart",
+      "quote": "according to Punchbowl News's Jake Sherman"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The articles mostly report the same facts with small differences in wording and sourcing. The NY Post's \"landslide\" and the NYT's \"Cordial\" are the most evaluative word choices, and Fox and Breitbart differ mainly in whom they attribute the account to, which may reflect each outlet's sourcing habits rather than a clear slant. No outlet shows strong framing, though the sourcing differences are worth noting.",
+    "shared_facts": [
+     "Trump and Jeffries had a phone call on Thursday, the first since the midterm elections.",
+     "The call covered healthcare and immigration.",
+     "Jeffries is described as the incoming or designated House speaker, and the call took place ahead of the new Congress.",
+     "The election was a Democratic win that put Democrats in power in the House."
+    ],
+    "summary": "All four outlets report the same first post-election Trump–Jeffries call on healthcare and immigration, with small differences in tone words and sourcing (the NY Post's \"landslide\", the NYT's \"Cordial\", Fox's Jeffries-office attribution, and Breitbart's secondhand Punchbowl report)."
+   },
+   "scale": 10
+  },
   "40eacaa75e": {
    "analysed_at": "2026-12-01T19:25:49Z",
    "effort": "high",
@@ -1553,6 +2121,58 @@
      "The crash happened in New Jersey"
     ],
     "summary": "Both outlets report the driver's agreement to plead guilty in the Gaudreau deaths, but Breitbart hedges the plea as future and omits the admitted impairment, while the Guardian reports a completed plea with its details in neutral language."
+   },
+   "scale": 10
+  },
+  "432d26fc85": {
+   "analysed_at": "2026-12-04T09:45:21Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Sky calls Choi a 'model' where ABC, SCMP and Al Jazeera use 'socialite'. The label changes how her public role is framed, though it is a minor difference.",
+      "outlet": "sky",
+      "quote": "Hong Kong model"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "SCMP leads with the judge's wording, 'butchery', and names the former father-in-law as mastermind. It also reports the sentence (life imprisonment) and the judge's remark about deserved punishment. This puts the court's moral judgment at the centre, and the other outlets do not carry it.",
+      "outlet": "scmp",
+      "quote": "Guilty of 'butchery'"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Al Jazeera uses the adjective 'gruesome' in the headline and frames the killing around a financial dispute. It attributes the dismemberment to prosecutors' account, which is a fair attribution but adds graphic detail that the other headlines leave out.",
+      "outlet": "aljazeera",
+      "quote": "gruesome murder"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The motive and dismemberment come from 'Prosecutors say', so the claims are attributed rather than stated as fact. The wording is measured, though the motive is presented only through the prosecution.",
+      "outlet": "aljazeera",
+      "quote": "Prosecutors say the model was embroiled in a financial dispute"
+     },
+     {
+      "kind": "omission",
+      "observation": "ABC and Sky give only the verdict and no sentence, judge's remarks or motive. Their plainer summaries are less detailed than SCMP's or Al Jazeera's.",
+      "outlet": "abc",
+      "quote": "found guilty of murder"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mainly in labels and detail rather than tone. SCMP quotes the judge's strong words, possibly because it reports the court's remarks directly, and Al Jazeera adds graphic language and motive attributed to prosecutors, possibly because it aims at an international audience. No outlet shows strong framing or contradicts another.",
+    "shared_facts": [
+     "Abby Choi's ex-husband and two former in-laws were found guilty of her murder by a Hong Kong court or jury.",
+     "The three defendants are the ex-husband and two former in-laws.",
+     "The case concerns Abby Choi, a Hong Kong figure described as a socialite or model.",
+     "The reports are dated 4 December 2026."
+    ],
+    "summary": "All four outlets report the same murder conviction, with small differences in the labels used for Choi, the amount of court detail and the graphic wording."
    },
    "scale": 10
   },
@@ -1856,6 +2476,63 @@
    },
    "scale": 10
   },
+  "46750eb1ac": {
+   "analysed_at": "2026-12-04T09:47:07Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline labels Alice Huang a 'Suspected Chinese Spy' and says Kennedy 'Grills' Huang. The framing is combative and adversarial, which goes beyond a neutral description of a hearing.",
+      "outlet": "breitbart",
+      "quote": "Sen. Kennedy Grills Jensen Huang"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline states that Huang 'Admits he failed to see' the red flags. This presents an admission of fault as settled fact, while the NBC text frames the same point as a question about what he may have missed.",
+      "outlet": "breitbart",
+      "quote": "Who Admits He Failed to See 'Red Flags'"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The mocking quote 'What was the first clue, Sherlock?' is placed in the headline, making a sarcastic jab the most prominent element. The summary has no such tone, so the headline is much sharper than the body.",
+      "outlet": "breitbart",
+      "quote": "'What Was the First Clue, Sherlock?'"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary uses hedged language: 'an alleged Chinese spy' and the 'red flags' he 'may have ignored or missed.' This keeps the allegation and the criticism framed as open questions.",
+      "outlet": "nbc",
+      "quote": "the \"red flags\" he may have ignored or missed"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline is a plain description of Kennedy's question with no sarcasm or characterization. It focuses on the subject matter rather than the senator's tone or Huang's supposed admission.",
+      "outlet": "nbc",
+      "quote": "Kennedy asks Jensen Huang about 'red flags' he missed"
+     },
+     {
+      "kind": "omission",
+      "observation": "The NBC text leaves out the sarcastic exchange and any claim of an admission. It is more restrained, but it also gives readers less sense of how the questioning went.",
+      "outlet": "nbc",
+      "quote": "questioned Nvidia CEO Jensen Huang about his relationship with Alice Huang"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The two texts cover the same exchange, but Breitbart's headline uses a sarcastic quote, adversarial verbs such as 'Grills,' and an unqualified claim of admission. This possibly reflects a combative, audience-oriented style, while NBC's hedged, neutral wording is closer to a straight news summary. Breitbart shows the stronger framing, but both texts are short and neither gives the full context of the hearing, so the gap is moderate rather than extreme.",
+    "shared_facts": [
+     "Sen. John Kennedy (R-LA) questioned Nvidia CEO Jensen Huang at a hearing on Capitol Hill in Washington, DC.",
+     "The questioning concerned 'red flags' related to Alice Huang, who is described as a suspected or alleged Chinese spy.",
+     "The exchange happened at a Thursday hearing."
+    ],
+    "summary": "Both outlets report the same Kennedy questioning of Jensen Huang about red flags tied to Alice Huang, but Breitbart's headline frames it as a mocking takedown with an admitted failure, while NBC keeps the allegations and criticism hedged."
+   },
+   "scale": 10
+  },
   "4788e019aa": {
    "analysed_at": "2026-12-01T02:15:40Z",
    "effort": "high",
@@ -2033,6 +2710,53 @@
      "The closure is presented as a response to a sabotage concern rather than a routine administrative step."
     ],
     "summary": "All four outlets report Estonia's border closure with Russia over suspected sabotage, but they differ in hedging, in whether they stress escalation, human impact, or Putin's rhetoric, and in how firmly they attribute the sabotage to Russia."
+   },
+   "scale": 10
+  },
+  "4c5861f2c1": {
+   "analysed_at": "2026-12-04T09:44:10Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline makes Warren's accusation the story and adds 'Democrat' and 'WATCH' as framing labels. It reports the claim that Huang 'demonstrably lied' and that this 'is a felony' as established in the headline, and the summary gives no response from Huang and no background on the spy allegation.",
+      "outlet": "breitbart",
+      "quote": "Democrat Sen. Elizabeth Warren Claims Nvidia CEO Jensen Huang 'Demonstrably Lied to Congress -- That Is a Felony'"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline also quotes Warren's 'lied to Congress' and 'that is a felony' but attributes them with 'says'. The summary adds context about the questioning topics, which gives readers the reason for the accusation.",
+      "outlet": "guardian",
+      "quote": "Elizabeth Warren says Jensen Huang ‘lied to Congress’ and ‘that is a felony’"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The headline calls the matter an 'Nvidia scandal', a label that goes beyond the hearing itself. The body frames the spy link as an accusation ('a woman accused of being a Chinese spy'), which is more cautious than a flat label, and it does not mention Warren's accusation.",
+      "outlet": "france24",
+      "quote": "Nvidia scandal: CEO Jensen Huang questioned at Senate hearing"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The piece is framed around markets and corporate follow-up: shares recovering, the filing due Friday and what comes next for the company. It omits Warren's accusation and the spy allegation, so the hearing is covered mainly as a financial story.",
+      "outlet": "euronews",
+      "quote": "Nvidia shares recovered most of their losses as Jensen Huang faced questions"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences seem to come from editorial choices about what to lead with: Breitbart puts a partisan label and a verbatim felony accusation in the headline with no counter-view, possibly reflecting its audience and editorial line. Euronews and France24 focus on the business or the allegation context, and the Guardian attributes the accusation, so the texts are not contradictory. Breitbart shows the strongest framing, but the gap with the others is moderate rather than sharp.",
+    "shared_facts": [
+     "Nvidia CEO Jensen Huang testified before a Senate committee on Thursday, December 3, in his first public congressional hearing since being reinstated as CEO.",
+     "Sen. Elizabeth Warren accused Huang of lying to Congress.",
+     "Lawmakers questioned Huang about his ties to a woman suspected of being a Chinese spy or asset.",
+     "Lawmakers also questioned how Nvidia AI chips reach China, including sales routed through Singapore.",
+     "Nvidia's quarterly filing is due on Friday."
+    ],
+    "summary": "All four outlets report the same Senate hearing and Warren's claim that Huang lied to Congress, but Breitbart frames it most sharply through partisan labels and an unattributed felony accusation, while Euronews focuses on the stock and filing angle."
    },
    "scale": 10
   },
@@ -2250,6 +2974,64 @@
    },
    "scale": 10
   },
+  "50bebb90e1": {
+   "analysed_at": "2026-12-04T09:47:23Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline puts 'accident' in scare quotes, which signals doubt about the Syrian government's account before the reader has the evidence. The summary itself does not explain what the accident claim is.",
+      "outlet": "breitbart",
+      "quote": "Syria Says 'Accident' Killed Senior Military Officers"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline is built as a contrast between the government's claim and 'reports', and the attribution to Houthis is left to unnamed reports. The summary says only 'an incident' and does not say who the reports came from.",
+      "outlet": "breitbart",
+      "quote": "But Reports Blame Houthis"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary gives the full name and rank of the navy commander ('Brig.-Gen. Mohammed Al-Saud') but no source for the attack claim, so the reader gets less context on who is making the allegation.",
+      "outlet": "breitbart",
+      "quote": "in an incident in Saudi Arabia on Thursday"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The attribution is concrete: the strike is described as the account of 'officials told The Associated Press', and the dateline is Damascus. This grounds the claim in named-type sourcing rather than in unnamed 'reports'.",
+      "outlet": "nbc",
+      "quote": "officials told The Associated Press"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The headline states the attack as 'Houthi attack' and the body adds the label 'Iran-backed Houthi rebels'. The label is common in wire copy, but it adds an Iran link that the Breitbart text does not make.",
+      "outlet": "nbc",
+      "quote": "Iran-backed Houthi rebels"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline presents the Houthi attack as the settled cause rather than a claim, with no scare quotes or competing government account shown in the text.",
+      "outlet": "nbc",
+      "quote": "killed in Houthi attack in Saudi Arabia, officials say"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The difference lies mainly in how each headline handles the Syrian government's 'accident' account. Breitbart's scare quotes and 'But Reports Blame Houthis' framing cast doubt on the official account, possibly reflecting a skeptical editorial line toward official accounts. NBC states the Houthi attribution as officials' account and adds an 'Iran-backed' label; that is mild framing, not strong advocacy. Breitbart shows the stronger framing, but the texts are short and the difference is one of emphasis and doubt rather than accusation.",
+    "shared_facts": [
+     "Four Syrian military officers were killed on Thursday in an incident in Saudi Arabia.",
+     "Syria's navy commander was among the dead.",
+     "Reports attribute the deadly strike to Houthi rebels in Yemen.",
+     "The killings happened at or near a military base in Saudi Arabia."
+    ],
+    "summary": "Both outlets report the same deaths of four Syrian officers in Saudi Arabia, but Breitbart casts doubt on Syria's 'accident' account by putting the word in scare quotes, while NBC attributes the Houthi attack to officials and labels the group Iran-backed."
+   },
+   "scale": 10
+  },
   "523415e2dd": {
    "analysed_at": "2026-12-03T18:15:04Z",
    "effort": "high",
@@ -2395,6 +3177,116 @@
      "Both articles use the term 'debilitating' head pain in their headlines."
     ],
     "summary": "Fox and ABC report the same basic facts about Pressley's hospitalization in nearly identical tone, with only minor differences in identification and wording."
+   },
+   "scale": 10
+  },
+  "5875186816": {
+   "analysed_at": "2026-12-04T09:45:12Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline opens with \"Heartbreak\" and frames the animals as \"stray cats and dogs living in enormous shelter\". This is an emotive, human-interest framing. The other outlets describe a ranch that housed farm animals, and the Guardian lists \"pigs, horses, geese and chickens\".",
+      "outlet": "dailymail",
+      "quote": "Heartbreak as California floods drown almost 300 stray cats and dogs"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary stresses that staff rescued about 1,505 animals, while the headline stresses the drownings. The article's own framing therefore pulls between rescue and loss, and the rescue figure is not mentioned by the other outlets.",
+      "outlet": "dailymail",
+      "quote": "were able to rescue some 1,505 animals on December 1"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Daily Mail summary does not name an official source for its death toll and does not give a cause for the flooding beyond the deluge itself.",
+      "outlet": "dailymail",
+      "quote": "the deluge swept through Grand Topham Ranch"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The Guardian attributes the death toll to Ventura county officials and notes that the toll could rise. It gives a rainfall figure, 5in in one day, and describes the ranch's livestock in a neutral, factual way.",
+      "outlet": "guardian",
+      "quote": "Ventura county officials said. The death toll could be higher"
+     },
+     {
+      "kind": "other",
+      "observation": "The NYT is the only outlet to name a specific cause, a nearby levee breaching, and it frames the event as a flood-related disaster. Its wording is restrained, with \"found dead\" in the headline and \"local officials said\" as attribution.",
+      "outlet": "nyt",
+      "quote": "when a nearby levee breached, local officials said"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The NYT's headline uses the neutral phrase \"Hundreds of Animals Found Dead\", with no emotive wording, and it does not mention rescues.",
+      "outlet": "nyt",
+      "quote": "Hundreds of Animals Found Dead at Flooded Southern California Ranch"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences look mostly like emphasis and editorial style. The Daily Mail's emotive \"Heartbreak\" framing and its \"stray\" shelter description depart most from the Guardian and NYT, which are more factual and sourced, and the Daily Mail's rescue figure sits awkwardly with its drowning headline. The numeric gaps (almost 300, more than 260, hundreds) may reflect updated counts rather than bias, and the summaries are too short to show strong framing.",
+    "shared_facts": [
+     "Flooding from a winter storm hit the Camarillo area of Ventura County, California, and affected Grand Topham Ranch.",
+     "Hundreds of animals died at the ranch, with the Guardian reporting more than 260 and the Daily Mail reporting almost 300.",
+     "Ventura County officials or local officials were the source of the death and rescue information.",
+     "The flooding happened on or around Tuesday, December 1."
+    ],
+    "summary": "All three outlets report the same flood-related deaths of hundreds of animals at a Camarillo ranch, but the Daily Mail uses emotive, shelter-focused framing while the Guardian and NYT stick closer to official sourcing."
+   },
+   "scale": 10
+  },
+  "590ed485fd": {
+   "analysed_at": "2026-12-04T09:46:32Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline uses 'refuses to defend it in court,' which frames Bonta's decision as a refusal. The NYT uses the more neutral 'won't defend,' so Fox's verb adds a note of defiance.",
+      "outlet": "fox",
+      "quote": "refuses to defend it in court"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Fox leads its summary with Newsom's commutation of 548 death row sentences. This sets the story against a backdrop of mass clemency and gives the reader a reason to see the move as part of a broader policy reversal. The NYT does not mention the commutations at all.",
+      "outlet": "fox",
+      "quote": "after Gavin Newsom commuted 548 death row sentences to life terms"
+     },
+     {
+      "kind": "other",
+      "observation": "Fox states flatly that 'California won't seek capital punishment,' a broad policy claim. The NYT says the move 'could eventually prevent prosecutors from seeking the death penalty,' which is more hedged and describes a possible future effect. The two summaries differ on how immediate and certain the change is, and the texts alone do not settle which is accurate.",
+      "outlet": "fox",
+      "quote": "California won't seek capital punishment"
+     },
+     {
+      "kind": "omission",
+      "observation": "The NYT gives Bonta's stated reason, that capital punishment 'has been applied with racial bias.' Fox's summary does not mention a rationale based on racial bias. The NYT therefore presents the legal move as grounded in a specific policy argument, while Fox presents it mainly through the constitutional claim and the Newsom context.",
+      "outlet": "nyt",
+      "quote": "has been applied with racial bias"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The NYT centers the policy reasoning and the practical consequence for prosecutors. Its framing is more explanatory and less about the political context of clemency.",
+      "outlet": "nyt",
+      "quote": "His move could eventually prevent prosecutors from seeking the death penalty"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The two texts describe the same decision with similar facts, and most differences are in emphasis. Fox's 'refuses' headline, its flat 'won't seek' claim, and its focus on the Newsom commutations (possibly chosen to set the decision against a sweeping clemency action) give it a somewhat more adversarial tone. The NYT is more hedged and gives Bonta's racial-bias rationale, but it is not strongly framed, and the two summaries mainly differ in what they include and how confidently they state the effect.",
+    "shared_facts": [
+     "California Attorney General Rob Bonta declined to defend the state's death penalty law in court.",
+     "Bonta's position is that capital punishment violates or is problematic under the state's legal framework.",
+     "The move bears on whether California prosecutors can seek the death penalty.",
+     "Bonta is the official who made the decision and is the source of the stated position."
+    ],
+    "summary": "Both outlets report that AG Rob Bonta will not defend California's death penalty law, but Fox emphasizes Newsom's clemency and a 'refuses' framing while the NYT emphasizes Bonta's racial-bias rationale and a more hedged effect on prosecutors."
    },
    "scale": 10
   },
@@ -2561,6 +3453,63 @@
      "The plea came shortly before or during the run-up to his trial."
     ],
     "summary": "Both outlets report the same guilty plea, but Fox uses emotive wording and a grief-focused headline, while The Guardian gives a neutral, legally detailed account."
+   },
+   "scale": 10
+  },
+  "5b562a9b9e": {
+   "analysed_at": "2026-12-04T09:44:58Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 6,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline states as fact that Huang 'Admits He Failed to See' the red flags and calls Alice Huang a 'Suspected Chinese Spy'. The mocking line 'What Was the First Clue, Sherlock?' adds ridicule of Huang, which the other outlets do not use.",
+      "outlet": "breitbart",
+      "quote": "What Was the First Clue, Sherlock?"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The framing is a video-led takedown of a business executive. The summary, by contrast, is a plain factual sentence about the grilling.",
+      "outlet": "breitbart",
+      "quote": "Sen. Kennedy Grills Jensen Huang"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NBC uses hedged wording throughout. It describes an 'alleged Chinese spy' and says Huang 'may have ignored or missed' the red flags, keeping the tone close to neutral reporting.",
+      "outlet": "nbc",
+      "quote": "the \"red flags\" he may have ignored or missed"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline foregrounds Huang's age ('63') and the sexual motive ('wanted sex') rather than the national-security question. This tilts the story toward a sensational personal angle.",
+      "outlet": "nypost",
+      "quote": "young Chinese woman wanted sex"
+     },
+     {
+      "kind": "omission",
+      "observation": "Neither the headline nor the summary mentions that Alice Huang is an alleged spy. The espionage context, which is central in the other two articles, is left out.",
+      "outlet": "nypost",
+      "quote": "Sen. John Kennedy rips Jensen Huang, 63"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "'Rips' presents the senator as attacking Huang harshly. The summary's sarcastic quotes ('You're brilliant') are framed as the senator 'exclaimed', which amplifies the confrontational tone.",
+      "outlet": "nypost",
+      "quote": "the senator exclaimed"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The three outlets cover the same hearing, but framing differs. NBC stays neutral and hedged, while Breitbart mocks Huang with a 'Sherlock' jab and states his failure as fact. The NY Post is the most loaded: it stresses age and a sexual motive that the other texts do not mention and drops the espionage context. These differences may reflect tabloid and partisan editorial styles, and possibly the choice of clips, but the texts alone do not establish the reasons.",
+    "shared_facts": [
+     "Sen. John Kennedy (R-La.) questioned Nvidia CEO Jensen Huang at a hearing on Capitol Hill on Thursday.",
+     "The questioning concerned Jensen Huang's relationship with Alice Huang, an alleged Chinese spy.",
+     "Kennedy pressed Huang about 'red flags' he may have missed or ignored about her interest in him."
+    ],
+    "summary": "All three outlets report the same Kennedy-Huang hearing exchange, but Breitbart mocks Huang, NBC stays neutral, and the NY Post sensationalises the story with sexual and age framing while omitting the spy context."
    },
    "scale": 10
   },
@@ -3038,6 +3987,59 @@
      "Each outlet ran a live-coverage or video piece on the hearing."
     ],
     "summary": "All four outlets cover the same Senate hearing with Jensen Huang, but they differ in how much they describe the chip-diversion allegations: Fox barely mentions them, NPR attributes the claims to officials, the BBC balances Warren's accusation with Huang's reply, and CBS labels the matter a scandal."
+   },
+   "scale": 10
+  },
+  "62975b31f4": {
+   "analysed_at": "2026-12-04T09:43:02Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline leads with Hasan's allegation that Trump approved the execution because he is Muslim. The claim is attributed to him, but the framing centres the accusation against a sitting president and does not mention the victims. The summary also omits the death toll.",
+      "outlet": "fox",
+      "quote": "Fort Hood gunman claims Trump green lit execution because he’s Muslim"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox uses the label 'gunman' in the headline and 'shooter' in the summary, and gives no response from the administration to the bias claim.",
+      "outlet": "fox",
+      "quote": "anti-Muslim bias"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "CBS states the crime's scale and the sentencing history, saying Hasan 'killed 13 people in a 2009 shooting' and 'was sentenced to death in 2013', which grounds the story in the case itself rather than in his claims.",
+      "outlet": "cbs",
+      "quote": "after he killed 13 people in a 2009 shooting at the Army base"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "France24 foregrounds the historical rarity of the execution ('first execution by firing squad in more than half a century') and describes Hasan by his crime ('the man who killed 13 people in a shooting spree'), a neutral but victim-aware framing.",
+      "outlet": "france24",
+      "quote": "first execution by firing squad in more than half a century"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NBC uses procedural wording such as 'lodged a last-minute emergency appeal' and 'the military rescheduled it', which is neutral. It does not mention the victims or the bias claim.",
+      "outlet": "nbc",
+      "quote": "Army delays execution to Saturday"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The main difference is that Fox's headline makes Hasan's unverified allegation against Trump its lead, possibly to draw readers with a politically charged angle, while the others focus on the appeal, the schedule, or the crime. Fox's text is the clearest outlier in framing, but it attributes the claim to Hasan and does not use moral labels, so the difference is moderate rather than sharp. CBS and France24 include the victim count, while NBC and Fox omit it, possibly because of length limits rather than deliberate choice.",
+    "shared_facts": [
+     "Nidal Hasan is the Fort Hood shooter facing execution.",
+     "The execution is by firing squad and was scheduled for Saturday.",
+     "Hasan's lawyers or he made a last-minute appeal to the Supreme Court.",
+     "The execution was delayed or stayed after a legal back and forth.",
+     "The shooting happened at Fort Hood, the US Army base in Texas."
+    ],
+    "summary": "All four outlets report the scheduled firing-squad execution of Nidal Hasan and his Supreme Court appeal, but Fox leads with his allegation about Trump, while the others focus on the appeal, the schedule, or the crime."
    },
    "scale": 10
   },
@@ -3642,6 +4644,58 @@
    },
    "scale": 10
   },
+  "7b44643040": {
+   "analysed_at": "2026-12-04T09:43:54Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline stresses the cost of the rescue ('Expensive Rescue') and the summary centres on the fire department seeking compensatory damages. The cost angle is the emphasis, and the storm is described as a 'monster storm'. The arrest rests on a 'Report' and 'reportedly', so the sourcing is thin.",
+      "outlet": "breitbart",
+      "quote": "Expensive Rescue"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The informal 'monster storm' adds drama that the other outlets do not use. The text does not name the man.",
+      "outlet": "breitbart",
+      "quote": "monster storm"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The framing centres on the reaction of local authorities, who 'drew the ire' of officials. The description is comparatively neutral and names the man.",
+      "outlet": "nyt",
+      "quote": "drew the ire of the local authorities"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The arrest and the immigration reason are attributed to DHS ('overstaying his visit as a Canadian national, DHS says'), a government claim that the other outlets do not repeat. The 'went viral' framing emphasises his online fame.",
+      "outlet": "fox",
+      "quote": "after overstaying his visit as a Canadian national, DHS says"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The text uses evaluative adjectives about the trip: 'ill-fated', 'ill-conceived', and 'huge rescue'. These judge his decision rather than only reporting it. The summary is also cut off mid-sentence.",
+      "outlet": "guardian",
+      "quote": "ill-conceived rafting trip"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences are mainly in word choice and emphasis rather than factual disagreement. Breitbart frames the story around the cost to taxpayers and the Guardian around the poor judgment of the trip, possibly reflecting each outlet's editorial line, while Fox leans on a DHS statement and the NYT is the most neutral. Breitbart and the Guardian show the strongest loaded framing, but no outlet makes accusations or contradicts another.",
+    "shared_facts": [
+     "A content creator (named Jacob Hillhouse in the NYT and Guardian, and called 'SolJakey' by Fox) rafted down the Los Angeles River during a storm on Tuesday.",
+     "He is Canadian.",
+     "He was rescued or needed a rescue, and the rescue drew attention from local authorities.",
+     "He has since been taken into custody by ICE."
+    ],
+    "summary": "All four outlets report that a Canadian content creator who rafted the LA River during a storm was detained by ICE, but Breitbart and the Guardian add evaluative framing about cost and poor judgment, Fox relies on DHS sourcing, and the NYT is the most neutral."
+   },
+   "scale": 10
+  },
   "7de0a8bcbd": {
    "analysed_at": "2026-12-01T19:24:54Z",
    "effort": "high",
@@ -3881,6 +4935,57 @@
    },
    "scale": 10
   },
+  "847f08db12": {
+   "analysed_at": "2026-12-04T09:46:40Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Breitbart describes Eisenkot as having 'floated' a deal and says he is 'reportedly' seeking it. This hedges the claim and rests it on unnamed reporting, which makes the account more speculative than the NYT's.",
+      "outlet": "breitbart",
+      "quote": "Eisenkot Floats Deal"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Breitbart puts the goal of unseating Netanyahu in the headline and adds the stalemate since the October elections, which gives the story a political-crisis frame.",
+      "outlet": "breitbart",
+      "quote": "the stalemate that has persisted since Israel's elections in October"
+     },
+     {
+      "kind": "omission",
+      "observation": "Breitbart names the party (United Torah Judaism) and includes Netanyahu's 'unity government' pitch to Eisenkot, which the NYT summary leaves out. This gives Breitbart more of the rival-camp context.",
+      "outlet": "breitbart",
+      "quote": "unity government"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The NYT headline centres two rabbis as the decisive figures, which personalises the story around religious leaders rather than the party or coalition arithmetic.",
+      "outlet": "nyt",
+      "quote": "May Rely on Two Rabbis"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The NYT summary states the dependence on a deal as fact ('could depend on') with no attribution to reports, and does not mention the October election or the stalemate.",
+      "outlet": "nyt",
+      "quote": "could depend on striking a deal with an ultra-Orthodox Jewish party"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis and hedging rather than tone. Breitbart's 'floats' and 'reportedly' add speculation, while the NYT's 'Two Rabbis' headline frames the story around religious figures; possibly the NYT summary is shorter, which would explain some omissions. Neither outlet shows strong framing, and the summaries are short and partly truncated, so the comparison is limited.",
+    "shared_facts": [
+     "Gadi Eisenkot is challenging Benjamin Netanyahu for the prime minister's post.",
+     "Eisenkot's bid depends on a deal with an ultra-Orthodox Jewish party.",
+     "Both articles frame the ultra-Orthodox deal as the key to unseating Netanyahu."
+    ],
+    "summary": "Both outlets report that Eisenkot's bid to unseat Netanyahu hinges on an ultra-Orthodox party deal, but Breitbart hedges the report and adds political-stalemate context while the NYT frames it around two rabbis."
+   },
+   "scale": 10
+  },
   "849bcd7654": {
    "analysed_at": "2026-12-01T19:26:11Z",
    "effort": "high",
@@ -4104,6 +5209,186 @@
      "Hegseth remains defence secretary and has faced political criticism, including a failed Republican impeachment attempt in SCMP's account"
     ],
     "summary": "All four outlets report Trump's denial that he plans to replace Hegseth, but the Daily Mail frames the story as a political sacrifice built on an unverified replacement report, while the others centre the denial with less loaded wording."
+   },
+   "scale": 10
+  },
+  "896b8fd200": {
+   "analysed_at": "2026-12-04T09:42:38Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Uses the loaded word 'exploding' for the caseload and leads with a specific figure of 24,000 reports. The other outlets do not use this framing or this number, which makes the story sound more alarming and may appeal to a tabloid audience.",
+      "outlet": "dailymail",
+      "quote": "'exploding' caseload"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline puts the numeric scale and 'last year alone' at the center, while the summary is more measured. The emphasis shifts toward shock value.",
+      "outlet": "dailymail",
+      "quote": "24,000 reports last year alone"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Puts 'many' in quotation marks, which hedges how widespread the abuse is. It also says the report gives 'clear evidence', which is more affirmative than the wording used by some other outlets.",
+      "outlet": "abc",
+      "quote": "'many' of the world's nuns and friars"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses the metaphor 'perfect storm of potential for abuse' to describe religious orders. The framing is structural and vivid, but it stays closer to the report's own language than the dailymail headline does.",
+      "outlet": "cbs",
+      "quote": "perfect storm of potential for abuse"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline is plain and factual ('Vatican panel finds'), with no numbers or dramatic adjectives. This makes it the most neutral headline in the group.",
+      "outlet": "cbs",
+      "quote": "Vatican panel finds nuns and friars suffered abuse by superiors"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Frames the story around structural vulnerability: vowed obedience, financial dependence, and the inclusion of monks and priests as well as nuns and friars. It omits the specific caseload figures. This is a more analytical and less sensational angle.",
+      "outlet": "nyt",
+      "quote": "Vulnerable to Abuse, Vatican Report Warns"
+     },
+     {
+      "kind": "omission",
+      "observation": "Does not include the 24,000 figure or the 'exploding' language, and the summary focuses on causes rather than scale. Readers get less sense of the size of the problem from this text alone.",
+      "outlet": "nyt",
+      "quote": "often financially dependent"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The main differences are emphasis and word choice rather than opposed framings. The dailymail headline, with 'exploding' and the 24,000 figure, is the most dramatic, possibly reflecting a tabloid style that favours shock. The nyt framing is more analytical about structural causes, and cbs and abc stay close to the report's wording, so no outlet shows strong or one-sided framing.",
+    "shared_facts": [
+     "A Vatican abuse prevention commission produced a critical in-house report.",
+     "The report says nuns and friars have suffered abuse, including sexual and spiritual abuse, by their superiors.",
+     "The report describes members of religious orders as particularly vulnerable.",
+     "All four outlets cover the same report and its main finding about abuse by superiors."
+    ],
+    "summary": "All four outlets report the same critical Vatican finding about abuse of nuns and friars by superiors, but the dailymail headline is the most sensational, while the nyt focuses on structural vulnerability and cbs and abc are more measured."
+   },
+   "scale": 10
+  },
+  "89b184e986": {
+   "analysed_at": "2026-12-04T09:46:16Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames Trump's response as combative (\"Rips\") and names the Washington Post as the source of a report Trump calls \"FALSE\". This casts the paper as the aggressor and Trump as the one pushing back.",
+      "outlet": "breitbart",
+      "quote": "Trump Rips Washington Post for 'FALSE' Report"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary leads with Trump's own harsh wording and his praise of Hegseth, giving his voice most of the space. The Post's reporting is given little detail beyond being called false.",
+      "outlet": "breitbart",
+      "quote": "\"FALSE AND COMPLETELY WITHOUT MERIT.\""
+     },
+     {
+      "kind": "word choice",
+      "observation": "Trump's informal praise of Hegseth is quoted directly. This adds a personal, promotional tone that the NBC summary does not carry.",
+      "outlet": "breitbart",
+      "quote": "Trump called Hegseth a \"Bad Ass\""
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline uses the neutral verb \"denies\" and the word \"reports\" without naming the outlet. It does not editorialise about the press.",
+      "outlet": "nbc",
+      "quote": "President Trump denies reports he spoke with allies"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary does not name the Washington Post or quote Trump's insults toward the report. It also leaves out Trump's praise of Hegseth.",
+      "outlet": "nbc",
+      "quote": "President Trump is denying reports he spoke with allies about replacing Secretary of Defense Pete Hegseth."
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary adds an analyst's point about political constraints, namely possible challenges from the Democratic majority in the incoming Congress. This shifts the story toward its political consequences, which Breitbart does not mention.",
+      "outlet": "nbc",
+      "quote": "challenges from the Democratic majority in the incoming Congress"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NBC uses \"Secretary of Defense\" while Breitbart uses \"Secretary of War\". The two labels differ in the title used for the department, though both refer to the same post.",
+      "outlet": "nbc",
+      "quote": "Secretary of Defense Pete Hegseth"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences probably reflect the outlets' editorial approaches and audiences. Breitbart, which is sympathetic to Trump, possibly favours his framing, using \"Rips\", his quoted insults and his praise of Hegseth. NBC uses more neutral verbs and adds an analytical angle on Congress, but it omits Trump's own words. Only the short summaries were provided, so these observations are limited, and Breitbart shows the stronger framing, not an extreme one.",
+    "shared_facts": [
+     "President Trump denies a report that he sought to replace Pete Hegseth.",
+     "Pete Hegseth holds the top Pentagon post, and both articles describe him as its secretary.",
+     "The denial concerns reports that Trump spoke with allies about replacing Hegseth.",
+     "Trump has expressed support for Hegseth in the coverage."
+    ]
+   },
+   "scale": 10
+  },
+  "8aaa7be8ca": {
+   "analysed_at": "2026-12-04T09:45:35Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline uses the enthusiastic sports phrase \"nails three field goals\", which puts Tucker's performance at the centre and reads as praise. The Guardian reports the same kicks more neutrally.",
+      "outlet": "fox",
+      "quote": "nails three field goals"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Fox frames the story around Tucker's return and his \"10-game suspension\", a redemption-style angle. The Guardian's headline and summary centre Kenneth Walker's go-ahead touchdown and Mahomes's passing, so the same game is given a different protagonist.",
+      "outlet": "fox",
+      "quote": "made his return after two seasons and a 10-game suspension"
+     },
+     {
+      "kind": "omission",
+      "observation": "Fox gives no final score, no go-ahead touchdown and no quarterback stats. It also does not say Tucker missed a kick, which the Guardian reports.",
+      "outlet": "fox",
+      "quote": "snapped the Los Angeles Rams' win streak"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian gives the concrete details: the 17-10 score, Walker's go-ahead touchdown with 10:55 left, Mahomes's 315 passing yards, and the exact five-game streak. Its tone is factual and it qualifies Tucker's record as three of four attempts.",
+      "outlet": "guardian",
+      "quote": "Justin Tucker made three of his four field-goal attempts in his debut"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The Guardian uses the neutral verb \"lifts\" in its headline, and its summary does not describe the suspension. The lack of suspension context in the excerpt may leave out why Tucker's return matters to some readers.",
+      "outlet": "guardian",
+      "quote": "Kenneth Walker lifts Chiefs past Rams"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The two texts cover the same facts with different emphasis. Fox's choice of Tucker's comeback and enthusiastic wording like \"nails\" may reflect a sports-entertainment or fan-interest editorial line, while the Guardian's headline and summary are more neutral and detailed. Neither text shows strong or loaded framing, and the gap is mostly one of emphasis and omitted detail.",
+    "shared_facts": [
+     "The Kansas City Chiefs beat the Los Angeles Rams on a Thursday night.",
+     "The win snapped the Rams' winning streak.",
+     "Justin Tucker made his Chiefs debut and kicked three field goals.",
+     "Tucker had been away from the game for two seasons, according to Fox's summary.",
+     "Both pieces present the result as a Chiefs win over the Rams."
+    ],
+    "summary": "Both outlets report the same Chiefs win over the Rams with Tucker's debut, but Fox frames it as Tucker's redemption and the Guardian as a neutral, detailed game report led by Walker and Mahomes."
    },
    "scale": 10
   },
@@ -4598,6 +5883,64 @@
    },
    "scale": 10
   },
+  "95dc2838a5": {
+   "analysed_at": "2026-12-04T09:46:56Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline frames the story as a comparison in which Banks has 'more questions' for Lutnick than for a 'tech boss'. The label 'tech boss' for Huang is informal and casts Lutnick as the more suspect figure, though the summary gives no evidence for that.",
+      "outlet": "breitbart",
+      "quote": "'I Have More Questions' for Commerce Secretary Lutnick than for Jensen Huang"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary does not say what Banks's questions concern, what Lutnick is accused of, or whether Lutnick has responded. The reader gets a pointed quote without context.",
+      "outlet": "breitbart",
+      "quote": "said after Jensen Huang testified that he has more questions for the commerce secretary"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The piece is built around a short video clip and a personal quote from a single senator, which tends to make the story a matter of one lawmaker's suspicion rather than a procedural record.",
+      "outlet": "breitbart",
+      "quote": "VIDEO -- Republican Sen. Jim Banks"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The NBC piece is procedural and escalating in tone. It reports a formal step (a motion to subpoena) and sets out the process (a transcribed interview on December 17 before the Senate Banking Committee) without characterizing Lutnick.",
+      "outlet": "nbc",
+      "quote": "called for a motion to subpoena Commerce Secretary Howard Lutnick to testify"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NBC uses the formal title 'Commerce Secretary Howard Lutnick' and neutral verbs such as 'calls for' and 'ensure his appearance'. It does not use loaded terms or personal characterizations.",
+      "outlet": "nbc",
+      "quote": "ensure his appearance for a transcribed interview with the panel on December 17"
+     },
+     {
+      "kind": "omission",
+      "observation": "NBC does not mention Jensen Huang or the testimony that Breitbart reports, so the two articles overlap only partly in what they cover.",
+      "outlet": "nbc",
+      "quote": "Sen. Thom Tillis, R-N.C., called for a motion to subpoena"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both outlets describe the Lutnick oversight in fairly neutral terms, and both quote Republicans. The Breitbart headline, with its 'tech boss' label and comparison to Huang, implicitly casts Lutnick as the more questionable figure, and possibly the outlet's editorial interest or the choice of a single quote drives this. NBC's framing is procedural and shows no strong framing, so the gap is modest and the Breitbart framing is the one that stands out.",
+    "shared_facts": [
+     "Commerce Secretary Howard Lutnick is the official under Senate scrutiny.",
+     "Both articles are dated December 3, 2026.",
+     "Both senators, Jim Banks (R-IN) and Thom Tillis (R-N.C.), are Republicans questioning Lutnick.",
+     "Both pieces concern Senate oversight of Lutnick, and Breitbart's piece also involves testimony from Jensen Huang."
+    ],
+    "summary": "Breitbart frames Republican Sen. Banks's remarks as a pointed comparison of Lutnick and Jensen Huang, while NBC reports Sen. Tillis's procedural call to subpoena Lutnick in neutral, institutional language."
+   },
+   "scale": 10
+  },
   "95fd6654cb": {
    "analysed_at": "2026-12-03T18:13:27Z",
    "effort": "high",
@@ -4722,6 +6065,18 @@
      "The escape involved a New Mexico Corrections Department transport vehicle."
     ],
     "summary": "Both outlets report the same capture of escaped pregnant inmate Rebecca Taylor, but Fox frames it as a police manhunt with charged wording, while the NYT gives a neutral account with more context about her prenatal trip."
+   },
+   "scale": 10
+  },
+  "9a0bd54415": {
+   "analysed_at": "2026-12-04T09:45:05Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "partial": true,
+    "score_reason": "All three outlets report the same suit with similar facts and none quotes a source directly, so the differences are mostly in wording. The Daily Mail framing is the most loaded, with \"tell-all\", \"first-ever\" and scare-quoted \"defamatory\", and it may aim at a sensational audience, though this is a guess. The NYT summary is the most neutral, attributing the allegations to the book, and ABC sits between them."
    },
    "scale": 10
   },
@@ -5100,6 +6455,52 @@
    },
    "scale": 10
   },
+  "a275abc5d0": {
+   "analysed_at": "2026-12-04T09:44:49Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline says Trump \"Rips\" the paper and quotes his all-caps rebuttal and his \"Bad Ass\" praise of Hegseth. This puts Trump's voice and attack front and centre, with no outside voice or context about the report's sourcing.",
+      "outlet": "breitbart",
+      "quote": "Trump Rips Washington Post for 'FALSE' Report"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "\"Doubles down\" frames Trump's stance as firm conviction. Fox also adds a claim that the Post \"never sought his comment\", presented as Trump's assertion. Neither detail appears in the other texts, so the framing leans toward Trump's account of the dispute.",
+      "outlet": "fox",
+      "quote": "Trump doubles down on Hegseth support, denies searching for replacement"
+     },
+     {
+      "kind": "omission",
+      "observation": "NBC drops Trump's insults and praise and reports the denial in neutral terms. It narrows the denial to talks with allies, which the other two do not mention. It also adds analysis of how a move could face challenges from the Democratic majority in the incoming Congress, which shifts the focus to political consequences rather than Trump's reaction.",
+      "outlet": "nbc",
+      "quote": "President Trump denies reports he spoke with allies about replacing Pete Hegseth"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "NBC cites an analyst, Jonathan Allen, on congressional challenges, which the other two outlets do not include. This gives NBC a wider frame than the Trump-versus-Post exchange in the other texts.",
+      "outlet": "nbc",
+      "quote": "Jonathan Allen discusses how a potential move could see challenges from the Democratic majority"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis and wording rather than fact. Breitbart and Fox use Trump-centred verbs and quotes (\"Rips\", \"doubles down\", \"Bad Ass\") and Fox repeats Trump's unverified claim about the Post, which may reflect an audience that favours Trump's account, though this is a guess. NBC is the most neutral, with no loaded verbs and an added analyst view, but it also omits the Trump quotes, so the gap is moderate rather than sharp.",
+    "shared_facts": [
+     "Trump denied a Washington Post report that he is seeking to replace Pete Hegseth.",
+     "Trump said he is very happy with Hegseth.",
+     "Trump criticized the Washington Post in his response.",
+     "The denial concerns reports about replacing Hegseth as defense secretary."
+    ],
+    "summary": "All three outlets report Trump's denial of the Washington Post report on replacing Hegseth, but Breitbart and Fox foreground Trump's combative language and praise, while NBC gives a more neutral account with added congressional context."
+   },
+   "scale": 10
+  },
   "a288c58d38": {
    "analysed_at": "2026-12-02T16:10:05Z",
    "effort": "high",
@@ -5271,6 +6672,18 @@
      "Both pieces report the latest statistics as the highest level since records began, using the 1967 Abortion Act period as context in the Daily Mail summary."
     ],
     "summary": "Both outlets report record abortion levels in England and Wales for 2024, but the Daily Mail emphasises raw numbers and a rise among older women while the Guardian emphasises rates and the youngest high-rate group."
+   },
+   "scale": 10
+  },
+  "a68550866b": {
+   "analysed_at": "2026-12-04T09:42:54Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "partial": true,
+    "score_reason": "The differences are mainly in framing and emphasis, not in facts. Daily Mail's headline puts Trump's insult and 'snubbed' grievance first, which is the most loaded framing, and it likely reflects a tabloid focus on personal conflict. ABC is the most neutral, and BBC and NYT emphasize institutional credibility, with NYT's 'tarnish its reputation' the strongest evaluative line outside Daily Mail. The summaries are short, so these readings rest on headlines and deks only."
    },
    "scale": 10
   },
@@ -5480,6 +6893,64 @@
    },
    "scale": 10
   },
+  "b2c4d96e27": {
+   "analysed_at": "2026-12-04T09:44:34Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Describes the claims as a 'smear campaign' and says they come from 'the grubbiest corners of the internet', and calls him a 'sex pest'. These are the outlet's own charged labels, which go beyond what Jason says and frame the allegations as malicious.",
+      "outlet": "dailymail",
+      "quote": "online sex abuse smear campaign"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses dramatic emotional framing ('emotionally hits out', 'in tatters'), which makes the story more personal and sensational than the more restrained reporting of the other two outlets.",
+      "outlet": "dailymail",
+      "quote": "emotionally hits out"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Describes the material neutrally as 'online claims of sexual misconduct' and puts 'gossip' in Jason's voice, so the outlet reports his view without adopting its own label.",
+      "outlet": "guardian",
+      "quote": "denies online claims of sexual misconduct"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Focuses on Jason's direct denial in strong, plain language ('nasty and false', 'all lies'), with a short, measured headline that does not add the outlet's own descriptors.",
+      "outlet": "bbc",
+      "quote": "nasty and false"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary does not mention the effect on his career, which the Mail and Guardian both emphasise ('in tatters'). This is a difference in what is included, not necessarily bias.",
+      "outlet": "bbc",
+      "quote": "David Jason says online allegations of being sexual predator are 'nasty and false'"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary is cut off mid-quote ('put on trial by…'), so the full reasoning Jason gives is not visible in this text.",
+      "outlet": "guardian",
+      "quote": "I have been put on trial by…"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The Daily Mail's headline and summary use the most loaded language ('smear campaign', 'sex pest', 'emotionally hits out'), which is possibly aimed at a readership that favours sympathetic celebrity coverage. The Guardian and BBC stick closer to Jason's own words, though the BBC leaves out the career impact. The differences are real but limited to tone and wording, since all three report the same denial and the same single source.",
+    "shared_facts": [
+     "David Jason, 86, has responded to online allegations that he is a sexual predator or engaged in sexual misconduct.",
+     "Jason says the online claims are not true and that he is not a sexual predator.",
+     "All three outlets rely on Jason's own statements; none quotes an accuser, a third party, or a representative.",
+     "The claims circulated online, and Jason says he wants to 'put the record straight' (BBC) or has been 'put on trial' (Guardian)."
+    ],
+    "summary": "All three outlets report Jason's denial of online sexual-predator claims, but the Daily Mail frames the story most sensationally with labels like 'smear campaign' and 'sex pest', while the Guardian and BBC stay closer to Jason's own wording."
+   },
+   "scale": 10
+  },
   "b35d24b72d": {
    "analysed_at": "2026-12-03T18:15:51Z",
    "effort": "high",
@@ -5661,6 +7132,64 @@
    },
    "scale": 10
   },
+  "b542a435ae": {
+   "analysed_at": "2026-12-04T09:47:14Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Breitbart calls Hasina \"Exiled PM\" and \"Deposed prime minister\" and frames her return as \"controversial\". These labels add a dramatic, adversarial tone that ABC's more neutral \"former Prime Minister\" avoids.",
+      "outlet": "breitbart",
+      "quote": "Deposed prime minister Sheikh Hasina seemingly delayed her controversial return"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline foregrounds the death penalty Hasina faces, a point ABC's text does not raise. This puts the most severe possible outcome at the centre of the story and may lead readers to a stronger view of her case.",
+      "outlet": "breitbart",
+      "quote": "Where She Faces Death Penalty"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Breitbart's key claim comes from an unnamed aide who says the timing must be secret to avoid \"sabotage\" by the current government. The government's side is not given, so the account stays with Hasina's camp, and the word \"sabotage\" is presented without challenge.",
+      "outlet": "breitbart",
+      "quote": "to avoid “sabotage” by the current government"
+     },
+     {
+      "kind": "omission",
+      "observation": "Breitbart does not mention the political violence that ABC reports followed Hasina's announcement. It also leaves out the government's refusal and extradition demand, so readers get less of the context behind the delay.",
+      "outlet": "breitbart",
+      "quote": "Report: Exiled PM Sheikh Hasina Delays Return to Bangladesh"
+     },
+     {
+      "kind": "word choice",
+      "observation": "ABC uses neutral labels such as \"former Prime Minister\" and attributes the delay as Hasina saying it \"could be delayed\". Its hedged wording is closer to a plain account of what was said.",
+      "outlet": "abc",
+      "quote": "Bangladesh’s former Prime Minister Sheikh Hasina says her return from exile could be delayed"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "ABC gives the government's position (\"insists on extradition\", \"refused her terms\") and ties her announcement to \"political violence\". This places more blame on Hasina's side for the unrest, which Breitbart does not mention, and gives a fuller picture of the dispute.",
+      "outlet": "abc",
+      "quote": "her initial announcement triggered political violence"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The two texts differ in word choice and emphasis: Breitbart uses labels like \"Deposed\" and \"Exiled\", stresses the death penalty in its headline, and relies on an aide's claim of \"sabotage\" without the government's view. ABC is more neutral in its labels and includes the government's position and the political violence. Breitbart's framing seems to show the stronger slant, possibly reflecting its editorial stance toward Hasina's camp, but the summaries are short, so this is an inference from limited text.",
+    "shared_facts": [
+     "Sheikh Hasina, Bangladesh's former prime minister, is abroad and planned a return to Bangladesh.",
+     "Her return has been delayed or may be delayed.",
+     "The Bangladesh government opposes or refuses her terms and insists on extradition, per ABC; Breitbart does not describe the government's position.",
+     "Her return is controversial and linked to the current government."
+    ],
+    "summary": "Breitbart frames Hasina's delayed return as a dramatic, sourced-to-her-aide story stressing her death-penalty risk, while ABC gives a more neutral account that includes the government's extradition stance and the political violence her announcement triggered."
+   },
+   "scale": 10
+  },
   "b57d47db83": {
    "analysed_at": "2026-12-03T18:15:41Z",
    "effort": "high",
@@ -5710,6 +7239,65 @@
      "Lawmakers described Teter as forthright"
     ],
     "summary": "All three outlets report that lawmakers said Nvidia's general counsel Tim Teter's closed-door testimony contradicted CEO Jensen Huang's, with Breitbart framing it most sharply around compliance doubts and ABC staying most neutral."
+   },
+   "scale": 10
+  },
+  "b59812ca26": {
+   "analysed_at": "2026-12-04T09:42:30Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Fox foregrounds the American toll (69 Americans) and adds an inferred total, 'pushing the probable death toll above 5,000'. None of the other articles gives a total death toll, so this is Fox's own addition and it puts the story's national-interest angle first.",
+      "outlet": "fox",
+      "quote": "including 69 Americans"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline frames survivors against a 'bitter Himalayan winter', a dramatic, weather-driven image that the other outlets do not use. It shifts the story toward ongoing hardship rather than the administrative declaration.",
+      "outlet": "fox",
+      "quote": "survivors face bitter Himalayan winter"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "ABC describes the foreign victims as 'hundreds of foreign nationals' rather than naming a country, a more general framing than Fox's American-specific one.",
+      "outlet": "abc",
+      "quote": "including hundreds of foreign nationals"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "CBC is the most practical, centring compensation and benefits for families. Its framing is administrative and does not add emotional or dramatic language.",
+      "outlet": "cbc",
+      "quote": "allowing families to seek compensation and death benefits"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The BBC uses humanitarian language ('Grieving families', 'legal limbo') that appeals to emotion more than the others. Its headline, 'confirms thousands more deaths', also presents the declaration as confirmation of an increase rather than a legal reclassification, which is a different angle.",
+      "outlet": "bbc",
+      "quote": "Grieving families of around 4,000 victims previously listed as missing will no longer be stuck in legal limbo"
+     },
+     {
+      "kind": "omission",
+      "observation": "The BBC summary does not mention the foreign nationals or the American or other national breakdown that Fox and ABC include.",
+      "outlet": "bbc",
+      "quote": "Nepal confirms thousands more deaths from August floods"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis rather than factual disagreement. Fox shows the strongest framing: the American-nationality angle, the 'bitter Himalayan winter' image and an inferred total above 5,000 that the others do not state. The BBC's emotional wording and CBC's practical focus are different choices, possibly reflecting different audiences or editorial lines, but none of them contradicts the others. Possibly Fox's choices reflect a US readership, though the texts alone do not show this.",
+    "shared_facts": [
+     "Nepal has officially declared thousands of people missing in the August 2026 floods dead, about 3,915 or nearly 4,000 by the Fox and CBC figures.",
+     "The declaration covers people from the Aug. 26 flash floods.",
+     "Foreign nationals are among those declared dead.",
+     "The declaration lets families move forward legally, including toward closure and death certificates.",
+     "The reporting is dated 3 December 2026."
+    ],
+    "summary": "All four outlets report the same declaration that nearly 4,000 missing flood victims are now officially dead, but Fox adds an American angle and a dramatic winter framing that the others do not use."
    },
    "scale": 10
   },
@@ -6150,6 +7738,57 @@
    },
    "scale": 10
   },
+  "ba8b00c20a": {
+   "analysed_at": "2026-12-04T09:45:58Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls the recipients \"convicted criminals\", a label that stresses their offender status. The Guardian uses the neutral \"people\".",
+      "outlet": "dailymail",
+      "quote": "over 60 convicted criminals"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Describes the action as a \"massive clemency wave\" and \"sweeping\" pardons, which is more dramatic than the Guardian's \"dozens of pardons and commutations\".",
+      "outlet": "dailymail",
+      "quote": "massive clemency wave"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Places the grants in historical context by comparing them with the January 6 pardons, presenting the move as the largest single-day clemency of the second term. The Daily Mail summary does not include this comparison.",
+      "outlet": "guardian",
+      "quote": "largest single-day act of clemency since sweeping pardons for January 6 rioters"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Daily Mail summary does not mention the January 6 comparison or any scale context, so readers get the size of the move without a benchmark.",
+      "outlet": "dailymail",
+      "quote": "President Donald Trump granted pardons and commutations to 63 individuals on Thursday."
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses the neutral \"more than 60 people\" in the headline and avoids characterising the recipients' records.",
+      "outlet": "guardian",
+      "quote": "pardons and commutations to more than 60 people"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The two texts agree on the core facts, and the differences are mainly in wording. The Daily Mail headline and summary use louder language (\"massive\", \"sweeping\", \"convicted criminals\"), which possibly reflects a tabloid house style that favours vivid framing, while the Guardian gives neutral wording plus historical context. Neither text is sharply opposed, and each summary is too short to show the full article, so the Daily Mail framing is the only one that looks strongly loaded.",
+    "shared_facts": [
+     "Donald Trump issued pardons and commutations on a Thursday.",
+     "The clemency covered more than 60 people (Daily Mail says 63).",
+     "The action was a single-day batch of clemency grants."
+    ],
+    "summary": "Both outlets report the same Thursday batch of more than 60 Trump clemency grants, but the Daily Mail uses \"convicted criminals\" and \"massive\" framing while the Guardian uses neutral wording and January 6 context."
+   },
+   "scale": 10
+  },
   "bbe42aeca8": {
    "analysed_at": "2026-12-03T18:17:01Z",
    "effort": "high",
@@ -6353,6 +7992,51 @@
      "The question is whether such bans violate the Second Amendment."
     ],
     "summary": "All four outlets report the same Supreme Court hearing on AR-15-style rifle bans, but Fox and the Guardian use more loaded wording ('make-or-break', 'activists') than NBC and Al Jazeera, which stay closer to neutral."
+   },
+   "scale": 10
+  },
+  "be207a724e": {
+   "analysed_at": "2026-12-04T09:46:10Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline and framing centre on Melania Trump's clothing and look rather than the ceremony itself, which the piece treats as a fashion story.",
+      "outlet": "dailymail",
+      "quote": "Melania turns up the heat in daring red leather"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The adjective \"daring\" and the phrase \"turns up the heat\" add a stylised, tabloid tone that ABC's text does not use.",
+      "outlet": "dailymail",
+      "quote": "daring red leather"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The ABC headline and summary are neutral and event-focused, stressing the tradition and the ceremony's history (\"104th National Christmas Tree lighting ceremony\") rather than any individual's appearance.",
+      "outlet": "abc",
+      "quote": "celebrating a Washington holiday tradition"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Daily Mail summary gives no detail about the ceremony's history or context beyond saying the tradition is kept alive, while ABC gives the edition number and the holiday framing.",
+      "outlet": "dailymail",
+      "quote": "keeping a beloved White House holiday tradition alive tonight"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both articles report the same event with the same core facts, so the gap is mainly in tone and emphasis. The Daily Mail piece possibly aims at a lifestyle or celebrity-interest readership, which would explain its focus on the outfit and its adjectives like \"daring\" and \"beloved\"; ABC's wording is plain and event-centred. The difference is clear but modest, and no outlet makes accusations or uses moral labels.",
+    "shared_facts": [
+     "President Donald Trump and First Lady Melania Trump take part in lighting the national Christmas tree",
+     "The lighting is a White House holiday tradition",
+     "The event takes place on the evening of the lighting, around the start of December 2026"
+    ],
+    "summary": "Both outlets report that the Trumps are lighting the national Christmas tree, but the Daily Mail frames it around Melania Trump's red leather outfit in a stylised tabloid tone, while ABC gives a neutral, event-focused account of the tradition."
    },
    "scale": 10
   },
@@ -7276,6 +8960,64 @@
    },
    "scale": 10
   },
+  "da121fba36": {
+   "analysed_at": "2026-12-04T09:43:27Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline presents the testimony as a firm admission that the chips were smuggled. The summary's hedged wording, 'now believes', is weaker than the headline's flat statement, so the headline is stronger than the body.",
+      "outlet": "breitbart",
+      "quote": "Acknowledges Company's Chips Were Smuggled into China"
+     },
+     {
+      "kind": "omission",
+      "observation": "Neither the headline nor the summary mentions the personal or intelligence-related questioning, so the piece covers only the chip issue.",
+      "outlet": "breitbart",
+      "quote": "computers with Nvidia's chips were smuggled into China"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The claim about Alice Huang is attributed to 'U.S. officials', and the summary is otherwise plain and descriptive. This is the most even-handed of the four texts.",
+      "outlet": "npr",
+      "quote": "whom U.S. officials say had contact with Chinese intelligence"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary leads with the personal dimension, calling it 'his affair' and 'first public testimony', which puts the relationship at the centre of the story. The chip point is hedged as 'did believe some restricted Nvidia chips reached China'.",
+      "outlet": "dw",
+      "quote": "his affair with a suspected Chinese intelligence asset"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "It labels Alice Huang a 'suspected Chinese spy' and frames the hearing around 'alleged chip smuggling' and a chairman's warning against a 'cover-up'. This adds an accusatory tone that the other outlets do not use, and the chairman's warning is presented without any response from Huang.",
+      "outlet": "france24",
+      "quote": "warning him not to take part in a cover-up"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The live 'REPLAY' format and the call to 'Watch our replay' give it a play-by-play character, which differs from the summary-style framing of the other outlets.",
+      "outlet": "france24",
+      "quote": "REPLAY: Nvidia CEO Jensen Huang testifies before US Congress"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences probably reflect each outlet's angle more than the facts. Breitbart's headline turns Huang's hedged 'now believes' into a flat admission, and it omits the affair and intelligence questions, which may suit a readership focused on China-chip policy. France24 uses the stronger accusatory labels 'suspected Chinese spy' and 'cover-up', and DW centres the affair, while NPR attributes its claims to officials. The framing is clearly different across the four, but no outlet makes claims that contradict another's account.",
+    "shared_facts": [
+     "Nvidia CEO Jensen Huang testified before a Senate committee on Thursday, 3 December.",
+     "Lawmakers questioned him about how Nvidia's advanced AI chips reached China.",
+     "The hearing also covered his relationship with Alice Huang, whom the articles describe as a suspected Chinese intelligence asset or spy.",
+     "Huang said that some restricted Nvidia chips or computers reached China through 'leakages' in supply chains."
+    ],
+    "summary": "All four outlets report the same Senate testimony by Jensen Huang on chip leakages to China and his ties to Alice Huang, but Breitbart's headline turns a hedged account into a firm admission, France24 and DW use the sharper labels of spy and affair, and NPR stays closest to a neutral, attributed account."
+   },
+   "scale": 10
+  },
   "dd7c4a1e81": {
    "analysed_at": "2026-12-01T02:12:27Z",
    "effort": "high",
@@ -7322,6 +9064,70 @@
    },
    "scale": 10
   },
+  "dd976a9e8e": {
+   "analysed_at": "2026-12-04T09:43:36Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Puts 'accident' in scare quotes and pairs it with 'But Reports Blame Houthis', which signals doubt about Syria's account. The summary does not explain who the reports come from, so the skepticism rests mainly on the headline.",
+      "outlet": "breitbart",
+      "quote": "Syria Says 'Accident' Killed Senior Military Officers"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The summary attributes the cause only to the Syrian government and says nothing about the Houthi claim in the body text, so the reader gets the contested cause mainly from the headline's unnamed 'Reports'.",
+      "outlet": "breitbart",
+      "quote": "But Reports Blame Houthis"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "Describes the Houthis as 'Iran-backed Houthi rebels' and calls the event a 'Houthi attack' in the headline, presenting the attribution as settled. The label adds a political frame that other outlets leave out.",
+      "outlet": "nbc",
+      "quote": "Iran-backed Houthi rebels"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Attributes the cause to 'officials told The Associated Press', so the attribution is explicit but the headline states it flatly.",
+      "outlet": "nbc",
+      "quote": "officials say"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Keeps both sides visible by attributing each claim: Syria's account is 'Syria says', and the Houthi account is 'as Houthis claim attack'. It uses 'exercise' as the setting, which is Syria's framing.",
+      "outlet": "bbc",
+      "quote": "Naval chief was killed during Saudi exercise, Syria says"
+     },
+     {
+      "kind": "omission",
+      "observation": "Uses the neutral 'Die in Incident' and does not name a cause or attacker in the headline. The summary adds the Saudi campaign against the Houthis as context, which points toward the conflict without asserting who caused the deaths.",
+      "outlet": "wsj",
+      "quote": "Die in Incident at Saudi Military Base"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Emphasis falls on the wider Saudi effort to rally other nations against the Houthis, which is political context not present in the other summaries.",
+      "outlet": "wsj",
+      "quote": "tries to rally other nations to back its fight against Yemen’s Houthi rebels"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The main differences are in how the cause is framed. Breitbart's scare-quoted 'accident' and 'But Reports Blame Houthis' cast doubt on the Syrian account, and NBC's 'Iran-backed Houthi rebels' adds a loaded label; the BBC attributes both claims clearly, and the WSJ stays neutral on cause. Possibly the Breitbart headline reflects an editorial skepticism toward official accounts, and the NBC label reflects a wire-style description, but the texts alone cannot show the motive. Breitbart and NBC show the strongest framing, though the summaries are short and the differences are moderate.",
+    "shared_facts": [
+     "Four Syrian military officers were killed in an incident in Saudi Arabia on Thursday.",
+     "The dead include Syria's navy commander (head of the Syrian Navy).",
+     "Syrian officials or the Syrian government confirmed the deaths.",
+     "The Houthis of Yemen are involved in the account, either as the attackers or as claimants of an attack on Saudi bases."
+    ],
+    "summary": "All four outlets report the same deaths of four Syrian officers, including the navy chief, in Saudi Arabia, but they differ on how firmly to attribute the cause: Breitbart questions Syria's 'accident' account, NBC calls the event a Houthi attack, the BBC attributes both claims, and the WSJ stays neutral on cause."
+   },
+   "scale": 10
+  },
   "de0786b924": {
    "analysed_at": "2026-12-01T19:25:18Z",
    "effort": "high",
@@ -7358,6 +9164,64 @@
      "The dead were from Senegal.",
      "Authorities said the news on Tuesday."
     ]
+   },
+   "scale": 10
+  },
+  "e2b04947eb": {
+   "analysed_at": "2026-12-04T09:45:50Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline frames Warren's remark as a \"Claims\" and puts it in quotation marks, which signals that the accusation is an assertion rather than an established finding. The summary uses the neutral verb \"accused\".",
+      "outlet": "breitbart",
+      "quote": "Claims Nvidia CEO Jensen Huang 'Demonstrably Lied to Congress'"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The headline attaches the party label \"Democrat\" to Warren before her name, which foregrounds her partisan identity. The Guardian does not add a party label.",
+      "outlet": "breitbart",
+      "quote": "Democrat Sen. Elizabeth Warren"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary gives no context about why Huang is before lawmakers, such as his reinstatement or the questions about Chinese chip sales. The accusation is presented with little background.",
+      "outlet": "breitbart",
+      "quote": "accused Nvidia CEO Jensen Huang of lying to congress during a hearing Thursday with lawmakers"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline uses \"says\" for Warren's remark, which reports the claim without signalling doubt. It also frames the hearing as lawmakers who \"grill\" Huang, a more adversarial verb than neutral reporting.",
+      "outlet": "guardian",
+      "quote": "Elizabeth Warren says Jensen Huang 'lied to Congress'"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary adds background on the hearing's subject: Huang's relationship with a \"suspected Chinese asset\" and how Nvidia chips reached China. This context is absent from the Breitbart text. The phrase is presented as the topic of questioning, not as a finding.",
+      "outlet": "guardian",
+      "quote": "relationship with a suspected Chinese asset, how Nvidia chips have ended up in China"
+     },
+     {
+      "kind": "other",
+      "observation": "The item is a closed live blog, so it covers the hearing as an ongoing news event with a wider set of questions. Breitbart's item is a short video-style clip post.",
+      "outlet": "guardian",
+      "quote": "This live blog is now closed."
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in wording and included context rather than in the facts. Breitbart's headline adds a party label and the word \"Claims\", which possibly reflects an editorial line that distrusts Warren, while the Guardian gives more background on why Huang was questioned. Neither text quotes Huang's response, so neither framing can be checked against his side, and the evidence for strong framing is limited to the Breitbart headline wording.",
+    "shared_facts": [
+     "Sen. Elizabeth Warren accused Nvidia CEO Jensen Huang of lying to Congress and said it is a felony.",
+     "The accusation came at a Senate banking hearing on Thursday where Huang faced lawmakers publicly.",
+     "Huang was questioned by lawmakers at the hearing.",
+     "Huang had been reinstated as Nvidia CEO before the hearing (Guardian summary)."
+    ],
+    "summary": "Both outlets report Warren's accusation that Huang lied to Congress, but Breitbart's headline frames it as a partisan \"Claims\" while the Guardian reports it as a \"says\" with more context on the hearing."
    },
    "scale": 10
   },
@@ -7751,6 +9615,70 @@
    },
    "scale": 10
   },
+  "f2f0ef6f6b": {
+   "analysed_at": "2026-12-04T09:43:10Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 6,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline states as fact that the death penalty in California 'is racist', while the attributed 'claims' only frames the statement as Bonta's. The summary says 'racially biased and unconstitutional', which presents the accusation more strongly than the other outlets.",
+      "outlet": "nypost",
+      "quote": "Death penalty in California is racist"
+     },
+     {
+      "kind": "word choice",
+      "observation": "'Spared 548 inmates' implies leniency granted as a favour, where 'commuted' (used by Fox and NYT-adjacent framing) is the neutral legal term. This tilts the reader's view of Newsom's action.",
+      "outlet": "nypost",
+      "quote": "after Gavin Newsom spared 548 inmates"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline frames Bonta as refusing to do his job ('refuses to defend it in court'), an adversarial framing. The summary says 'won't seek capital punishment', which is more absolute than the NYT's account that the move 'could eventually' prevent prosecutors from seeking the death penalty.",
+      "outlet": "fox",
+      "quote": "refuses to defend it in court"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary gives no reason for Bonta's position beyond the legal claim and the commutations; it omits his stated view that capital punishment has been applied with racial bias, which the NYT and NY Post both include.",
+      "outlet": "fox",
+      "quote": "says California won't seek capital punishment"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The NYT attributes the racial-bias view as Bonta's belief ('said he believes') and notes the practical consequence is only possible and eventual. This is the most measured framing, presenting the position without endorsing or labelling it.",
+      "outlet": "nyt",
+      "quote": "said he believes that capital punishment has been applied with racial bias"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The LA Times frames the story procedurally, as Bonta asking 'a judge to find' the death penalty unconstitutional, and describes the commutations vaguely as 'hundreds of death sentences'. It omits the racial-bias rationale and the exact count, which makes it the least colourful account but also the least specific.",
+      "outlet": "latimes",
+      "quote": "asked a judge to find that the death penalty violates California's Constitution"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The LA Times is the only outlet to place the move in a state court proceeding. Other outlets do not mention a court filing, so the procedural detail is unique to this text.",
+      "outlet": "latimes",
+      "quote": "Bonta tells state court"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The NY Post stands out most, with the headline label 'is racist' and the word 'spared' presenting the story in moral terms, possibly to suit a readership hostile to the policy. Fox's 'refuses to defend' and its omission of Bonta's racial-bias reasoning give it a moderately adversarial tone, while the NYT and LA Times stay closer to neutral reporting, the LA Times being the most procedural. The evidence is limited to headlines and summaries, so these reasons are possible rather than confirmed.",
+    "shared_facts": [
+     "California Attorney General Rob Bonta says the state's death penalty is unconstitutional or violates the state constitution.",
+     "Bonta will not defend the death penalty in court, and California will not seek capital punishment under his position.",
+     "Gov. Gavin Newsom commuted death row sentences, 548 of them according to Fox and the New York Post, to life terms.",
+     "Bonta's move follows Newsom's commutations and relates to the state's capital punishment law."
+    ],
+    "summary": "All four outlets report the same core facts, that Bonta says the California death penalty is unconstitutional and will not defend it after Newsom's commutations, but the New York Post's 'racist' label and 'spared' wording frame it far more loadedly than the NYT's and LA Times' measured accounts."
+   },
+   "scale": 10
+  },
   "f770631664": {
    "analysed_at": "2026-12-03T18:17:26Z",
    "effort": "high",
@@ -7859,6 +9787,129 @@
      "The fine is tied to the film's comment about the statue."
     ],
     "summary": "Both outlets report the same Florence court fine over the 6 Underground joke, but the Daily Mail frames it as a comic, crude punchline while the Guardian reports it as a legal matter with the sum and an allegation hedge."
+   },
+   "scale": 10
+  },
+  "f94ec19968": {
+   "analysed_at": "2026-12-04T09:42:21Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls the site 'secretive' in the headline, an editorial descriptor that is not used by the other outlets and frames the facility as hiding something.",
+      "outlet": "dailymail",
+      "quote": "Russia's secretive nuclear research centre"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Writes that officials 'claim' there is no threat to the public. 'Claim' signals doubt about the official assurance, whereas the other outlets report such statements neutrally or as fact.",
+      "outlet": "dailymail",
+      "quote": "Officials claim 'no threat to public'"
+     },
+     {
+      "kind": "omission",
+      "observation": "The headline and summary never mention the five deaths or the fire, focusing on the facility's own description of an incident with 'serious consequences'. This is a more institutional, attributed framing that leaves out the most serious human fact.",
+      "outlet": "guardian",
+      "quote": "reports incident with 'serious consequences'"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Frames the event almost entirely through the facility's own statements ('the facility said', 'It added'), with no independent or official source other than the centre.",
+      "outlet": "guardian",
+      "quote": "the facility said"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Describes the centre as Russia's 'main nuclear arms research centre', stressing a weapons link that the other outlets do not use. This may be an editorial choice to highlight the military angle.",
+      "outlet": "sky",
+      "quote": "main nuclear arms research centre"
+     },
+     {
+      "kind": "omission",
+      "observation": "Does not include the reassurances about environmental or radiation risk that the Daily Mail, Guardian and Al Jazeera report, so the piece leaves the risk picture more open.",
+      "outlet": "sky",
+      "quote": "Five die in 'emergency' at Russia's main nuclear research centre"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses 'staff' for the dead, which personalises them as workers, and puts 'incident' in scare quotes, which tends to minimise the event by implying the official label is doubtful.",
+      "outlet": "aljazeera",
+      "quote": "Five staff killed in fire 'incident'"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Attributes the radiation reassurance to 'Emergency services', a different source from the facility's own statements in the other articles, which gives the reassurance a separate, seemingly independent basis.",
+      "outlet": "aljazeera",
+      "quote": "Emergency services say radiation levels are within normal range"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Most differences are in wording and sourcing rather than tone, and the outlets largely agree on the core facts. The Daily Mail stands out most with 'secretive' and 'claim', which cast the facility and officials as doubtful, and the Guardian's headline leaves out the deaths and fire, possibly to focus on the facility's own account. Sky's 'nuclear arms' label and Al Jazeera's scare quotes around 'incident' are smaller, plausibly editorial choices, and no article shows strong framing.",
+    "shared_facts": [
+     "An incident occurred on Thursday evening at Russia's nuclear research centre in the Nizhny Novgorod region.",
+     "The incident happened during routine work.",
+     "The centre or officials described it as a serious emergency.",
+     "Five people died.",
+     "The facility or officials said there was no threat to the public or environment, or radiation was within normal range."
+    ],
+    "summary": "All four outlets report five deaths in an emergency at a Russian nuclear research centre, but the Daily Mail's 'secretive' and 'claim' framing is the most sceptical of official assurances, while the Guardian's headline omits the deaths."
+   },
+   "scale": 10
+  },
+  "fb8fff3dd9": {
+   "analysed_at": "2026-12-04T09:44:01Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Frames the subpoena as conditional on Lutnick skipping the hearing, and describes the chip smuggling as 'alleged', a hedge the other outlets do not use in their summaries.",
+      "outlet": "nypost",
+      "quote": "if he skips upcoming Nvidia hearing"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Centers the action on one senator's call: Tillis 'called for a motion' to subpoena. This describes a step in the process rather than a completed vote, and the summary does not give the committee's result.",
+      "outlet": "nbc",
+      "quote": "Sen. Thom Tillis, R-N.C., called for a motion to subpoena"
+     },
+     {
+      "kind": "word choice",
+      "observation": "States the outcome flatly as a completed committee action ('authorizes subpoena') and gives the Dec. 17 appearance as expected, with no partisan framing. This is the most neutral, procedural tone of the four.",
+      "outlet": "cbs",
+      "quote": "Senate Banking Committee authorizes subpoena to Howard Lutnick"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Drops the committee vote and the smuggling context entirely. The story is built around a Republican senator's quote criticizing Lutnick relative to Huang, with a video framing. This shifts the story from a Senate oversight process to a personal rebuke of an administration official, which possibly reflects the outlet's audience interest in intra-party criticism.",
+      "outlet": "breitbart",
+      "quote": "'I Have More Questions' for Commerce Secretary Lutnick than for Jensen Huang"
+     },
+     {
+      "kind": "other",
+      "observation": "Says 'Senators vote' while CBS says the committee 'authorizes' the subpoena and NBC only says Tillis 'called for a motion', so the texts disagree or leave unclear whether a vote has already happened. The summaries do not settle which stage the process has reached.",
+      "outlet": "nypost",
+      "quote": "Senators vote to subpoena"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mainly in emphasis and procedural wording rather than loaded labels. Breitbart's piece, built around a Banks quote and omitting the committee action and smuggling context, shows the strongest framing, possibly reflecting an audience interested in intra-GOP criticism of an administration official. The NY Post's 'alleged' hedge and its conditional headline are milder, and CBS is the most neutral; the NBC and NY Post vote wording differs, which may reflect different stages of the process rather than bias.",
+    "shared_facts": [
+     "The Senate Banking Committee is moving to subpoena Commerce Secretary Howard Lutnick.",
+     "Lutnick is expected to appear on December 17 for a hearing or transcribed interview about Nvidia.",
+     "The questions concern what the Commerce Department knew about Nvidia's awareness of alleged advanced AI chip smuggling into China (stated in the NY Post summary; the others refer more generally to Nvidia).",
+     "Sen. Jim Banks and Sen. Thom Tillis are Republicans who are part of the Lutnick discussion, and Jensen Huang testified before the committee."
+    ],
+    "summary": "All four outlets report the Senate Banking Committee's move to subpoena Lutnick over the Nvidia chip questions, but Breitbart foregrounds a Republican senator's rebuke while CBS gives the most neutral procedural account."
    },
    "scale": 10
   },
