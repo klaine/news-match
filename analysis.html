@@ -340,7 +340,7 @@ footer p + p { margin-top: 4px; }
 <footer class="wrap">
   <p>Headlines and summaries come from each outlet's public RSS feed and link back to the original.</p>
   <p>Scores and reasons are written by an AI model from those texts alone. They are not checked by a person.</p>
-  <p><a href="./">Play News Match</a></p>
+  <p><a href="./">Play News Match</a> · <a href="search.html">Search past stories</a></p>
 </footer>
 
 <script>
@@ -520,8 +520,9 @@ async function load() {
   // A link to one round: show whatever list holds it.
   if (state.round) {
     const it = state.rounds.find((r) => r.id === state.round);
-    if (it && !(state.show === 'current' ? it.live : state.show === 'all' || state.show === `month:${it.month}`)) {
-      state.show = it.live ? 'current' : 'all';
+    // (Its own month, not the whole archive, which is a thousand cards to draw.)
+    if (it && it.status === 'ok' && !(state.show === 'current' ? it.live : state.show === 'all' || state.show === `month:${it.month}`)) {
+      state.show = it.live ? 'current' : `month:${it.month}`;
     }
   }
   buildControls();
@@ -1134,9 +1135,14 @@ function toggleRow(li, it, open) {
 function jumpToRound() {
   if (!state.round || state.jumped) return;
   const holder = document.querySelector(`#rounds [data-id="${CSS.escape(state.round)}"], #rows [data-id="${CSS.escape(state.round)}"]`);
+  const it = state.rounds.find((r) => r.id === state.round);
+  // A link from the archive page to a story not analysed yet (or one that failed): say so.
+  if (!holder && (!it || it.status !== 'ok')) {
+    state.jumped = true;
+    $('count').prepend(el('b', '', 'The linked story has no analysis yet. '));
+  }
   if (!holder) return;
   state.jumped = true;
-  const it = state.rounds.find((r) => r.id === state.round);
   if (holder.classList.contains('row')) toggleRow(holder, it, true);
   const card = holder.classList.contains('round') ? holder : holder.querySelector('.round');
   card.classList.add('target');

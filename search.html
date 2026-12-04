@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story archive · News Match</title>
+<meta name="description" content="Search and browse every story News Match has run, and play any of them.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='8' fill='%231c1b19'/%3E%3Cg fill='none' stroke='%23ff8a4c' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 10c7 0 7 12 14 12M9 22c7 0 7-12 14-12'/%3E%3C/g%3E%3Cg fill='%23f4f2ee'%3E%3Ccircle cx='9' cy='10' r='2.6'/%3E%3Ccircle cx='9' cy='22' r='2.6'/%3E%3Ccircle cx='23' cy='10' r='2.6'/%3E%3Ccircle cx='23' cy='22' r='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+(() => {
+  let t;
+  try { t = (JSON.parse(localStorage.getItem('news-match:v1')) || {}).theme; } catch { /* private mode */ }
+  const m = matchMedia('(prefers-color-scheme: dark)');
+  const apply = () => { document.documentElement.dataset.theme = t || (m.matches ? 'dark' : 'light'); };
+  apply();
+  m.addEventListener('change', apply);
+  window.setTheme = (next) => { t = next; apply(); };
+})();
+</script>
+<style>
+:root {
+  --bg: #f4f2ee;
+  --surface: #ffffff;
+  --surface-2: #ece9e3;
+  --text: #1c1b19;
+  --muted: #6b675f;
+  --line: #e0dbd2;
+  --accent: #d9480f;
+  --ok: #2f9e44;
+  --shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 28px rgb(0 0 0 / .06);
+  color-scheme: light;
+}
+/* Dark colours, keyed on data-theme like the other pages: set by the script in <head>. */
+:root[data-theme="dark"] {
+  --bg: #111110;
+  --surface: #1a1a19;
+  --surface-2: #242422;
+  --text: #edebe7;
+  --muted: #9b968d;
+  --line: #2e2d2b;
+  --accent: #ff8a4c;
+  --ok: #51cf66;
+  --shadow: none;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: inherit; }
+p, h1, h2, h3, ul, ol { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+
+header.top { position: relative; padding-top: 40px; padding-bottom: 16px; }
+.theme { position: absolute; top: 40px; right: 16px; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+.theme:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.theme svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.theme .moon { display: none; }
+:root[data-theme="dark"] .theme .sun { display: none; }
+:root[data-theme="dark"] .theme .moon { display: block; }
+.dateline { margin-bottom: 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dateline a { text-decoration: none; }
+.dateline a:hover { color: var(--text); }
+h1 { padding-right: 44px; font-size: clamp(28px, 4.5vw, 42px); line-height: 1.08; letter-spacing: -.03em; font-weight: 750; }
+.lede { margin-top: 10px; max-width: 66ch; font-size: 16px; color: var(--muted); }
+
+/* Controls: the search box on its own row, the menus and switches under it. On wide screens
+   they stick to the top while the results scroll. */
+.controls { display: grid; gap: 10px; padding: 10px 0 12px; }
+@media (min-width: 761px) {
+  .controls { position: sticky; top: 0; z-index: 5; margin: 0 -16px; padding: 10px 16px 12px; background: var(--bg); border-bottom: 1px solid var(--line); }
+}
+.controls-row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: end; }
+.field { display: grid; gap: 4px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+select, input[type="search"] { padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font-size: 14.5px; font-weight: 500; text-transform: none; letter-spacing: 0; }
+select { padding-right: 34px; max-width: 100%; }
+input[type="search"] { width: 100%; padding: 11px 14px; font-size: 16px; -webkit-appearance: none; appearance: none; }
+input[type="search"]::placeholder { color: var(--muted); font-weight: 400; }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.seg button { padding: 8px 12px; border: 0; background: none; font-size: 13.5px; font-weight: 600; cursor: pointer; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Phones: the two menus share a row, and the topics are one row that scrolls sideways, so the
+   results start on the first screen. */
+@media (max-width: 760px) {
+  .controls-row > label.field { flex: 1 1 140px; min-width: 0; }
+  .controls-row select { width: 100%; }
+  #topics { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 4px; scrollbar-width: none; }
+  #topics .chip { flex: none; }
+}
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer; text-transform: none; letter-spacing: 0; color: var(--text); }
+.chip[aria-pressed="true"] { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.chip .n { font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* The two switches: a chip with a box that fills when on. */
+.chip.switch::before { content: ""; width: 11px; height: 11px; border-radius: 3px; border: 1.5px solid var(--muted); }
+.chip.switch[aria-pressed="true"]::before { border-color: var(--text); background: var(--text); }
+.chip:focus-visible, .seg button:focus-visible, select:focus-visible, input:focus-visible, .theme:focus-visible, .btn:focus-visible, .more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.count { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.day { margin: 22px 0 10px; display: flex; align-items: baseline; gap: 10px; font-size: 12.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.day::after { content: ""; flex: 1; border-top: 1px solid var(--line); transform: translateY(-4px); }
+.day small { font-size: inherit; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.stories { list-style: none; padding: 0; display: grid; gap: 12px; }
+.story { padding: 14px 18px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: var(--shadow); }
+.story.target { outline: 2px solid var(--accent); outline-offset: 2px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+.tag { padding: 1px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 600; }
+.tag.live { background: var(--accent); color: #fff; }
+.tag.played { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+.topic { font: 600 17px/1.3 Georgia, "Iowan Old Style", "Times New Roman", serif; margin-top: 3px; }
+.arts { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 8px; font-size: 14px; }
+.arts li { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 10px; }
+.arts li::before { content: ""; width: 6px; height: 6px; margin-top: 8px; border-radius: 50%; background: var(--line); }
+/* With the outlets shown, each article's outlet stands where the dot was. */
+.arts.named li { grid-template-columns: 120px minmax(0, 1fr); }
+.arts.named li::before { content: none; }
+@media (max-width: 560px) { .arts.named li { grid-template-columns: 1fr; gap: 1px; } }
+.arts .who { font-weight: 650; color: var(--muted); font-size: 13px; padding-top: 1px; }
+.arts .who time { display: block; font-size: 12px; font-weight: 400; }
+@media (max-width: 560px) { .arts .who time { display: inline; margin-left: 6px; } }
+.arts .title { font-weight: 600; font-size: 13.5px; letter-spacing: .01em; text-decoration: none; }
+.arts a.title:hover { text-decoration: underline; text-underline-offset: 2px; }
+.arts .sum { margin-top: 2px; font-size: 13.5px; color: var(--muted); }
+.mask { display: inline-block; padding: 0 5px; border-radius: 4px; background: var(--surface-2); color: var(--muted); font: 500 .82em/1.5 system-ui, sans-serif; vertical-align: .08em; }
+mark { color: inherit; background: color-mix(in srgb, var(--accent) 24%, transparent); border-radius: 2px; padding: 0 1px; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 12px; }
+.btn { display: inline-block; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
+.btn.primary { background: var(--text); border-color: var(--text); color: var(--bg); }
+.btn.quiet { border-color: transparent; background: none; padding-left: 4px; padding-right: 4px; color: var(--muted); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+.btn.quiet:hover { color: var(--text); border-color: transparent; }
+.more { display: block; margin: 18px auto 0; padding: 9px 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 600; cursor: pointer; }
+.more:hover { border-color: color-mix(in srgb, var(--text) 30%, var(--line)); }
+.empty { padding: 30px 0; color: var(--muted); }
+footer { margin: 36px auto 40px; font-size: 13px; color: var(--muted); }
+footer p + p { margin-top: 4px; }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <button class="theme" id="theme" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  </button>
+  <p class="dateline"><a href="./">News Match</a> · Story archive</p>
+  <h1>Every story the game has run</h1>
+  <p class="lede">Search the headlines and summaries, or browse by day, and play any story again. Outlet names stay hidden here unless you switch them on.</p>
+</header>
+
+<main class="wrap">
+  <section class="controls" aria-label="Search and filters">
+    <input type="search" id="q" placeholder="Search headlines, summaries and topics…" autocomplete="off" aria-label="Search stories">
+    <div class="controls-row">
+      <label class="field">Month
+        <select id="month"></select>
+      </label>
+      <label class="field">Covered by
+        <select id="outlet"></select>
+      </label>
+      <div class="field">Rounds
+        <div class="seg" id="type" role="group" aria-label="Kind of round">
+          <button type="button" data-v="all">All</button>
+          <button type="button" data-v="std">Standard</button>
+          <button type="button" data-v="polar">Polarized</button>
+        </div>
+      </div>
+      <div class="field">Show
+        <div class="chips">
+          <button type="button" class="chip switch" id="sum" aria-pressed="false">Summaries</button>
+          <button type="button" class="chip switch" id="names" aria-pressed="false" title="Names each article's outlet and links to the original: the answers, if you mean to play">Outlets</button>
+        </div>
+      </div>
+    </div>
+    <div class="field" id="topics-field" hidden>Topics in these stories
+      <div class="chips" id="topics" role="group" aria-label="Filter by topic"></div>
+    </div>
+  </section>
+
+  <p class="count" id="count" aria-live="polite">Loading the archive…</p>
+  <div id="results"></div>
+  <button class="more" id="more" type="button" hidden>Show more</button>
+  <p class="empty" id="empty" hidden>No stories match. Try fewer words, or another month.</p>
+</main>
+
+<footer class="wrap">
+  <p>Headlines and summaries come from each outlet's public RSS feed. Outlet names in the text are hidden.</p>
+  <p><a href="./">Play today's stories</a> · <a href="analysis.html">Framing analysis</a> (names the outlets)</p>
+</footer>
+
+<script>
+'use strict';
+const STORE_KEY = 'news-match:v1';  // the game's store: the theme and the stories played
+const PAGE = 30;                    // stories drawn at a time
+const TOPIC_CHIPS = 14;
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+};
+const plural = (n, word) => `${n} ${n === 1 ? word : word.endsWith('y') ? word.slice(0, -1) + 'ies' : word + 's'}`;
+
+function readStore() {
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; }
+}
+
+// The light/dark switch, as on the game page: the choice is `theme` in the game's store.
+function themeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const label = `Switch to ${dark ? 'light' : 'dark'} mode`;
+  $('theme').setAttribute('aria-label', label);
+  $('theme').title = label;
+}
+$('theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+  const store = readStore();
+  store.theme = next;
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch { /* private mode */ }
+  themeButton();
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeButton);
+themeButton();
+
+async function getJSON(url) {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  return r.json();
+}
+
+const state = {
+  rounds: new Map(),  // every archived round loaded so far, by id, each with its `month`
+  stories: [],        // built from the rounds, newest first
+  months: [], loaded: 0, failed: 0,
+  names: {}, liveIds: new Set(), seen: new Set(readStore().seen || []),
+  q: '', month: null, type: 'all', outlet: null, topic: null, sum: false, reveal: false, round: null,
+  shown: PAGE, jumped: false,
+};
+const outletName = (id) => state.names[id] || id;
+
+// ------------------------------------------------------------------ stories
+
+// The archive keeps a story's standard round and its polarized pair as two entries. Here they
+// are one story: a pair that shares an article with a standard round is listed with it.
+function buildStories() {
+  const rounds = [...state.rounds.values()];
+  const byUrl = new Map();
+  const stories = [];
+  for (const r of rounds) {
+    if (r.kind === 'polar') continue;
+    const s = { std: r, polars: [] };
+    stories.push(s);
+    for (const a of r.articles) byUrl.set(a.url, s);
+  }
+  for (const r of rounds) {
+    if (r.kind !== 'polar') continue;
+    const hit = r.articles.map((a) => byUrl.get(a.url)).find(Boolean);
+    if (hit) hit.polars.push(r);
+    else stories.push({ std: null, polars: [r] });
+  }
+  for (const s of stories) {
+    const all = [s.std, ...s.polars].filter(Boolean);
+    s.main = all[0];
+    s.id = s.main.id;
+    s.when = s.main.first_seen || '';
+    s.month = s.main.month;
+    // Every id the story has had, for the "played" mark and for a link made to an older version.
+    s.ids = new Set(all.flatMap((r) => [r.id, ...(r.supersedes || [])]));
+    s.live = all.some((r) => state.liveIds.has(r.id));
+    s.outlets = new Set(all.flatMap((r) => r.articles.map((a) => a.outlet)));
+    s.topics = [...new Set(all.flatMap((r) => r.topic || []))];
+    // What the search reads. Outlet names aren't in it: "Covered by" is the way to ask for one.
+    const seenUrl = new Set();
+    s.text = [s.topics.join(' '), ...all.flatMap((r) => r.articles).filter((a) => !seenUrl.has(a.url) && seenUrl.add(a.url))
+      .flatMap((a) => [a.title, a.summary])].filter(Boolean).join('\n').replaceAll('[outlet]', ' ').toLowerCase();
+  }
+  stories.sort((a, b) => b.when.localeCompare(a.when));
+  state.stories = stories;
+}
+
+// The round a story is shown as: its pair when only Polarized is asked for, else the standard one.
+const shownRound = (s) => (state.type === 'polar' ? s.polars[0] : s.std) || s.main;
+
+// ------------------------------------------------------------------ search
+
+// Each word must start a word in the story, so "iran" finds "Iranian" but not "Tirana".
+// "Quoted words" are matched as a phrase.
+function termsOf(q) {
+  const terms = [];
+  for (const m of q.matchAll(/"([^"]+)"|(\S+)/g)) {
+    const t = (m[1] || m[2]).replaceAll('"', '').trim();
+    if (t) terms.push(t);
+  }
+  return terms;
+}
+const termRe = (t, flags) => new RegExp(`(?<![\\p{L}\\p{N}])${t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')}`, flags);
+
+function matches(s, tests, skip) {
+  if (state.month && s.month !== state.month) return false;
+  if (state.type === 'std' && !s.std) return false;
+  if (state.type === 'polar' && !s.polars.length) return false;
+  if (state.outlet && !s.outlets.has(state.outlet)) return false;
+  if (skip !== 'topic' && state.topic && !s.topics.includes(state.topic)) return false;
+  return tests.every((re) => re.test(s.text));
+}
+
+// ------------------------------------------------------------------ URL state
+const HASH_KEYS = ['q', 'month', 'type', 'outlet', 'topic', 'sum', 'names', 'round'];
+function readHash() {
+  const p = new URLSearchParams(location.hash.replace(/^#/, ''));
+  state.q = (p.get('q') || '').trim();
+  state.month = p.get('month');
+  state.type = ['std', 'polar'].includes(p.get('type')) ? p.get('type') : 'all';
+  state.outlet = p.get('outlet');
+  state.topic = p.get('topic');
+  state.sum = p.get('sum') === '1';
+  state.reveal = p.get('names') === '1';
+  state.round = p.get('round');
+}
+function writeHash() {
+  const p = new URLSearchParams();
+  const values = { q: state.q, month: state.month, type: state.type === 'all' ? null : state.type, outlet: state.outlet,
+    topic: state.topic, sum: state.sum ? '1' : null, names: state.reveal ? '1' : null, round: state.round };
+  for (const k of HASH_KEYS) if (values[k]) p.set(k, values[k]);
+  const h = p.toString() ? `#${p}` : '';
+  if (h !== location.hash) history.replaceState(null, '', h || location.pathname + location.search);
+}
+window.addEventListener('hashchange', () => { readHash(); state.jumped = false; changed(); });
+
+// ------------------------------------------------------------------ controls
+const monthName = (m) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+
+function syncControls() {
+  if ($('q').value.trim() !== state.q) $('q').value = state.q;
+  const month = $('month');
+  const counts = {};
+  for (const s of state.stories) counts[s.month] = (counts[s.month] || 0) + 1;
+  month.replaceChildren(new Option('All months', ''),
+    ...state.months.map((m) => new Option(counts[m] ? `${monthName(m)} (${counts[m]})` : monthName(m), m)));
+  if (state.month && !state.months.includes(state.month)) state.month = null;
+  month.value = state.month || '';
+
+  const outlet = $('outlet');
+  const used = new Set(state.stories.flatMap((s) => [...s.outlets]));
+  outlet.replaceChildren(new Option('Any outlet', ''),
+    ...[...used].sort((a, b) => outletName(a).localeCompare(outletName(b))).map((o) => new Option(outletName(o), o)));
+  outlet.value = state.outlet && used.has(state.outlet) ? state.outlet : '';
+
+  for (const btn of $('type').querySelectorAll('button')) btn.setAttribute('aria-pressed', String(btn.dataset.v === state.type));
+  $('sum').setAttribute('aria-pressed', String(state.sum));
+  $('names').setAttribute('aria-pressed', String(state.reveal));
+}
+
+// A filter changed: back to the first page of results.
+function changed() {
+  state.shown = PAGE;
+  syncControls();
+  render();
+}
+
+let timer;
+$('q').addEventListener('input', () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => { state.q = $('q').value.trim(); state.round = null; state.shown = PAGE; render(); }, 150);
+});
+$('month').addEventListener('change', () => { state.month = $('month').value || null; changed(); });
+$('outlet').addEventListener('change', () => { state.outlet = $('outlet').value || null; changed(); });
+$('type').addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (btn) { state.type = btn.dataset.v; changed(); }
+});
+$('sum').addEventListener('click', () => { state.sum = !state.sum; syncControls(); render(); });
+$('names').addEventListener('click', () => { state.reveal = !state.reveal; syncControls(); render(); });
+$('more').addEventListener('click', () => { state.shown += PAGE; render(); });
+
+// ------------------------------------------------------------------ drawing
+
+// Headlines are in capitals, as in the game: some outlets capitalise every word of a title, and
+// that alone would name them. The [outlet] mask keeps its spelling.
+const headline = (text) => text.toUpperCase().replace(/\[OUTLET\]/g, '[outlet]');
+
+// Text with its "[outlet]" masks as chips and the search words marked.
+function fill(node, text, marks) {
+  String(text || '').split('[outlet]').forEach((part, i) => {
+    if (i) node.append(el('span', 'mask', 'outlet'));
+    const hits = [];
+    for (const re of marks) for (const m of part.matchAll(re)) hits.push([m.index, m.index + m[0].length]);
+    hits.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    let at = 0;
+    for (const [from, to] of hits) {
+      if (from < at) continue;
+      node.append(part.slice(at, from), el('mark', '', part.slice(from, to)));
+      at = to;
+    }
+    node.append(part.slice(at));
+  });
+  return node;
+}
+
+const timeFmt = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const dayKey = (iso) => { const d = new Date(iso); return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; };
+const playHref = (id) => `./#round=${encodeURIComponent(id)}`;
+
+function renderStory(s, tests, marks) {
+  const round = shownRound(s);
+  const li = el('li', 'story');
+  li.dataset.id = s.id;
+
+  const meta = el('p', 'meta');
+  const first = new Date(s.when);
+  meta.append(`${plural(round.articles.length, 'article')} · first seen ${first.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}`);
+  if (round.kind === 'polar') meta.append(el('span', 'tag', 'Polarized pair'));
+  if (s.live) meta.append(el('span', 'tag live', 'On the page now'));
+  if ([...s.ids].some((id) => state.seen.has(id))) meta.append(el('span', 'tag played', 'Played'));
+  li.append(meta, fill(el('p', 'topic'), s.topics.join(' · ') || 'Story', []));
+
+  const arts = el('ol', state.reveal ? 'arts named' : 'arts');
+  for (const a of [...round.articles].sort((x, y) => String(x.published).localeCompare(String(y.published)))) {
+    const item = el('li');
+    const body = el('div');
+    // The original's address names its outlet, so the headline is a link only when they are shown.
+    const title = el(state.reveal ? 'a' : 'span', 'title');
+    if (state.reveal) {
+      title.href = a.url;
+      title.target = '_blank';
+      title.rel = 'noopener noreferrer';
+      const who = el('div', 'who', outletName(a.outlet));
+      const when = el('time', '', timeFmt.format(new Date(a.published)));
+      when.dateTime = a.published;
+      who.append(when);
+      item.append(who);
+    }
+    body.append(fill(title, headline(a.title), marks));
+    // A summary is shown when asked for, or when it is where the search matched.
+    const sum = String(a.summary || '');
+    if (sum && (state.sum || marks.some((re) => { re.lastIndex = 0; return re.test(sum.replaceAll('[outlet]', ' ')); }))) {
+      body.append(fill(el('p', 'sum'), sum, marks));
+    }
+    item.append(body);
+    arts.append(item);
+  }
+  li.append(arts);
+
+  const acts = el('div', 'acts');
+  const play = el('a', 'btn primary', round.kind === 'polar' ? 'Play this pair' : 'Play this story');
+  play.href = playHref(round.id);
+  acts.append(play);
+  // The same story's other round.
+  const other = round.kind === 'polar' ? s.std : s.polars[0];
+  if (other) {
+    const alt = el('a', 'btn', other.kind === 'polar' ? 'Play its polarized pair' : 'Play the standard round');
+    alt.href = playHref(other.id);
+    acts.append(alt);
+  }
+  const an = el('a', 'btn quiet', 'Framing analysis');
+  an.href = `analysis.html#round=${encodeURIComponent(round.id)}`;
+  an.title = 'How an AI model read these texts. It names the outlets.';
+  acts.append(an);
+  li.append(acts);
+  return li;
+}
+
+function renderTopics(found, tests) {
+  const counts = new Map();
+  const pool = state.topic ? state.stories.filter((s) => matches(s, tests, 'topic')) : found;
+  for (const s of pool) for (const t of s.topics) counts.set(t, (counts.get(t) || 0) + 1);
+  const top = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, TOPIC_CHIPS);
+  if (state.topic && !top.some(([t]) => t === state.topic)) top.unshift([state.topic, counts.get(state.topic) || 0]);
+  const box = $('topics');
+  box.replaceChildren(...top.map(([t, n]) => {
+    const b = el('button', 'chip', t);
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(state.topic === t));
+    b.append(el('span', 'n', String(n)));
+    b.addEventListener('click', () => { state.topic = state.topic === t ? null : t; changed(); });
+    return b;
+  }));
+  $('topics-field').hidden = top.length < 2 && !state.topic;
+}
+
+function render() {
+  writeHash();
+  const terms = termsOf(state.q);
+  const tests = terms.map((t) => termRe(t.toLowerCase(), 'u'));
+  const marks = terms.map((t) => termRe(t, 'giu'));
+  const found = state.stories.filter((s) => matches(s, tests));
+  renderTopics(found, tests);
+
+  // A link to one story (#round=<id>): make sure the page drawn reaches it.
+  const target = state.round && !state.jumped ? found.findIndex((s) => s.ids.has(state.round)) : -1;
+  if (target >= state.shown) state.shown = Math.ceil((target + 1) / PAGE) * PAGE;
+
+  const box = $('results');
+  box.textContent = '';
+  let list = null;
+  let day = null;
+  const perDay = new Map();
+  for (const s of found) perDay.set(dayKey(s.when), (perDay.get(dayKey(s.when)) || 0) + 1);
+  for (const s of found.slice(0, state.shown)) {
+    const key = dayKey(s.when);
+    if (key !== day) {
+      day = key;
+      const h = el('h2', 'day', new Date(s.when).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+      h.append(el('small', '', plural(perDay.get(key), 'story')));
+      list = el('ol', 'stories');
+      box.append(h, list);
+    }
+    list.append(renderStory(s, tests, marks));
+  }
+
+  const loading = state.loaded + state.failed < state.months.length;
+  const filtered = found.length !== state.stories.length;
+  $('count').textContent =
+    (filtered ? `${found.length} of ${plural(state.stories.length, 'story')} match` : plural(state.stories.length, 'story')) +
+    (found.length > 1 ? ', newest first.' : '.') +
+    (loading ? ` Loading older months (${state.loaded} of ${state.months.length})…` : '') +
+    (state.failed ? ` ${plural(state.failed, 'month')} couldn't be loaded.` : '');
+  $('empty').hidden = found.length > 0 || loading;
+  const left = found.length - state.shown;
+  $('more').hidden = left <= 0;
+  $('more').textContent = `Show ${Math.min(PAGE, left)} more`;
+
+  if (target >= 0) {
+    const card = box.querySelector(`[data-id="${CSS.escape(found[target].id)}"]`);
+    state.jumped = true;
+    card.classList.add('target');
+    card.scrollIntoView({ block: 'center' });
+  }
+}
+
+// ------------------------------------------------------------------ loading
+
+// Months arrive newest first and the page is drawn again after each, so the latest stories can
+// be searched while older months are still on their way.
+async function load() {
+  readHash();
+  const [live, index] = await Promise.all([
+    getJSON('rounds.json').catch((err) => { console.warn(err); return {}; }),
+    getJSON('archive/index.json'),
+  ]);
+  state.liveIds = new Set([...(live.rounds || []), ...(live.polarized || [])].map((r) => r.id));
+  for (const [id, o] of Object.entries({ ...(live.outlets || {}), ...(index.outlets || {}) })) state.names[id] = o.name;
+  state.months = (index.months || []).slice().sort().reverse();
+  syncControls();
+  for (const m of state.months) {
+    try {
+      const doc = await getJSON(`archive/${m}.json`);
+      for (const [id, r] of Object.entries(doc.rounds || {})) state.rounds.set(id, { ...r, id, month: m });
+      state.loaded += 1;
+    } catch (err) {
+      console.warn(err);
+      state.failed += 1;
+    }
+    buildStories();
+    syncControls();
+    render();
+  }
+}
+
+load().catch((err) => {
+  $('count').textContent = "Couldn't load the archive (archive/index.json).";
+  console.error(err);
+});
+</script>
+</body>
+</html>

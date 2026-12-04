@@ -70,7 +70,8 @@ file in the repo root holds that domain for Pages: keep it.
     word (words that name exactly the same groups share one chip) and a text search; each chip
     shows how many groups it would leave. Cards or a compact one-line view. The whole state is in
     the URL hash (`readHash`, `hashFor`), and `#round=<id>` scrolls to that story and opens it,
-    switching Show to the list that holds it.
+    switching Show to the list that holds it (the current edition or its month), or says it has
+    no analysis yet.
   - Each card shows every article's headline and summary with the phrases the model quoted
     highlighted (`quoteRanges`, `highlighted`), coloured by the kind of difference (`KINDS`): the
     headline is searched first, then the summary. Outlets carry a `left`/`right` badge from
@@ -82,7 +83,25 @@ file in the repo root holds that domain for Pages: keep it.
     outlets named in differences; outlet pairs by the median spread of the groups they share
     (`pairStats`); and the median by day, or by week when the view spans more than three weeks
     (`trendBuckets`).
-- Headlines are shown in capitals everywhere (cards, results, saved image), through `headline()`,
+- Archive page: `search.html` searches and browses every archived story, newest first under day
+  headings, `PAGE` (30) at a time. The game links to it from its footer: unlike the analysis page
+  it names no outlet unless asked. It reads `rounds.json` (for "On the page now"),
+  `archive/index.json` and every `archive/YYYY-MM.json`, newest month first, drawing again as
+  each arrives; it never loads `analysis/`.
+  - A story (`buildStories`) is a standard round plus any polarized pair sharing an article with
+    it, or a pair on its own. `shownRound` picks which is listed: the pair when Rounds is
+    Polarized, else the standard round. Each card has "Play this story" (`./#round=<id>`), a
+    button for the story's other round, and a link to its analysis; "Played" comes from `seen` in
+    the game's store, matched against the story's ids and their `supersedes`.
+  - Search (`termsOf`, `termRe`): every word must start a word in the story's headlines,
+    summaries or topic words ("iran" finds "Iranian", not "Tirana"); `"quoted words"` are a
+    phrase. Outlet names are not searched: "Covered by" filters on one. Matches are marked, and
+    a summary is shown when it holds a match or Summaries is on.
+  - Filters: month, kind of round, outlet, and one topic word (chips for the commonest in the
+    results). Outlets (off by default) names each article's outlet and makes the headline a link
+    to the original, whose address would otherwise name it. The whole state is in the URL hash
+    (`readHash`, `writeHash`), and `#round=<id>` scrolls to that story.
+- Headlines are shown in capitals everywhere (cards, results, saved image, archive page), through `headline()`,
   because some outlets capitalise every word of a title and that alone would give them away. The
   `[outlet]` mask keeps its spelling so it still renders as a chip.
 - Light and dark: both pages key their dark colours on `data-theme` on the root, set by a small

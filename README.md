@@ -6,6 +6,8 @@ it: BBC News, Fox News, Al Jazeera, the Guardian, NPR, the Daily Mail, DW and mo
 see who wrote what without scoring it, and save any story, lines and answers included, as an image.
 Share link gives a link that opens the game on the story in front of you
 (`https://newsmatch.klaine.net/#round=<id>`); it keeps working after the story has left the page.
+Every story the game has run can be searched, browsed by day and played again at
+https://newsmatch.klaine.net/search.html.
 
 Each article's headline and summary come from that outlet's public RSS feed and link back to the
 original.
