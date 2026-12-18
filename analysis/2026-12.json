@@ -1033,6 +1033,70 @@
    },
    "scale": 10
   },
+  "03a5cd6228": {
+   "analysed_at": "2026-12-18T06:39:31Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames Blanche's answer as a claim set against Lutnick's, using \"claims no knowledge\" and \"despite Lutnick claim\". This casts Blanche's statement as doubtful and the two officials as contradicting each other, which the other outlets do not do in their headlines.",
+      "outlet": "nypost",
+      "quote": "claims no knowledge of Alice Huang indictment, despite Lutnick claim"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The summary places Blanche's remarks at a roundtable with reporters. It does not mention the Senate testimony where NYT and Euronews place Lutnick's statement, so the setting of the two officials' comments is described differently.",
+      "outlet": "nypost",
+      "quote": "during a roundtable with reporters Thursday"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NYT describes Blanche as \"noncommittal\" about the possibility of charges. That is an interpretive characterization of his answer, which the other outlets describe more literally as saying he was unaware.",
+      "outlet": "nyt",
+      "quote": "the attorney general remained noncommittal about the possibility"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline leads with Lutnick's disclosure (\"Lutnick Says Indictment Coming\") and treats it as the news, while Blanche's position appears only in the summary.",
+      "outlet": "nyt",
+      "quote": "Lutnick Says Indictment Coming for Alice Huang Over Nvidia Scandal"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary uses \"fiery defence\" and quotes Lutnick's personal statement that \"national security is personal for me\". This gives an emotive tone to Lutnick's opening remarks, and Blanche's response is not mentioned in the summary.",
+      "outlet": "euronews",
+      "quote": "opened his remarks to the Senate Banking Committee with a fiery defence"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary highlights Lutnick's closeness to Trump (\"a close ally of US President Donald Trump\"), which adds a political-alignment frame that the other outlets omit.",
+      "outlet": "euronews",
+      "quote": "a close ally of US President Donald Trump"
+     },
+     {
+      "kind": "other",
+      "observation": "CBS gives both officials' statements side by side in neutral terms, with Lutnick's expectation and Blanche's unawareness set as parallel facts. It uses little loaded language and is the most balanced in tone.",
+      "outlet": "cbs",
+      "quote": "said he is unaware of imminent charges"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in framing rather than facts. The NY Post headline (\"claims no knowledge... despite Lutnick claim\") and the Euronews summary (\"fiery defence\", \"close ally\") show the strongest framing, while CBS is the most neutral. Possibly the NY Post headline's contrast reflects a tabloid style that favours a clash angle, and Euronews's adjectives may reflect a commentary-leaning style, though the texts alone cannot confirm this.",
+    "shared_facts": [
+     "Commerce Secretary Howard Lutnick said former Megaspeed executive Alice Huang would be indicted soon",
+     "Lutnick's expected timing was given as \"very soon\" or \"very, very soon\"",
+     "Attorney General Todd Blanche said he was not aware of looming or imminent charges against Huang",
+     "The Nvidia-related scandal is the backdrop to the charges",
+     "The remarks came on Thursday, 2026-12-17"
+    ]
+   },
+   "scale": 10
+  },
   "03a83a5fa3": {
    "analysed_at": "2026-12-05T01:53:50Z",
    "effort": "high",
@@ -3831,6 +3895,57 @@
    },
    "scale": 10
   },
+  "0c8b66d4dc": {
+   "analysed_at": "2026-12-18T06:41:17Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls Maduro a \"deposed socialist dictator\", a characterization that goes beyond the factual status of having been removed from power and adds a moral and ideological judgment.",
+      "outlet": "breitbart",
+      "quote": "deposed socialist dictator"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Describes the immunity argument as an \"alleged claim\" with scare quotes around \"sovereign immunity\", which signals doubt about the legal argument rather than presenting it as a position the lawyer is advancing.",
+      "outlet": "breitbart",
+      "quote": "on the alleged claim he has \"sovereign immunity.\""
+     },
+     {
+      "kind": "omission",
+      "observation": "Does not mention Cilia Flores, the judge's federal court role, or the Manhattan venue, so it gives fewer concrete procedural details of the hearing.",
+      "outlet": "breitbart",
+      "quote": "due to appear before court on Thursday"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses the more neutral \"ousted Venezuelan president\" and reports the argument directly as the lawyer's stated position, without scare quotes or ideological adjectives.",
+      "outlet": "guardian",
+      "quote": "A lawyer for ousted Venezuelan president Nicolás Maduro urged a federal judge"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Includes more procedural detail: the Manhattan hearing, the co-defendant Cilia Flores, and the federal judge, giving a fuller factual picture.",
+      "outlet": "guardian",
+      "quote": "Nicolás Maduro and wife Cilia Flores face Manhattan hearing"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The Breitbart text uses the label \"deposed socialist dictator\" and scare quotes around the immunity claim, which frames the defense as dubious; this is plausibly tied to the outlet's editorial line, though it is only a guess from two short texts. The Guardian text reports the same argument in neutral terms and adds more procedural detail, with no strong framing apparent. The gap is clear in wording but both texts stay within reporting of the same court event, so the difference is moderate rather than sharp.",
+    "shared_facts": [
+     "Nicolás Maduro, the ousted or deposed Venezuelan leader, appeared or was due to appear in a US court on Thursday.",
+     "His lawyer asked the judge to dismiss the drug trafficking and torture charges against him.",
+     "The core argument is that Maduro has sovereign immunity, so he should be immune from prosecution."
+    ],
+    "summary": "Both outlets report the same Thursday court filing by Maduro's lawyer seeking dismissal on sovereign immunity grounds, but Breitbart frames Maduro as a \"socialist dictator\" and doubts his claim, while the Guardian reports the argument neutrally with more hearing detail."
+   },
+   "scale": 10
+  },
   "0cb87d20ab": {
    "analysed_at": "2026-12-07T22:54:50Z",
    "effort": "high",
@@ -4471,6 +4586,65 @@
      "He is seeking to revive or rebuild the independence movement"
     ],
     "summary": "All four outlets report the same return of Puigdemont to Spain, with Breitbart and ABC using the most evaluative language about the failed or doomed independence bid and DW staying most neutral."
+   },
+   "scale": 10
+  },
+  "0eb68ce407": {
+   "analysed_at": "2026-12-18T06:38:10Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 6,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline and summary use heavy, tabloid language ('chaotic bid', 'paranoid' antics, 'spectacular demise') and foreground personal trivia about pet names. This presents Bruce as erratic and makes the story a spectacle, far from the more measured tone of the other outlets.",
+      "outlet": "dailymail",
+      "quote": "chaotic bid for top UN job"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The summary says the outlet 'can exclusively reveal' the firing but names no official or other source, so the claim rests on the outlet's own assertion.",
+      "outlet": "dailymail",
+      "quote": "the [outlet] can exclusively reveal"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The headline adopts the word 'unhinged' and ties the firing to the outlet's own earlier report. The summary also says the teaser 'stok[es] intrigue', which adds a dramatic framing that the NYT and SCMP do not use.",
+      "outlet": "nypost",
+      "quote": "after Post report on 'unhinged' conduct"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Bruce's own confirmation is the main sourcing, and her quoted tease gives the piece a personal, first-person angle. The story is built partly on the outlet's own prior reporting.",
+      "outlet": "nypost",
+      "quote": "soon, on my own terms, I'll tell my story"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The tone is restrained and attributes the context to 'reports of infighting'. It gives tenure and background without loaded adjectives.",
+      "outlet": "nyt",
+      "quote": "following reports of infighting among top officials"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The firing is attributed to 'an administration official' and the turmoil to 'reports', which is neutral wire-style sourcing. It gives the timing precisely (Wednesday, effective immediately).",
+      "outlet": "scmp",
+      "quote": "according to an administration"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences look mainly like tabloid versus wire or broadsheet house style. The Daily Mail stands out most, with sensational adjectives and personal trivia ('chaotic', 'paranoid', 'spectacular demise'), and the NY Post also uses loaded wording ('unhinged') and draws on its own reporting, possibly to sustain its story. The NYT and SCMP are restrained and attribute claims clearly, so the strong framing is concentrated in the Daily Mail, with the NY Post moderately loaded.",
+    "shared_facts": [
+     "Trump removed Tammy Bruce as deputy US ambassador to the United Nations",
+     "Bruce was a former media personality (a '[outlet]' figure in the texts)",
+     "The firing followed reports of turmoil or infighting at the US mission to the UN",
+     "Bruce had been in the job for less than a year",
+     "The timing is reported as Wednesday (SCMP, effective immediately) or Thursday (NY Post confirmation)"
+    ],
+    "summary": "The NYT and SCMP report Bruce's firing in neutral terms, the NY Post leans on its own 'unhinged' reporting, and the Daily Mail frames it as a sensational spectacle."
    },
    "scale": 10
   },
@@ -5368,6 +5542,57 @@
      "The articles do not clearly establish that the Australian arrest and the Huang relationship involve the same person, so the set covers related but distinct angles."
     ],
     "summary": "The outlets report related but distinct angles of the alleged Chinese spy story, and the New York Post's 'affair' framing is the most loaded."
+   },
+   "scale": 10
+  },
+  "137f672d29": {
+   "analysed_at": "2026-12-18T06:41:43Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls the conduct a \"grift\" and says the suspects were \"brazenly\" selling clearances. These are characterizing words that go beyond the allegations and add a moral tone that CBS does not use.",
+      "outlet": "nypost",
+      "quote": "allegedly promoting grift on TikTok"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Foregrounds the TikTok promotion, the low price (\"up to $3K\") and the scale (\"more than 1,000 people\"). These details make the story more vivid and sensational, and CBS's summary leaves them out.",
+      "outlet": "nypost",
+      "quote": "brazenly selling national security clearances to more than 1,000 people"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Describes the Navy staff as \"security specialists\", a more specific job label than CBS's \"employees\", which may make the national security angle sound more serious.",
+      "outlet": "nypost",
+      "quote": "Two US Navy security specialists"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses neutral, institutional framing: \"Federal prosecutors unveiled criminal charges\" and \"over their alleged role\". It keeps the hedge and does not editorialize about the suspects.",
+      "outlet": "cbs",
+      "quote": "Federal prosecutors unveiled criminal charges against five people"
+     },
+     {
+      "kind": "omission",
+      "observation": "Omits the price, the number of buyers and the TikTok angle, so the reader gets a flatter, less detailed account. This is a difference in emphasis, not a factual conflict.",
+      "outlet": "cbs",
+      "quote": "selling access to security clearances"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "Both outlets hedge with \"allegedly\" and report the same core facts. The NY Post's word choices (\"brazenly\", \"grift\") and its focus on TikTok, price and victim count likely reflect a tabloid, attention-seeking style aimed at a broad audience, which seems to be the strongest framing in the group. CBS reads as a neutral wire-style summary built around the DOJ announcement. The texts are short, so this is a judgement based on a few phrases.",
+    "shared_facts": [
+     "Five people were charged over allegedly selling access to US security clearances.",
+     "Two of the five are US Navy personnel (described as security specialists by the NY Post and as employees by CBS).",
+     "The charges were announced on Thursday, December 17, 2026, by federal prosecutors (the DOJ)."
+    ],
+    "summary": "Both outlets report the same five-person charge over selling security clearances, but the NY Post uses loaded words and sensational details such as TikTok and the price, while CBS sticks to a neutral, prosecutor-centred account."
    },
    "scale": 10
   },
@@ -11353,6 +11578,18 @@
    },
    "scale": 10
   },
+  "27c0f7d1ec": {
+   "analysed_at": "2026-12-18T06:41:10Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "partial": true,
+    "score_reason": "The differences are mostly in wording: the Dailymail headline uses 'demands', 'claims' and 'shock', which makes Holmes sound more aggressive, while the Guardian uses 'disgraced' and a more procedural 'seeks to vacate'. Both pieces describe the same facts and neither is strongly opposed to the other. The Dailymail framing is the more sensational of the two, possibly to suit a tabloid audience, and the Guardian's 'disgraced' is its main loaded label."
+   },
+   "scale": 10
+  },
   "27f199c2ee": {
    "analysed_at": "2026-12-11T03:33:40Z",
    "effort": "high",
@@ -11530,6 +11767,18 @@
      "The incident happened late on Friday night, as reported by CBS."
     ],
     "summary": "All three outlets report the same Brentwood break-in at Dave Keuning's home, but Fox dramatizes it with \"armed robbers\" and a $17M price tag, while CBS and BBC stay closer to neutral wording and attribution."
+   },
+   "scale": 10
+  },
+  "28512e9f1b": {
+   "analysed_at": "2026-12-18T06:42:11Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "partial": true,
+    "score_reason": "The gap is mostly in tone. Breitbart's headline \"Elon's Empire Stumbles\" and its \"Boards Clash\" framing are loaded and personal, and its summary says the merger \"has fallen apart\" without citing a source, possibly to suit a readership that is critical of Musk or sceptical of the deal. The Guardian is closer to neutral, anchored in the company filing and quoting its wording, though it is a summary and the full texts were not provided, so some differences may reflect the excerpts rather than the outlets."
    },
    "scale": 10
   },
@@ -14533,6 +14782,64 @@
    },
    "scale": 10
   },
+  "32b02ef234": {
+   "analysed_at": "2026-12-18T06:39:47Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames Lutnick as evasive ('passes the buck, denies blame') and calls the matter a 'scandal'. The summary leans on a Republican senator's critical comment rather than Lutnick's own account, which makes the critical framing stronger.",
+      "outlet": "nypost",
+      "quote": "passes the buck, denies blame for Nvidia AI chip scandal"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The only sourced voice in the summary is GOP Sen. Jim Banks, who says the buck 'stops with him'. Lutnick's defence is described but not quoted, so the story's account of his position comes mainly through a critic.",
+      "outlet": "nypost",
+      "quote": "the buck stops with him"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Vivid, combative imagery ('bipartisan buzz saw', 'furious Republicans and Democrats') heightens the sense of an attack. This is more dramatic than the Guardian's wording, though it stays close to the facts.",
+      "outlet": "scmp",
+      "quote": "walked into a bipartisan buzz saw"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The most measured framing: 'tense bipartisan Senate grilling' and 'took ... to task'. It also adds the context of Trump's investment in Nvidia, which the others do not mention in their summaries.",
+      "outlet": "guardian",
+      "quote": "tense bipartisan Senate grilling"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The story centres on Lutnick's past conduct, suggesting he 'stalled' crackdowns and was 'inclined to ignore' cases, then 'claiming credit'. This casts him as inconsistent, a claim the summary presents with some hedging ('seemed') but does not attribute to named sources.",
+      "outlet": "nyt",
+      "quote": "claiming credit for pursuing chip smuggling cases he once seemed inclined to ignore"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary gives no direct response from Lutnick or his allies to the claim that he stalled crackdowns, so the framing is one-sided at this level of the text.",
+      "outlet": "nyt",
+      "quote": "Lutnick Seen to Have Stalled Chip Smuggling Crackdowns"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The outlets agree on the basic facts, but each stresses a different angle. The NY Post headline ('passes the buck', 'scandal') and its reliance on a Republican critic, plus the NYT's claim that Lutnick stalled crackdowns and then claimed credit, are the most pointed framings, and both lean critical. The Guardian and SCMP are more measured or vivid rather than accusatory; the outlets' audiences and editorial lines may explain this, but that is a guess based only on the text.",
+    "shared_facts": [
+     "Commerce Secretary Howard Lutnick testified before a Senate committee on Thursday for about three hours.",
+     "Senators from both parties questioned him about how restricted Nvidia AI chips reached China.",
+     "The hearing was tense and bipartisan, with Republicans and Democrats both pressing him.",
+     "Lutnick's handling of the matter, and his department's role, were the central focus of the hearing."
+    ],
+    "summary": "All four outlets report the same three-hour Senate grilling of Lutnick over Nvidia chips reaching China, but the NY Post and NYT frame him more critically than the Guardian and SCMP."
+   },
+   "scale": 10
+  },
   "32c258d47b": {
    "analysed_at": "2026-12-04T09:44:26Z",
    "effort": "high",
@@ -14757,6 +15064,18 @@
      "Holiday's 1947 conviction is described as a drug conviction, and at least two outlets say it was federal."
     ],
     "summary": "All four outlets report the same posthumous pardon of Billie Holiday, with the New York Post alone using loaded language (\"notorious\") and the others staying close to neutral wording."
+   },
+   "scale": 10
+  },
+  "33ac7ad35a": {
+   "analysed_at": "2026-12-18T06:40:09Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 6,
+    "partial": true,
+    "score_reason": "The three texts agree on the core facts, but the NY Post uses clearly loaded words (\"desperate\", \"stack\", \"last-ditch\") and omits Newsom's own explanation, which possibly reflects a more adversarial tabloid editorial line. The Guardian and LA Times are much closer to neutral: the Guardian quotes Newsom directly and the LA Times hedges its legal prediction, so the NY Post is the one outlet showing strong framing."
    },
    "scale": 10
   },
@@ -24095,6 +24414,52 @@
    },
    "scale": 10
   },
+  "510a558ea3": {
+   "analysed_at": "2026-12-18T06:38:59Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Adds Trump's September stance that he would not oppose Chinese automakers building cars in the US, framed as opposed by 'widespread opposition from US lawmakers and car companies.' This points to a tension within Trump's position, which the other outlets do not raise.",
+      "outlet": "nypost",
+      "quote": "despite widespread opposition from US lawmakers and car companies"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Widens the scope to vehicles from China, Russia, Iran and North Korea and gives the reasons as 'national security and job concerns.' The headline frames the outcome as conditional on Trump signing.",
+      "outlet": "guardian",
+      "quote": "banning vehicles from China, Russia, Iran and North Korea for at least 15 years"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses 'Chinese-linked vehicles' rather than 'Chinese cars', which could widen the scope to vehicles with Chinese connections. It is otherwise a neutral, procedural account centred on the vote count.",
+      "outlet": "scmp",
+      "quote": "restrict Chinese-linked vehicles from the American market"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "States the purpose as protecting domestic automakers, which adopts the protectionist rationale as the bill's aim. The headline is a plain statement of the procedural step.",
+      "outlet": "nyt",
+      "quote": "in an attempt to protect domestic automakers"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mainly in emphasis: NYPost highlights Trump's apparent reversal, the Guardian widens the scope and the stated reasons, SCMP uses the 'Chinese-linked' label, and the NYT adopts the protectionist purpose. These are short summaries, so the choices may reflect headline length or the outlets' usual framing rather than a deliberate slant, and no outlet shows strong framing.",
+    "shared_facts": [
+     "The US House passed a bill restricting Chinese cars from the American market.",
+     "The bill would keep Chinese cars out of the US until at least 2042.",
+     "The bill now goes to Donald Trump, whose signature is needed to make it law.",
+     "The stated rationale includes national security and protecting domestic automakers or jobs.",
+     "The House vote was 405-7 (reported by SCMP)."
+    ]
+   },
+   "scale": 10
+  },
   "5110ee9a45": {
    "analysed_at": "2026-12-05T01:53:16Z",
    "effort": "high",
@@ -24856,6 +25221,58 @@
      "Owens is the woman at the center of the story; Fox gives her age as 79",
      "The posts concerned Charlie Kirk, who is described as deceased"
     ]
+   },
+   "scale": 10
+  },
+  "54f9b1a409": {
+   "analysed_at": "2026-12-18T06:40:51Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "omission",
+      "observation": "The summary names only China in the ban and does not list Russia, Iran or North Korea. It leaves out the 15-year minimum framing that the Guardian gives.",
+      "outlet": "nypost",
+      "quote": "House passes ban on Chinese cars until 2042, sending bill to Trump"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The NY Post foregrounds Trump's September stance that he would not oppose Chinese automakers building US cars, set against 'widespread opposition from US lawmakers and car companies.' This frames the story as a tension between Trump and his own side, which the Guardian does not stress.",
+      "outlet": "nypost",
+      "quote": "Trump said in September he would not oppose Chinese automakers building cars in the United States despite widespread opposition"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The Guardian hedges the timeline with 'until at least 2042' and 'at least 15 years,' and frames the outcome as conditional with 'if Trump signs bill into law.' This reads as more cautious about the bill's final status.",
+      "outlet": "guardian",
+      "quote": "US to ban Chinese car sales until at least 2042 if Trump signs bill into law"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian stresses the scale of the vote ('overwhelmingly passed') and the four-country scope, and says Congress gave 'final approval.' The NY Post headline describes only a House passage. The two may describe different legislative stages, and the texts alone cannot settle which is accurate.",
+      "outlet": "guardian",
+      "quote": "Congress on Thursday gave final approval to a bill banning vehicles from China, Russia, Iran and North Korea"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The Guardian gives the explicit reasons, 'national security and job concerns.' The NY Post summary does not state the rationale directly and relies on the opposition framing.",
+      "outlet": "guardian",
+      "quote": "over national security and job concerns"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both articles report the same vote in fairly neutral language, so the differences are mainly in emphasis and scope. The NY Post places the story against Trump's own position and the opposition from lawmakers and companies, which is probably a choice of angle for its audience rather than strong slant. The Guardian's conditional and hedged framing and its inclusion of the four-country scope make it the more complete summary, but neither outlet shows strong framing.",
+    "shared_facts": [
+     "The US House passed a bill banning Chinese cars until at least or around 2042.",
+     "The bill now goes to Trump for his signature.",
+     "The measure is justified by national security and job concerns.",
+     "Trump's position on Chinese automakers building cars in the US is part of the context."
+    ],
+    "summary": "Both outlets report the House-passed bill banning Chinese cars until about 2042 and sending it to Trump, but the NY Post highlights Trump's earlier openness to Chinese automakers while the Guardian gives the wider scope and the national security rationale."
    },
    "scale": 10
   },
@@ -27292,6 +27709,56 @@
    },
    "scale": 10
   },
+  "5ca0d7db1a": {
+   "analysed_at": "2026-12-18T06:40:02Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline stresses scale and harm, saying the scheme 'granted hundreds access to classified info.' The 'hundreds' figure and the classified-information framing appear in no other summary, and the headline drops the word 'alleged' that the summary keeps.",
+      "outlet": "fox",
+      "quote": "granted hundreds access to classified info"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox puts its own scare-quoted label on the scheme, 'cash-for-clearance,' and calls it 'massive' in the headline, which gives the story a more dramatic tone.",
+      "outlet": "fox",
+      "quote": "massive 'cash-for-clearance' scheme"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NBC frames the target as 'America's national security clearance apparatus,' a national-stakes phrasing. It also says prosecutors 'unraveled' the scheme, which credits the government with success. The claim is attributed to prosecutors, though, and the wording is more institutional than alarmist.",
+      "outlet": "nbc",
+      "quote": "sell access to America’s national security clearance apparatus"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "CBS calls the case an 'alleged corruption scheme' and keeps 'alleged' in the headline, which is the most hedged framing. The word 'corruption' is a moral label that the other outlets do not use, though it is still attributed as an allegation.",
+      "outlet": "cbs",
+      "quote": "alleged corruption scheme to sell security clearances"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "CBS attributes the charges directly to 'The Department of Justice' and gives the reporter byline, with no adjectives beyond the allegation. Its summary is the most neutral of the three.",
+      "outlet": "cbs",
+      "quote": "The Department of Justice has charged five people"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The three outlets report the same core facts, and the differences are mostly in headline wording. Fox's headline adds a 'hundreds' figure and a classified-information angle that the other texts lack, which possibly reflects a preference for a more dramatic framing. NBC's 'America's' and CBS's 'corruption' are milder choices, and CBS's hedging is the most cautious, so no outlet shows strong framing from these texts alone.",
+    "shared_facts": [
+     "Five people were charged in a scheme to sell access to security clearances.",
+     "Two of the five are U.S. Navy employees (Fox specifies civilian Navy employees).",
+     "The charges were announced by federal prosecutors or the Department of Justice, with the announcement on Thursday, December 17, 2026."
+    ]
+   },
+   "scale": 10
+  },
   "5ca901523c": {
    "analysed_at": "2026-12-17T16:39:30Z",
    "effort": "high",
@@ -29145,6 +29612,65 @@
    },
    "scale": 10
   },
+  "626d73671f": {
+   "analysed_at": "2026-12-18T06:38:35Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls Maduro a \"deposed socialist dictator\", a moral and political label that the other outlets do not use. Guardian uses \"ousted\" and NPR and Al Jazeera use neutral identifiers.",
+      "outlet": "breitbart",
+      "quote": "deposed socialist dictator"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Describes the immunity argument as an \"alleged claim\" and puts \"sovereign immunity\" in quotation marks, which casts doubt on the legal argument. The other outlets state the argument as a plain legal position.",
+      "outlet": "breitbart",
+      "quote": "on the alleged claim he has \"sovereign immunity.\""
+     },
+     {
+      "kind": "omission",
+      "observation": "The text does not mention the wife, Cilia Flores, who is named as a co-defendant in the NPR, Guardian and Al Jazeera texts.",
+      "outlet": "breitbart",
+      "quote": "Nicolas Maduro to Argue for 'Immunity' from Drug Trafficking and Torture Charges"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Frames the case as \"the administration's case against them\", which attributes the prosecution to the government. The other outlets describe it as US charges or a criminal case without that attribution. The framing is mild but points to the government as the actor.",
+      "outlet": "npr",
+      "quote": "to try to stop the administration's case against them"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Leads with the defence lawyer's argument (\"A lawyer for ousted Venezuelan president... urged a federal judge\"), so the account rests on the defence side. The text does not show any prosecution response.",
+      "outlet": "guardian",
+      "quote": "A lawyer for ousted Venezuelan president Nicolás Maduro urged a federal judge"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Uses the most procedural and neutral framing, stating that \"the judge has yet to rule\" and avoiding labels for Maduro in the headline and summary.",
+      "outlet": "aljazeera",
+      "quote": "The judge has yet to rule on immunity claims"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The main difference is Breitbart's labelling of Maduro as a \"deposed socialist dictator\" and its doubt-casting \"alleged claim\" wording, which may reflect a politically opposed editorial line or audience expectations. NPR's attribution of the case to \"the administration\" and the Guardian's defence-led sourcing are milder emphasis choices that could reflect wire copy or story angle. Breitbart shows the strongest framing, while Al Jazeera, NPR and the Guardian stay close to neutral.",
+    "shared_facts": [
+     "Nicolás Maduro, the ousted or deposed Venezuelan leader, asked a US federal judge in Manhattan to dismiss the criminal drug trafficking and torture charges against him.",
+     "His argument rests on sovereign immunity, the claim that he is protected from prosecution as a head of state.",
+     "The hearing took place on Thursday, 17 December.",
+     "The judge has not yet ruled on the immunity claims.",
+     "The case involves Maduro and, in several texts, his wife Cilia Flores."
+    ],
+    "summary": "All four outlets report the same Thursday hearing on Maduro's sovereign immunity bid, but Breitbart's loaded labels and hedged wording set it apart from the more neutral accounts."
+   },
+   "scale": 10
+  },
   "62975b31f4": {
    "analysed_at": "2026-12-04T09:43:02Z",
    "effort": "high",
@@ -29195,6 +29721,64 @@
      "The shooting happened at Fort Hood, the US Army base in Texas."
     ],
     "summary": "All four outlets report the scheduled firing-squad execution of Nidal Hasan and his Supreme Court appeal, but Fox leads with his allegation about Trump, while the others focus on the appeal, the schedule, or the crime."
+   },
+   "scale": 10
+  },
+  "62a30a5841": {
+   "analysed_at": "2026-12-18T06:41:56Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames Glossip's case as an accident of fortune: he 'only escaped execution due to mix-up'. The summary never explains what the mix-up was, so the framing rests on an unexplained claim rather than the court's reasoning.",
+      "outlet": "dailymail",
+      "quote": "only escaped execution due to mix-up"
+     },
+     {
+      "kind": "word choice",
+      "observation": "'Walk free' suggests a full release. The NYT describes the outcome as probation with a suspended sentence, which is a different legal status. The Daily Mail wording makes the ruling sound more complete than the reporting in the other article supports.",
+      "outlet": "dailymail",
+      "quote": "can now walk free"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary leads with tabloid color ('served his 'last' meal three times') and a celebrity, Kim Kardashian, as supporter. This shifts attention from the legal ruling toward personality and spectacle. The scare quotes around 'last' also add a mocking tone.",
+      "outlet": "dailymail",
+      "quote": "served his 'last' meal three times during his 30-year stint on death row"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Daily Mail does not give the 1997 date, the motel setting, or the 35-year sentence, which are the basic facts of the case. Readers get the drama of the near-execution without the charge or the sentence.",
+      "outlet": "dailymail",
+      "quote": "He was supported in his case by the media personality Kim Kardashian."
+     },
+     {
+      "kind": "word choice",
+      "observation": "The NYT uses plain, procedural language ('credited Mr. Glossip for the years he already served', 'suspended the rest of a 35-year sentence'). It gives the legal mechanics without commentary or adjectives.",
+      "outlet": "nyt",
+      "quote": "suspended the rest of a 35-year sentence"
+     },
+     {
+      "kind": "omission",
+      "observation": "The NYT omits the death row history, the age, and the Kardashian support that the Daily Mail features. Its summary may be narrower, though it stays accurate and does not frame the outcome as luck or error.",
+      "outlet": "nyt",
+      "quote": "ensuring he will not return to prison"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The difference is mostly in framing and what each outlet chose to include, not in the core facts. The Daily Mail, which seems to be aimed at a general tabloid audience, uses an unexplained 'mix-up' claim, a celebrity angle, and scare-quoted detail, and it is less precise about the legal status. The NYT stays procedural and lists the sentence and the crime, so it looks like the more neutral account. Neither article quotes anyone, so the difference comes from word choice and emphasis rather than sourcing.",
+    "shared_facts": [
+     "Richard Glossip is a former death row inmate who is now getting out of prison.",
+     "A judge in the case gave him credit for time served and suspended the rest of his sentence.",
+     "The case concerns the killing of a motel owner, which both outlets connect to Glossip's conviction (the Daily Mail only implies this).",
+     "The ruling means Glossip will not go back to prison."
+    ],
+    "summary": "The Daily Mail uses tabloid framing, celebrity detail, and a loose 'walk free' claim, while the NYT gives the plain legal outcome of time served and probation."
    },
    "scale": 10
   },
@@ -30376,6 +30960,57 @@
      "Air raid sirens sounded and Rudik sought shelter in a bunker.",
      "The attack is linked to Russia, and it occurred on a Friday."
     ]
+   },
+   "scale": 10
+  },
+  "67c5d9c512": {
+   "analysed_at": "2026-12-18T06:40:25Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline says Lutnick blames 'Bessent and Everyone but Himself.' The summary only says he called Bessent 'wrong' about the blacklist, so the headline's claim that he deflected blame onto everyone else goes beyond what the summary supports.",
+      "outlet": "nyt",
+      "quote": "Blames Bessent and Everyone but Himself"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The framing is combative: 'hit back', 'defiant', and 'wrong' to blame me. It presents the exchange as a personal clash between officials, which may suit a tabloid audience that favors conflict stories.",
+      "outlet": "nypost",
+      "quote": "hit back at Treasury Secretary Scott Bessent"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline centers senators' frustration and Wall Street's relief, adding a market-reaction angle the other two do not carry. The NBC summary also names Jamieson Greer as a second official Lutnick blamed for delaying rules.",
+      "outlet": "nbc",
+      "quote": "Wall Street relieved"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NYT describes the issue neutrally as chips 'sold to China,' while the NY Post and NBC use 'smuggling' or 'diversion.' The NYT wording does not assign illegality, which may reflect a more cautious register.",
+      "outlet": "nyt",
+      "quote": "Nvidia Chips Sold to China"
+     },
+     {
+      "kind": "omission",
+      "observation": "None of the three articles, as summarized, directly quotes a senator or a market source, so the senators' frustration and Wall Street's relief rest only on NBC's characterization. NBC's summary also adds Greer, which the other two omit.",
+      "outlet": "nbc",
+      "quote": "senators frustrated"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The NYT headline's claim that Lutnick blamed 'Everyone but Himself' is the most loaded label, and its summary does not fully back it up. The NY Post's 'hit back' and 'defiant' framing is strong but stays closer to the reported exchange, and NBC's market-reaction emphasis is a difference in angle more than in tone. Differences may partly reflect each outlet's editorial style or the summaries' brevity, since the texts provided are only headlines and short summaries.",
+    "shared_facts": [
+     "Howard Lutnick testified before a Senate panel on Thursday about Nvidia AI chips reaching China.",
+     "Lutnick disputed Treasury Secretary Scott Bessent's account of his handling of the export control blacklist.",
+     "The NY Post and NBC describe Lutnick's testimony as defiant."
+    ],
+    "summary": "All three outlets report the same Lutnick-Bessent dispute over Nvidia chips, but the NYT headline's blame-shifting claim and the NY Post's combative wording frame Lutnick more harshly than NBC's account does."
    },
    "scale": 10
   },
@@ -31933,6 +32568,57 @@
    },
    "scale": 10
   },
+  "6deb0d500f": {
+   "analysed_at": "2026-12-18T06:38:44Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The summary leads with the death threats against President Marcos and frames the case as a 'tumultuous saga' that began with them. The other three summaries do not mention threats at all, and the unexplained-wealth basis for the verdict is absent from Breitbart's summary. This shifts the story from a financial-misconduct conviction toward a threats narrative.",
+      "outlet": "breitbart",
+      "quote": "concluding a tumultuous saga that began with her publicly threatening to have President Ferdinand Marcos Jr. killed"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The phrase 'has apparently ended her political career' is an interpretive conclusion rather than a reported fact, and the headline's 'Banned from Politics' adds a dramatic framing. The other outlets report the ban, if at all, more plainly.",
+      "outlet": "breitbart",
+      "quote": "has apparently ended her political career"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The description of Duterte as 'a scion of a powerful political family' adds background that frames her through her family lineage. It is a descriptive label rather than an accusation, but the others do not include it.",
+      "outlet": "nyt",
+      "quote": "a scion of a powerful political family"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NPR's headline and summary state the verdict in neutral legal terms ('found ... guilty of having unexplained wealth') and note the penalty, with no added commentary about motives or threats.",
+      "outlet": "npr",
+      "quote": "found Vice President Sara Duterte guilty of amassing unexplained wealth"
+     },
+     {
+      "kind": "omission",
+      "observation": "Sky's summary is the briefest and sticks to the removal and the guilty finding. It omits both the threats and any description of her background, which is a neutral but thin account.",
+      "outlet": "sky",
+      "quote": "has been removed from office after she was found guilty of amassing unexplained wealth"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The core facts match across all four texts, so the differences are mostly in emphasis. Breitbart's summary, possibly reflecting an audience interested in the threats angle, foregrounds the death threats and adds interpretive language such as 'tumultuous saga' and 'apparently ended her political career', which the other outlets do not use. The threats are not contradicted by the other texts, but they are also absent from them, so the Breitbart framing is the most loaded; NYT's family-background label is milder, and NPR and Sky are close to neutral.",
+    "shared_facts": [
+     "Vice President Sara Duterte was removed from office by a Philippine Senate impeachment court on a Thursday.",
+     "The verdict rested on a finding that she amassed unexplained wealth.",
+     "The removal ends her post as vice president, and at least some outlets note a permanent ban from public office."
+    ],
+    "summary": "All four outlets report Sara Duterte's removal after a conviction for unexplained wealth, but Breitbart frames the story around her death threats and her political career, while NPR and Sky stick to the verdict."
+   },
+   "scale": 10
+  },
   "6dfa877ce8": {
    "analysed_at": "2026-12-06T01:02:55Z",
    "effort": "high",
@@ -32746,6 +33432,63 @@
      "The news follows the Democrats' midterm results"
     ],
     "summary": "Both outlets report that Schumer will not seek re-election in 2028, but the Guardian frames it around an ouster bid and generational change while Fox omits that conflict and focuses on his long career."
+   },
+   "scale": 10
+  },
+  "735e6e5df5": {
+   "analysed_at": "2026-12-18T06:41:30Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline frames the story as institutional collapse, stressing that the court 'loses second judge in a day' and that the scandal is 'growing'. This puts the resignation at the centre and presents the court as unravelling.",
+      "outlet": "dailymail",
+      "quote": "loses second judge in a day"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The label 'growing scandal' is vague and open-ended. It signals escalation without specifying the allegations in the summary, which leans on tone more than on the concrete charge.",
+      "outlet": "dailymail",
+      "quote": "growing scandal"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary does not mention the son or the bar exam rigging allegation. Readers get the scandal's label but not its specific mechanism or the family link.",
+      "outlet": "dailymail",
+      "quote": "over growing scandal"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline uses the court's formal language, 'Irreparable Harm', and frames the action as a procedural suspension. The tone is measured and institutional.",
+      "outlet": "nyt",
+      "quote": "Suspends Chief Justice for ‘Irreparable Harm’"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary names the specific allegation: the son 'had potentially benefited in a bar exam rigging scheme'. The hedge 'potentially' limits the claim, but 'rigging scheme' is a strong description of the conduct.",
+      "outlet": "nyt",
+      "quote": "bar exam rigging scheme that has rocked the state’s legal system"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary does not mention Wood's resignation, so the second-judge departure that Dailymail foregrounds is absent from this framing.",
+      "outlet": "nyt",
+      "quote": "The son of the chief justice, Karen R. Baker"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis. Dailymail's headline dramatises the court's turmoil with 'loses second judge in a day' and the vague 'growing scandal', possibly to appeal to a readership drawn to drama. The NYT summary is more specific and hedged about the son, though its 'rigging scheme' wording is also pointed. Neither outlet shows strong framing, and the sourcing in these short texts is too thin to judge further.",
+    "shared_facts": [
+     "Arkansas Chief Justice Karen Baker was suspended on Thursday.",
+     "The suspension is tied to a bar exam scandal in which Baker's son potentially benefited.",
+     "Fellow Supreme Court Justice Rhonda Wood resigned or announced her resignation shortly before the suspension."
+    ],
+    "summary": "Both outlets report the same suspension and scandal, but Dailymail emphasises the court's unravelling and the vague 'growing scandal', while the NYT gives the specific bar exam allegation in more measured, formal language."
    },
    "scale": 10
   },
@@ -37507,6 +38250,57 @@
    },
    "scale": 10
   },
+  "82d95b2360": {
+   "analysed_at": "2026-12-18T06:41:24Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 2,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Fox frames the result around playoff seeding, saying the win 'strengthen[s] grip on NFC's top playoff seed' and calling the 49ers 'NFC-leading'. It leaves out the winning streak and the 13-1 record.",
+      "outlet": "fox",
+      "quote": "strengthen grip on NFC's top playoff seed"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox describes the game as 'roll past' and 'dominated', which are strong performance verbs, though they are used to describe a 10-point win and are not clearly loaded.",
+      "outlet": "fox",
+      "quote": "dominated the Los Angeles Chargers"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian emphasizes the team's streak and franchise history, citing the 'seventh straight win' and the 'third 13-1 start in franchise history'. This gives a longer-term, record-oriented frame rather than a seeding one.",
+      "outlet": "guardian",
+      "quote": "seventh straight win"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The Guardian uses 'overpower' in the headline, which is about as forceful as Fox's 'roll past' and 'dominated', so the tone is similar. It also labels the 49ers 'NFC West champion', a factual division label.",
+      "outlet": "guardian",
+      "quote": "Brock Purdy and 49ers overpower Chargers"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Neither article quotes any player, coach, or other source in the text provided, so sourcing differences cannot be assessed beyond framing.",
+      "outlet": "guardian",
+      "quote": "NFC West champion San Francisco 49ers"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both articles report the same scoreline and Purdy's stats in a similar tone, with only mild differences. Fox's focus on playoff seeding may reflect a standings-oriented audience, and the Guardian's focus on streaks and franchise records may reflect a different sports-coverage style, but both are possible explanations rather than established ones. Neither outlet shows strong or loaded framing, and the summaries are partial, which limits the comparison.",
+    "shared_facts": [
+     "Brock Purdy threw three touchdowns and reached a career-high 32 on the season",
+     "The 49ers beat the Chargers 31-21",
+     "The game was played at SoFi (Guardian names the venue; Fox does not)",
+     "The 49ers were the NFC's top or leading team at this point in the season"
+    ]
+   },
+   "scale": 10
+  },
   "8318bb0cbb": {
    "analysed_at": "2026-12-09T05:50:43Z",
    "effort": "high",
@@ -39192,6 +39986,57 @@
    },
    "scale": 10
   },
+  "880eb4574a": {
+   "analysed_at": "2026-12-18T06:41:36Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline calls the move a \"desperate bid\" and the summary a \"last-ditch bid,\" which casts Newsom's effort as a failing scramble rather than a policy push.",
+      "outlet": "nypost",
+      "quote": "makes desperate bid to stack state Supreme Court"
+     },
+     {
+      "kind": "word choice",
+      "observation": "\"Stack\" describes the plan as packing the court. This is a charged term for adding justices, and it frames the move as partisan manipulation without the Guardian's neutral wording.",
+      "outlet": "nypost",
+      "quote": "bid to stack state Supreme Court"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Post does not give the concrete figure of 166 commutations that Newsom says he is moving forward with, and it does not say he is proceeding now. It speaks only of \"hundreds\" of sentences, which makes the aim sound more sweeping and less settled.",
+      "outlet": "nypost",
+      "quote": "commute hundreds of death sentences"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian leads with the concrete action (commuting 166 sentences) and says the court \"pushes back\" on other commutations. This is a more measured account of the court's role and of Newsom's ongoing steps.",
+      "outlet": "guardian",
+      "quote": "Gavin Newsom to commute 166 death sentences while waiting for court ruling"
+     },
+     {
+      "kind": "word choice",
+      "observation": "\"Pushes back\" is a milder description of the court's stance than the Post's implied failure of Newsom's bid, though it still signals that the court is resisting.",
+      "outlet": "guardian",
+      "quote": "state supreme court pushes back on hundreds of other commutations"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The two outlets report the same core facts, so most of the difference is tone. The NY Post headline and summary use loaded terms (\"desperate,\" \"last-ditch,\" \"stack\") that cast Newsom's effort as a scramble, possibly to suit a readership skeptical of the governor. The Guardian uses neutral terms and gives the specific 166 figure, so it is the more measured of the two. Neither article includes direct quotes in the text given, so sourcing differences cannot be assessed.",
+    "shared_facts": [
+     "Gavin Newsom is seeking to add California Supreme Court justices or otherwise get the court to allow his death-sentence commutations.",
+     "The commutations are meant to be done before Newsom leaves office in January.",
+     "The state supreme court has not allowed or has pushed back on the wider set of commutations (\"hundreds\" in both framings).",
+     "Newsom is urging the court to let him grant the commutations."
+    ]
+   },
+   "scale": 10
+  },
   "881dc603c4": {
    "analysed_at": "2026-12-05T10:47:13Z",
    "effort": "high",
@@ -40431,6 +41276,58 @@
      "Lutnick's answers and the hearing's takeaways were covered by all four outlets."
     ],
     "summary": "All four outlets report the same Senate hearing on Nvidia chip export controls, but Breitbart leads with Lutnick's praise, CBS stresses tension, and the NYT asserts he was deflecting blame, while NBC stays most neutral."
+   },
+   "scale": 10
+  },
+  "8c30f23194": {
+   "analysed_at": "2026-12-18T06:39:39Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline and summary state the link as established fact ('Canada Links Shootings... to Iran'; 'linked Iran to a series of shootings'). They drop the hedging that the other outlets keep and that the official's own remarks carry.",
+      "outlet": "breitbart",
+      "quote": "Canada Links Shootings at Toronto Synagogues, U.S. Consulate to Iran"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Frames the claim as the official's reading of evidence ('Sees Signs of Iran'; 'pointed to Tehran'), with 'investigations were continuing' noted. The framing is attributive and tentative.",
+      "outlet": "nyt",
+      "quote": "Canada's Spy Chief Sees Signs of Iran in Toronto Shootings"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Foregrounds the limits of the claim: 'suggests', 'offers few details', and 'stops short of directly blaming Tehran'. This is the most cautious framing and emphasises the lack of evidence shown publicly.",
+      "outlet": "aljazeera",
+      "quote": "stops short of directly blaming Tehran"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Centres the official's language and the claim of disruption ('disrupted \"suspected lethal operations\"', linked to 'Iran's intelligence agency'). The headline narrows the focus to the consulate shooting alone. The summary carries the government's own assertions more directly than the hedged framing elsewhere.",
+      "outlet": "wsj",
+      "quote": "disrupted \"suspected lethal operations\" linked to Iran's intelligence agency"
+     },
+     {
+      "kind": "omission",
+      "observation": "Does not include the qualifiers about investigations continuing or about the attribution being partial, which the NYT and Al Jazeera texts keep.",
+      "outlet": "breitbart",
+      "quote": "Canadian authorities have linked Iran to a series of shootings"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences are mostly in how firmly the Iran link is stated. Breitbart's headline turns the spy chief's attribution into a flat assertion, while Al Jazeera's framing is the most cautious, which may reflect different editorial lines or a wish to highlight the thin public evidence. The NYT and WSJ sit in between, with the WSJ emphasising the government's claimed disruption. The gap is clear but no outlet makes accusations or contradicts another.",
+    "shared_facts": [
+     "Canada's spy chief, CSIS Director Dan Rogers, linked Iran or Tehran to attacks in Toronto.",
+     "The attacks include shootings at synagogues and at the U.S. Consulate.",
+     "Investigations were continuing.",
+     "The phrase 'hallmarks of Iranian tradecraft' was used by the spy chief, as quoted in the Al Jazeera and WSJ texts."
+    ],
+    "summary": "All four outlets report the same Canadian spy chief's claim of an Iranian link to Toronto attacks, but Breitbart states the link most firmly and Al Jazeera stresses how little detail was offered."
    },
    "scale": 10
   },
@@ -43334,6 +44231,69 @@
      "The coverage treats McLean as a notable singer-songwriter known mainly for that song"
     ],
     "summary": "All four outlets report McLean's death at 81 with similar facts; the wire-derived texts use more interpretive phrasing, while the NYT and BBC are plainer."
+   },
+   "scale": 10
+  },
+  "96895d8de0": {
+   "analysed_at": "2026-12-18T06:39:55Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Fox frames the rule as 'lawfully carried firearms' and 'Visitors can now carry firearms.' The word 'lawfully' signals legitimacy, and 'firearms' is the more neutral term than 'guns.'",
+      "outlet": "fox",
+      "quote": "lawfully carried firearms in visitor center lobbies and exhibit halls"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Fox adds a limit on where guns are barred, noting that employee offices 'stay off limits.' This is a detail the other two do not include, and it puts the restriction on the policy's scope in front.",
+      "outlet": "fox",
+      "quote": "although employee offices stay off limits"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "ABC attributes the policy directly to the agency ('The National Park Service says'), which anchors the claim to an official source. Its framing is otherwise plain and close to the other outlets.",
+      "outlet": "abc",
+      "quote": "The National Park Service says America's national parks will now allow visitors"
+     },
+     {
+      "kind": "word choice",
+      "observation": "ABC uses the plain word 'guns' in its headline and 'firearms' in its summary, a mix that is common in news copy and shows no clear slant.",
+      "outlet": "abc",
+      "quote": "allows visitors to carry guns in visitor centers"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "CBS foregrounds the gun owner and adds a state and local law condition ('as long as the parks are located in areas where state and local laws would allow it'). This gives the policy a conditional, legal framing that the other summaries leave out, and the 'Gun owners can now legally carry' lead centers the people affected.",
+      "outlet": "cbs",
+      "quote": "Gun owners can now legally carry their firearms into public facilities"
+     },
+     {
+      "kind": "omission",
+      "observation": "CBS does not name the agency in its summary, which makes the decision less directly attributed than in ABC's text.",
+      "outlet": "cbs",
+      "quote": "National Park Service will allow guns in public areas"
+     },
+     {
+      "kind": "omission",
+      "observation": "None of the three summaries quotes an official, a park-safety voice, or an opposing view. The texts describe the policy from the same basic facts with no named sources beyond the agency.",
+      "outlet": "all",
+      "quote": "The National Park Service will now allow lawfully carried firearms"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The three texts report the same policy with only small differences in wording and emphasis. Fox's 'lawfully carried' and CBS's 'Gun owners can now legally carry' lean toward the legal permission, and ABC's direct attribution is the most neutral. These differences may reflect short wire-style summaries rather than editorial slant, and the summaries are too brief to show strong framing by any outlet.",
+    "shared_facts": [
+     "The National Park Service will allow visitors to carry firearms in public areas of buildings such as visitor centers.",
+     "The change applies to public areas, not every part of a building.",
+     "The articles were published within a few hours of each other on December 16-17, 2026."
+    ],
+    "summary": "All three outlets report the same National Park Service policy allowing firearms in public building areas, with small differences in wording, attribution, and the state-law condition."
    },
    "scale": 10
   },
@@ -46584,6 +47544,57 @@
    },
    "scale": 10
   },
+  "a2396af262": {
+   "analysed_at": "2026-12-18T06:40:58Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames Blanche's statement as a 'claim' set against Lutnick's, with 'despite' signalling a contradiction. That puts Blanche's account under doubt before the body text does, though the summary reports his denial in neutral terms.",
+      "outlet": "nypost",
+      "quote": "AG Todd Blanche claims no knowledge of Alice Huang indictment, despite Lutnick claim"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary gives the setting of Blanche's remarks, a roundtable with reporters on Thursday, which the CBS text does not mention. This is useful context but does not change the substance.",
+      "outlet": "nypost",
+      "quote": "during a roundtable with reporters Thursday"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Describes Huang as 'former Megaspeed CEO', while CBS calls her a 'former Megaspeed executive'. The texts do not show which title is accurate, so the difference may be a wording choice or a factual discrepancy.",
+      "outlet": "nypost",
+      "quote": "former Megaspeed CEO Alice Huang"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline leads with Lutnick's prediction, quoting his 'very soon' and putting his claim first. Blanche's denial appears only in the summary, after Lutnick's statement, which gives the two statements a less adversarial structure.",
+      "outlet": "cbs",
+      "quote": "Lutnick says he expects Alice Huang indictment \"very soon\""
+     },
+     {
+      "kind": "word choice",
+      "observation": "Presents Blanche's view as being 'unaware of imminent charges' rather than 'claims no knowledge', a more neutral description of the same position.",
+      "outlet": "cbs",
+      "quote": "said he is unaware of imminent charges"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The two outlets report the same core facts, and the main difference is in the headline. The NY Post headline's 'claims' and 'despite' set Blanche against Lutnick and possibly signal skepticism toward Blanche, while CBS leads with Lutnick's prediction and states Blanche's position neutrally. The texts are too short to show the outlets' editorial lines, so these differences may come from headline conventions rather than a deliberate slant.",
+    "shared_facts": [
+     "Commerce Secretary Howard Lutnick said he expects Alice Huang, a former Megaspeed figure, to be indicted soon",
+     "Attorney General Todd Blanche said he is not aware of any imminent or looming charges against Huang",
+     "The two officials' statements about Huang's possible indictment differ"
+    ],
+    "summary": "Both outlets report that Lutnick expects Huang to be indicted soon and that Blanche says he knows of no imminent charges, but the NY Post headline frames the two accounts as contradictory while CBS presents them more neutrally."
+   },
+   "scale": 10
+  },
   "a25f51cdb7": {
    "analysed_at": "2026-12-16T01:17:03Z",
    "effort": "high",
@@ -48959,6 +49970,57 @@
    },
    "scale": 10
   },
+  "aabe82e925": {
+   "analysed_at": "2026-12-18T06:40:38Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline puts 'addictive' in scare quotes, which signals some distance from the regulators' label. The other outlets use the term without quotation marks.",
+      "outlet": "npr",
+      "quote": "The EU fines TikTok $2 billion over its 'addictive' design"
+     },
+     {
+      "kind": "word choice",
+      "observation": "States the 'addictive design' label as fact in the headline and summary, without attributing it to regulators. The other outlets attribute the harm claim to regulators ('they say are harmful').",
+      "outlet": "dw",
+      "quote": "EU hits TikTok with record fine over addictive design"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Attributes the harm claim to the regulators and frames the harm as affecting users 'including many children', which puts children at the centre of the story.",
+      "outlet": "abc",
+      "quote": "which they say are harmful to users of the video-sharing platform, including man"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Also attributes harm to regulators and stresses that the harm falls on 'many children'. It adds a Canadian-dollar conversion ($2.9 billion Cdn), which is a local-reader choice rather than a framing difference.",
+      "outlet": "cbc",
+      "quote": "1.9-billion-euro ($2.9 billion Cdn) fine"
+     },
+     {
+      "kind": "omission",
+      "observation": "Mentions the sleep effect on children ('disrupt children's sleep') but not the Thursday timing or the 'many children' wording. Its details differ from the other outlets rather than adding a clear slant.",
+      "outlet": "dw",
+      "quote": "disrupt children's sleep"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The four articles report the same facts with only small wording differences. NPR's scare quotes around 'addictive' show the most distance from the regulators' label, and DW states the label as fact, but both differences are small and the articles are short. The variation may come from wire copy and each outlet's house style, not from a clear editorial line.",
+    "shared_facts": [
+     "EU digital regulators fined TikTok a record amount of about 1.9 billion euros (roughly $2 billion US).",
+     "The fine concerns TikTok's addictive design, including features such as infinite scroll and autoplay.",
+     "Regulators want TikTok to change or remove these features (DW says 'disable features that encourage compulsive use'; NPR says 'demanded changes such as removing infinite scroll and autoplay')."
+    ],
+    "summary": "All four outlets report the same record 1.9 billion euro EU fine on TikTok over addictive design, with only minor differences in how they attribute the claim and emphasise children."
+   },
+   "scale": 10
+  },
   "aace27294d": {
    "analysed_at": "2026-12-06T08:54:15Z",
    "effort": "high",
@@ -50482,6 +51544,58 @@
    },
    "scale": 10
   },
+  "b0e997c6e7": {
+   "analysed_at": "2026-12-18T06:42:19Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline is a pun aimed at a light, tabloid-style reader. It frames the story as entertainment rather than as news about a heritage site's policy change.",
+      "outlet": "dailymail",
+      "quote": "Now that's a wedding ring!"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline frames Stonehenge as a luxury travel destination, which is also a playful, trend-style framing. It describes the monument as \"famed\" and \"Neolithic\", which is more neutral and descriptive.",
+      "outlet": "nyt",
+      "quote": "The Hottest Destination Wedding of 2027: Stonehenge"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary gives practical details: the charity's name, the Wiltshire location, and the first booking date in May. This makes it more service-oriented.",
+      "outlet": "dailymail",
+      "quote": "with the first date in May"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary highlights novelty (\"for the first time\") and gives a vaguer location (\"southern England\"). It does not name the charity or give the first date.",
+      "outlet": "nyt",
+      "quote": "will play host to legal marriage ceremonies for the first time"
+     },
+     {
+      "kind": "other",
+      "observation": "The phrase \"on New Year's Day\" is ambiguous in the summary. It could refer to when bookings open or to the dates themselves, and the reader is left to work it out.",
+      "outlet": "dailymail",
+      "quote": "will open bookings for four dates in 2027 on New Year's Day"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both pieces use a light, playful tone suited to a quirky human-interest story, and neither contains quoted sources or strong moral framing. The Daily Mail leans more on wordplay and tabloid humour in its headline, while the NYT uses a travel-trend framing and more descriptive language, possibly reflecting each outlet's usual lifestyle style. Neither framing is strongly loaded, so the gap is small.",
+    "shared_facts": [
+     "Stonehenge will host legal marriage ceremonies for the first time.",
+     "The ceremonies will take place on four dates in 2027.",
+     "English Heritage, the charity that cares for the site, is involved in the bookings.",
+     "The story is about the new wedding option at the monument."
+    ],
+    "summary": "Both outlets report the same story about Stonehenge hosting legal weddings in 2027 with a light tone, with the Daily Mail using puns and practical booking detail and the NYT using a travel-trend framing."
+   },
+   "scale": 10
+  },
   "b16b8788b2": {
    "analysed_at": "2026-12-03T18:18:03Z",
    "effort": "high",
@@ -50906,6 +52020,57 @@
    },
    "scale": 10
   },
+  "b332fe1951": {
+   "analysed_at": "2026-12-18T06:42:25Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls him a \"rock star\" and frames the story around the reaction to his death. The label is a celebrity-style flourish rather than a description of his role.",
+      "outlet": "dailymail",
+      "quote": "10cc rock star Kevin Godley dies aged 81"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses the evaluative adjectives \"talented\" and \"heartfelt\" to set the tone, where the Guardian uses neutral description.",
+      "outlet": "dailymail",
+      "quote": "a heartfelt post on social media"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The death is confirmed through a social media post by writer Lynne Franks. The Mail does not cite family, the band or an official statement in the summary, so the confirmation rests on a personal tribute.",
+      "outlet": "dailymail",
+      "quote": "confirmed on Sunday in a heartfelt post on social media by writer Lynne Franks"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Gives a career summary: his band roles, the No 1 hits Rubber Bullets and I'm Not In Love, and his work directing music videos for the Beatles, Duran Duran, the Police and Elton John with Lol Creme. This frames him as a creative professional and omits the tribute angle.",
+      "outlet": "guardian",
+      "quote": "music video director, dies aged 81"
+     },
+     {
+      "kind": "omission",
+      "observation": "Does not mention social media tributes or the Mail's celebrity-reaction angle. Its summary is built on credits and achievements.",
+      "outlet": "guardian",
+      "quote": "directed music videos for artists including the Beatles, Duran Duran, the Police and Elton John"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The difference is mostly in emphasis and tone: the Daily Mail writes a celebrity-tribute piece with the label \"rock star\" and evaluative words, while the Guardian gives a neutral obituary-style account of his career. The Daily Mail's framing is possibly aimed at a general tabloid readership that expects tribute stories. Neither outlet makes accusations, and the shared facts are the same, so the gap is small.",
+    "shared_facts": [
+     "Kevin Godley, a member of the band 10cc, has died aged 81.",
+     "Godley was a drummer and singer-songwriter with 10cc.",
+     "Tributes followed his death.",
+     "Both pieces name 10cc as his band."
+    ]
+   },
+   "scale": 10
+  },
   "b35b8e5d29": {
    "analysed_at": "2026-12-07T08:34:25Z",
    "effort": "high",
@@ -51086,6 +52251,59 @@
    },
    "scale": 10
   },
+  "b3ef739f72": {
+   "analysed_at": "2026-12-18T06:39:23Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Describes the men as \"Iranian spies\" and says they were hired to \"attack\" journalists. Other outlets use the more neutral \"spying\" or \"spied\", so the Mail's wording is more charged.",
+      "outlet": "dailymail",
+      "quote": "Iranian spies hired over social media to attack journalists"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Foregrounds the \"third time in three years\" pattern and the asylum-seeker angle, and frames the journalists as people \"critical of the regime\". The combined \"13 years\" headline figure is a sum of two separate sentences, which the headline presents as a single term.",
+      "outlet": "dailymail",
+      "quote": "are jailed for 13 years"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Leads with the men having \"arrived in the UK illegally\", which shifts focus to immigration status rather than the espionage itself. Other outlets do not mention this.",
+      "outlet": "sky",
+      "quote": "who arrived in the UK illegally"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Names the Revolutionary Guards as the principal and gives the conviction timing (\"convicted last month\"). This is a factual, attributed framing with no loaded terms.",
+      "outlet": "guardian",
+      "quote": "on behalf of Iran's Revolutionary Guards"
+     },
+     {
+      "kind": "omission",
+      "observation": "Gives the most specific detail about the targets, a Persian-language broadcaster, and reports the sentences neutrally. It does not mention social media recruitment or immigration status.",
+      "outlet": "scmp",
+      "quote": "journalists working for a Persian-language broadcaster in London"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The core facts agree across all four texts, and the differences are mostly in wording and which details are included. The Daily Mail's \"spies\" and \"attack\" wording, its social-media and asylum-seeker emphasis, and its combined 13-year headline are the most loaded framing, possibly chosen to suit a readership interested in immigration and Iranian threats. Sky's stress on illegal arrival also adds an immigration angle, but its wording is otherwise restrained. The Guardian and SCMP read as the most neutral.",
+    "shared_facts": [
+     "Two Iranian men were jailed for spying on journalists in the UK on Iran's behalf",
+     "Mostafa Sepahvand, 41, received a nine-year term",
+     "Farhad Javadi Manesh, 46, received a four-year term",
+     "The sentencing took place on Thursday",
+     "The journalists targeted were working in Britain, including Persian-language or London-based outlets"
+    ],
+    "summary": "All four outlets report the same two sentences for spying on UK-based journalists, but the Daily Mail uses more charged language and an immigration-focused angle, while Sky also emphasises illegal entry and the Guardian and SCMP stay closer to the court facts."
+   },
+   "scale": 10
+  },
   "b3fe3625d9": {
    "analysed_at": "2026-12-11T03:35:14Z",
    "effort": "high",
@@ -51151,6 +52369,64 @@
     "bias_score": 3,
     "partial": true,
     "score_reason": "Both outlets rely on the same CENTCOM statement and quote its key phrase, so the differences are mostly emphasis and hedging. Breitbart's headline leads with the terminology change and adds combat context, while the NYT headline states the cause more firmly than the 'preliminary' assessment allows, possibly to make the story cleaner. Neither outlet shows strong framing, and the two texts are short, so these readings are tentative."
+   },
+   "scale": 10
+  },
+  "b45066b16c": {
+   "analysed_at": "2026-12-18T06:38:26Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames Glossip as someone who 'only escaped execution due to mix-up.' The article offers no explanation of the mix-up, so the claim reads as luck rather than a legal ruling, and it leads with the sensational angle instead of the court outcome.",
+      "outlet": "dailymail",
+      "quote": "only escaped execution due to mix-up"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The piece gives space to celebrity support from Kim Kardashian, a detail none of the other outlets include. This shifts the story toward a celebrity-advocacy frame.",
+      "outlet": "dailymail",
+      "quote": "supported in his case by the media personality Kim Kardashian"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Scare quotes around 'last' meal and the phrase 'can now walk free' add a tone of spectacle, unlike the more measured wording of the other outlets.",
+      "outlet": "dailymail",
+      "quote": "served his 'last' meal three times"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline leads with the three last meals and the phrase 'walks free', which gives a dramatic, human-interest tone. The summary does not explain the legal basis (time served, suspended sentence) for the release.",
+      "outlet": "sky",
+      "quote": "is walking free - and won't return to prison"
+     },
+     {
+      "kind": "omission",
+      "observation": "The NYT is the most neutral and procedural. It names the legal mechanics (credit for time served, suspended remainder of a 35-year sentence) and omits the 'last meals' and celebrity details, possibly reflecting a straight-news style.",
+      "outlet": "nyt",
+      "quote": "suspended the rest of a 35-year sentence"
+     },
+     {
+      "kind": "other",
+      "observation": "CBS is factual and procedural. It includes the 2025 conviction being thrown out, which the other outlets do not mention, giving more context on how the case reached this point.",
+      "outlet": "cbs",
+      "quote": "before his murder conviction was thrown out in 2025"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences are mostly in tone and emphasis rather than facts. The Daily Mail stands out most, with its 'only escaped execution due to mix-up' framing, celebrity detail and scare quotes, possibly aimed at a readership that favours human-interest stories. Sky's 'walks free' and last-meal lead are also dramatic, but the NYT and CBS stick to the legal outcome and context.",
+    "shared_facts": [
+     "Richard Glossip, a former death row inmate in Oklahoma, was granted time served and probation or a suspended sentence for the 1997 killing of a motel owner.",
+     "He will not return to prison.",
+     "He was served three 'last' meals while on death row.",
+     "He faced multiple execution dates (nine, per Sky and CBS)."
+    ],
+    "summary": "All four outlets report the same Oklahoma ruling freeing Glossip, but the Daily Mail and Sky lean on sensational detail such as last meals, luck and celebrity support, while the NYT and CBS give a more measured, legally focused account."
    },
    "scale": 10
   },
@@ -55313,6 +56589,51 @@
    },
    "scale": 10
   },
+  "c09208afdd": {
+   "analysed_at": "2026-12-18T06:41:05Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline states that Canada \"Links\" the shootings to Iran as a flat finding. The framing is more definitive than the NYT's, though the summary does attribute the claim to Rogers.",
+      "outlet": "breitbart",
+      "quote": "Canada Links Shootings at Toronto Synagogues, U.S. Consulate to Iran"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary does not mention that investigations are ongoing, so the attribution reads as more settled than the source material suggests.",
+      "outlet": "breitbart",
+      "quote": "Canadian authorities have linked Iran to a series of shootings"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The NYT uses hedged verbs such as \"Sees Signs of\" and \"pointed to\", which present the claim as an official's reading of evidence rather than a conclusion.",
+      "outlet": "nyt",
+      "quote": "Canada's Spy Chief Sees Signs of Iran in Toronto Shootings"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The NYT notes that \"investigations were continuing\" and adds the targeting of Jewish businesses, giving a fuller and more qualified account of the scope and status of the case.",
+      "outlet": "nyt",
+      "quote": "saying investigations were continuing"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both outlets report the same CSIS attribution with similar facts. Breitbart's headline and summary present the Iran link more firmly and leave out the continuing-investigation caveat, which possibly reflects a headline style aimed at readers who want a clear villain. The NYT's hedged wording and inclusion of the caveat keep it closer to the source, but neither text is strongly loaded.",
+    "shared_facts": [
+     "CSIS Director Dan Rogers attributed a series of Toronto shootings to Iran",
+     "The shootings targeted synagogues and the U.S. consulate in Toronto this year",
+     "The attribution came from Canada's security intelligence chief"
+    ],
+    "summary": "Breitbart presents CSIS's attribution of the Toronto shootings to Iran as a firm finding, while the NYT frames it as the spy chief's reading of signs and notes that investigations are continuing."
+   },
+   "scale": 10
+  },
   "c0a72d8849": {
    "analysed_at": "2026-12-16T12:33:43Z",
    "effort": "high",
@@ -59068,6 +60389,64 @@
    },
    "scale": 10
   },
+  "cc929c714d": {
+   "analysed_at": "2026-12-18T06:38:18Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames the filing as a demand and a 'shock' development, which adds drama the other outlets do not use. 'Demands' also presents a court request as an assertive act.",
+      "outlet": "dailymail",
+      "quote": "demands to be released from prison"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary describes the crime as misleading investors about the technology, a softer description than the 'fraud' and 'defrauding' wording used elsewhere, though it does also say 'four counts of fraud'.",
+      "outlet": "dailymail",
+      "quote": "misleading investors about the technology behind her healthcare startup"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "Calling Holmes the 'disgraced Theranos founder' is an evaluative label. The neutral outlets use 'former CEO' or 'entrepreneur' instead.",
+      "outlet": "guardian",
+      "quote": "the disgraced Theranos founder"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The phrase 'defrauding investors' is stronger than the neutral 'convicted of four counts' used by NYT.",
+      "outlet": "guardian",
+      "quote": "for defrauding investors of her blood-testing firm"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The summary attributes the request to a motion filed by her attorney on Thursday, a plain sourcing approach. It does not mention the claim about concealed evidence, which is the central allegation in the other two outlets' summaries that discuss it.",
+      "outlet": "abc",
+      "quote": "according to a motion filed by her attorney on Thursday"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary describes the motion and the 2022 conviction in neutral, factual terms but leaves out the prosecutorial-concealment allegation that Dailymail and the Guardian both report.",
+      "outlet": "nyt",
+      "quote": "Elizabeth Holmes Files Motion to Vacate Theranos Fraud Conviction"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in wording and what each summary includes. Dailymail uses the most dramatic framing ('demands', 'shock legal filing'), and the Guardian adds an evaluative label ('disgraced'), which possibly reflects tabloid and commentary-leaning house styles. ABC and NYT stay closest to neutral wording, and their omission of the concealment claim may come from shorter summaries rather than editorial choice. No outlet makes accusations against another, and the most loaded wording is limited to two headlines or summaries.",
+    "shared_facts": [
+     "Elizabeth Holmes has filed a motion seeking to vacate her Theranos fraud conviction",
+     "She was convicted in 2022 of four counts of fraud over investors in Theranos, the blood-testing startup",
+     "The motion, filed by her legal team, alleges that prosecutors concealed evidence",
+     "Holmes is seeking release from prison"
+    ],
+    "summary": "All four outlets report the same motion to vacate Holmes's 2022 fraud conviction, but Dailymail's 'demands' and 'shock' framing and the Guardian's 'disgraced' label stand out against the more neutral ABC and NYT wording."
+   },
+   "scale": 10
+  },
   "cca179ba16": {
    "analysed_at": "2026-12-08T20:35:58Z",
    "effort": "high",
@@ -59206,6 +60585,59 @@
      "Both use the word \"alleged\" for the spy allegations."
     ],
     "summary": "Breitbart reports an Australian arrest of an alleged Chinese spy, while ABC reports Vance saying Jensen Huang was not investigated over a relationship with an alleged spy; the texts show little evident framing difference."
+   },
+   "scale": 10
+  },
+  "cd2b864e79": {
+   "analysed_at": "2026-12-18T06:39:16Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 6,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline and summary frame the event as a personal defeat for Trump, calling it an 'Ultimate humiliation' and a 'humiliating defeat'. The story is about a legislative override, but the framing centres on Trump's embarrassment and gives no institutional or procedural context.",
+      "outlet": "dailymail",
+      "quote": "Ultimate humiliation for Trump"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses dramatic framing such as 'extraordinary last-ditch bid' and 'has failed'. It also adds explanatory context that Trump has no mechanism to block the bill repeatedly, which balances the drama with a factual point.",
+      "outlet": "guardian",
+      "quote": "extraordinary last-ditch bid"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "Describes Epstein as a 'convicted sex predator', a moral label. The other outlets use 'sex offender' (Guardian) or neutral wording. It also leads with precise vote tallies (98-1 and 415-5), which gives a factual, numbers-driven framing.",
+      "outlet": "nypost",
+      "quote": "late convicted sex predator"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The most neutral account. It states the override and the bipartisan vote in plain terms ('Nearly every Republican joined Democrats') and does not characterise Trump or the outcome. It gives no vote counts and attributes the reporting to a named correspondent.",
+      "outlet": "nbc",
+      "quote": "Nearly every Republican joined Democrats"
+     },
+     {
+      "kind": "omission",
+      "observation": "Gives no vote counts, though it does name both chambers. Its summary is shorter on the bill's specific requirements than the NY Post's.",
+      "outlet": "guardian",
+      "quote": "US House and Senate override Trump's veto"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The Daily Mail shows the strongest framing, with headline language about humiliation and defeat that centres Trump's embarrassment rather than the legislative mechanics. The NY Post's 'predator' label and the Guardian's 'extraordinary last-ditch bid' show milder loading, while NBC is the most neutral. The differences are probably driven by tabloid and opinion-leaning editorial styles, but the texts alone cannot confirm this.",
+    "shared_facts": [
+     "Congress overrode Trump's veto of the Epstein files bill, so it becomes law without his approval.",
+     "Republicans joined Democrats to override the veto.",
+     "The bill compels the release of more files related to Jeffrey Epstein.",
+     "Epstein is described as late and convicted.",
+     "The House had voted 415-5 for the bill, according to the NY Post summary."
+    ],
+    "summary": "All four outlets report the same veto override and bill becoming law, but the Daily Mail's humiliation framing is far more loaded than NBC's neutral account, with the NY Post and Guardian in between."
    },
    "scale": 10
   },
@@ -59419,6 +60851,57 @@
      "The broadcaster is expected to keep collecting the charge under the new arrangement."
     ],
     "summary": "All four outlets report the same licence fee overhaul where every household pays, but the Dailymail frames it as a £150 tax, the Guardian as a cut, Euronews adds opposition criticism, and the BBC explains neutrally."
+   },
+   "scale": 10
+  },
+  "ce279fc9d0": {
+   "analysed_at": "2026-12-18T06:40:16Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Breitbart calls the groups 'Christian pro-life charities' and puts 'abortion pill reversal' in scare quotes, which signals doubt about the medical claim. Its framing centers on the penalty, with the headline 'Fine' and 'Bar Them' cast as the story.",
+      "outlet": "breitbart",
+      "quote": "Christian Pro-Life Charities $1M, Bar Them from Using Term"
+     },
+     {
+      "kind": "omission",
+      "observation": "Breitbart's summary says the judge 'ruled against' the groups but never reports the court's finding that the claims were false or that patients were misled. That finding is the core of the ruling in the ABC account, so leaving it out makes the penalty look more like punishment for advocacy.",
+      "outlet": "breitbart",
+      "quote": "ruled against two Christian pro-life organizations for their promotion of"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "ABC reports the court's factual findings directly: the claims were 'false' and the groups 'repeatedly misled patients.' It uses the label 'anti-abortion' for the centers, which is a common descriptor but is less self-identifying than Breitbart's.",
+      "outlet": "abc",
+      "quote": "found that two anti-abortion pregnancy center organizations repeatedly misled patients"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NPR's headline is neutral and descriptive, and it frames the anti-abortion side as 'anti-abortion rights advocates,' a phrasing that is slightly awkward but not loaded. Its summary describes a 'key claim' being challenged by a study, which is a different story from the court ruling.",
+      "outlet": "npr",
+      "quote": "A new study challenges a key claim from anti-abortion rights advocates"
+     },
+     {
+      "kind": "other",
+      "observation": "NPR's story is a study on follow-up care, not the California ruling, so the two sets of articles do not share the same news event. This limits direct comparison and means the bias difference is mostly about how the abortion pill debate is described.",
+      "outlet": "npr",
+      "quote": "most who go to the doctor want to know the drugs worked"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": false,
+    "score_reason": "The main difference is between Breitbart and ABC on the same court ruling. Breitbart uses scare quotes, a self-chosen label, and a penalty-focused headline, and it leaves out the court's finding that the claims were false, which possibly reflects an audience that sympathizes with the pro-life groups. ABC states the finding plainly, and NPR is neutral but covers a different story, so the strongest framing is Breitbart's, shown by the omission and the scare quotes.",
+    "shared_facts": [
+     "A California judge ruled in a case involving two Christian or anti-abortion pregnancy center organizations and claims about abortion pill reversal (Breitbart and ABC).",
+     "The abortion pill reversal term or claim is at the center of the court case (Breitbart and ABC).",
+     "NPR covers a separate study about follow-up care after telemedicine abortion, which touches the same broad debate but is not the court ruling."
+    ],
+    "summary": "Breitbart frames the California ruling as a fine and gag order against Christian pro-life charities and omits the court's finding that their claims were false, while ABC reports that finding directly and NPR covers a separate study."
    },
    "scale": 10
   },
@@ -61728,6 +63211,58 @@
    },
    "scale": 10
   },
+  "d81d90bdff": {
+   "analysed_at": "2026-12-18T06:38:53Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Uses the verb 'Vows' in the headline and describes the chamber as 'unelected'. This frames the proposal as a firm commitment and stresses the lack of democratic election, which the other outlets do not foreground in the same way.",
+      "outlet": "nyt",
+      "quote": "Burnham Vows to Abolish House of Lords"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Adds that members are 'appointed for life by outgoing prime ministers', and gives the 700-year history a prominent place. This explains the patronage angle, which the cbs and dailymail summaries omit, though the wording is still descriptive rather than hostile.",
+      "outlet": "france24",
+      "quote": "whose members are appointed for life by outgoing prime ministers"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline 'wants to scrap' is a more casual verb than 'announces' (cbs) or 'proposal' (nyt), a mild stylistic difference.",
+      "outlet": "france24",
+      "quote": "wants to scrap 700-year old House of Lords"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Frames the story as an announcement and adds a timing detail, 'from the next national election', which the others leave out. The neutral 'announces plan' wording is the most straightforward of the set.",
+      "outlet": "cbs",
+      "quote": "from the next national election"
+     },
+     {
+      "kind": "other",
+      "observation": "Uses an explanatory question headline ('What is the House of Lords and how is the Prime Minister proposing to change it?') and summarises without evaluative words. The angle is primarily educational, and the summary does not mention the Lords being unelected or the patronage detail.",
+      "outlet": "dailymail",
+      "quote": "What is the House of Lords and how is the Prime Minister proposing to change it?"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "All four texts describe the same proposal with broadly neutral language, and the differences are mostly in headline verbs and which background details are included. NYT's 'Vows' and 'unelected' and France24's 'appointed for life by outgoing prime ministers' are the most pointed framings, but none are strongly loaded. The variation probably reflects each outlet's house style and audience (explainer versus news wire versus analysis) rather than a clear partisan position.",
+    "shared_facts": [
+     "Andy Burnham is UK Prime Minister and has proposed abolishing the House of Lords.",
+     "The plan would replace the Lords with an elected body (the dailymail summary names it a 'Senate of the Nations and Regions').",
+     "The House of Lords is centuries old (cbs, nyt) or about 700 years old (france24).",
+     "The proposal is part of a wider 10-year plan (france24, nyt)."
+    ],
+    "summary": "All four outlets report the same Burnham proposal to replace the House of Lords with an elected chamber, differing mainly in headline verbs and in whether they stress the Lords' unelected or patronage basis."
+   },
+   "scale": 10
+  },
   "d85d319b6a": {
    "analysed_at": "2026-12-06T08:53:59Z",
    "effort": "high",
@@ -63030,6 +64565,56 @@
      "Hasan is a former US Army soldier, described in one article as a former army major and psychiatrist."
     ],
     "summary": "All four outlets report the same core facts, that the Supreme Court declined to stop Hasan's Saturday firing-squad execution, but Sky's \"killer\" label, its emphasis on Hasan's credentials and its \"today\" timing set it apart slightly from the more neutral CBS and Euronews wording."
+   },
+   "scale": 10
+  },
+  "dcd0e9e6c8": {
+   "analysed_at": "2026-12-18T06:40:45Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Fox gives a stated purpose for the deployment, describing it as being 'for training exercises', and frames Trump as pressuring Cuba's leadership. This presents the move as a planned exercise with political pressure in the background.",
+      "outlet": "fox",
+      "quote": "for training exercises as Donald Trump pressures Cuba's leadership"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox's headline says the Pentagon is 'poised' to act and describes 'rising Cuba pressure', which frames the story as a build-up of pressure rather than a specific military threat.",
+      "outlet": "fox",
+      "quote": "Pentagon poised to send hundreds of US troops"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "CBS leads with Trump 'repeatedly suggested possible U.S. military action against Cuba' and quotes him saying 'something could happen there soon'. This puts the possibility of military action at the centre of the story and does not mention the training purpose given by Fox.",
+      "outlet": "cbs",
+      "quote": "President Trump has repeatedly suggested possible U.S. military action against Cuba"
+     },
+     {
+      "kind": "omission",
+      "observation": "The CBS summary does not mention the training exercises, so readers get a picture of a possible military move rather than a stated routine purpose. The omission may be a limit of the summary rather than a choice.",
+      "outlet": "cbs",
+      "quote": "sources say the Pentagon is planning to move hundreds of American troops"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "CBS attributes the plan to 'sources' while Fox attributes it to 'officials'. The difference is small, but CBS's wording is vaguer about who is speaking.",
+      "outlet": "cbs",
+      "quote": "sources say the Pentagon is planning"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both outlets report the same core facts, and the differences mostly concern emphasis: Fox foregrounds a training rationale and the word 'poised', while CBS foregrounds Trump's suggestions of military action. The two summaries are short, so some of the gap may come from summary length or update timing (CBS is about 23 hours earlier) rather than editorial slant, and neither article shows strong loaded language.",
+    "shared_facts": [
+     "The Pentagon plans to send hundreds of U.S. troops to Guantánamo Bay.",
+     "The deployment comes amid U.S. pressure on Cuba and Donald Trump's public statements about Cuba.",
+     "The information comes from unnamed or anonymous officials or sources."
+    ]
    },
    "scale": 10
   },
@@ -64914,6 +66499,57 @@
    },
    "scale": 10
   },
+  "e5b3baaea2": {
+   "analysed_at": "2026-12-18T06:41:49Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Fox adopts the catchy label \"cash-for-clearance\" as its headline term. It is vivid and memorable, and it may come from the charging documents or Fox's own wording, though the text does not say which.",
+      "outlet": "fox",
+      "quote": "5 charged in massive 'cash-for-clearance' scheme"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Fox stresses the scale of access (\"granted hundreds access to classified info\") and the Navy link (\"Two civilian Navy employees\"). This puts the military and classified-information angle up front, which may suit a readership interested in defense security.",
+      "outlet": "fox",
+      "quote": "granted hundreds access to classified info"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox's summary hedges with \"allegedly run,\" but its headline states the scheme and the \"hundreds\" figure without that qualifier, so the headline reads as more settled than the body.",
+      "outlet": "fox",
+      "quote": "have allegedly run a years-long"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "NBC anchors the claim to its source: \"Federal prosecutors said Thursday they had unraveled\" the scheme. This attributes the account to prosecutors rather than presenting it as NBC's own finding.",
+      "outlet": "nbc",
+      "quote": "Federal prosecutors said Thursday"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "NBC frames the story around the wider system (\"America's national security clearance apparatus\") rather than the Navy employees or a specific number of people granted access. The framing is broader and more institutional, and it leaves out the \"hundreds\" figure in the excerpt.",
+      "outlet": "nbc",
+      "quote": "access to America’s national security clearance apparatus"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both outlets describe the same charges in similar terms, and both use \"massive.\" Fox's coined label \"cash-for-clearance,\" its \"hundreds\" figure and Navy emphasis, and its unhedged headline make it somewhat more dramatic, while NBC attributes its account to prosecutors and uses more neutral language. Fox's framing is somewhat stronger, but the difference is in emphasis and wording rather than in the facts, and neither outlet shows strong bias in these excerpts.",
+    "shared_facts": [
+     "Five people were charged in a scheme to sell access to U.S. national security clearances.",
+     "The scheme ran over several years and involved selling Secret and Top Secret clearance access.",
+     "The charges were announced by federal prosecutors on Thursday (the day of publication)."
+    ],
+    "summary": "Fox and NBC report the same five-person clearance-sale charges, with Fox using a punchier \"cash-for-clearance\" framing and Navy and \"hundreds\" details, and NBC using more neutral, prosecutor-attributed language."
+   },
+   "scale": 10
+  },
   "e5bdc67a13": {
    "analysed_at": "2026-12-09T05:51:16Z",
    "effort": "high",
@@ -65402,6 +67038,83 @@
    },
    "scale": 10
   },
+  "e70008de99": {
+   "analysed_at": "2026-12-18T06:39:06Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Uses scare quotes and a so-called label for the bill, which signals doubt about its name and purpose. The other outlets use the bill's name without qualification.",
+      "outlet": "breitbart",
+      "quote": "so-called \"Epstein Transparency\" bill"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The sarcastic lead mocks Congress's speed, a tone absent from the other texts. It frames the override as an odd or grudging act rather than a news event.",
+      "outlet": "breitbart",
+      "quote": "The U.S. Senate can apparently move quickly on legislation when it really wants to"
+     },
+     {
+      "kind": "omission",
+      "observation": "Does not mention the bipartisan criticism of the veto or the bipartisan nature of the vote, which the Guardian and SCMP stress.",
+      "outlet": "breitbart",
+      "quote": "overriding a veto from President Donald Trump"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "Frames the vote as \"bipartisan defiance\" and predicts a \"potential constitutional crisis\". These are interpretive judgments that raise the stakes beyond the reported vote.",
+      "outlet": "scmp",
+      "quote": "show of bipartisan defiance"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Highlights the possibility of a constitutional crisis, which none of the other texts mention.",
+      "outlet": "scmp",
+      "quote": "setting the stage for a potential constitutional crisis"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "Reads the veto override as a \"dramatic sign of his waning influence\", an interpretive claim about Trump's political standing that is presented as the story's meaning.",
+      "outlet": "cbc",
+      "quote": "in a dramatic sign of his waning influence in Washington"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Stresses the Republican control of Congress, which presents the override as a party-line break, though it does not say which Republicans voted against Trump.",
+      "outlet": "cbc",
+      "quote": "The Republican-controlled Congress voted overwhelmingly"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Describes the veto as \"last-minute\" and says it \"sparked bipartisan criticism\". These are the most neutral descriptions in the set, though the guardian summary is cut off and mentions only the House.",
+      "outlet": "guardian",
+      "quote": "Trump's last-minute veto"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary covers only the House vote and does not mention the Senate, which the other outlets include. This may reflect the summary's length or the video format rather than a deliberate choice.",
+      "outlet": "guardian",
+      "quote": "Lawmakers in the US House of Representatives have voted to override"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences look mostly like editorial voice rather than sourcing, since all four texts report the same votes. Breitbart's sarcasm and scare quotes most clearly downplay the bill, which fits a right-leaning outlet's skepticism of the Epstein-files push (an inference from the text). CBC's \"waning influence\" and SCMP's \"constitutional crisis\" and \"defiance\" add interpretation, while the Guardian is the most neutral. The strongest framing is Breitbart's, with the CBC and SCMP claims adding moderate interpretation.",
+    "shared_facts": [
+     "Congress overrode President Donald Trump's veto of legislation compelling the release of more files related to Jeffrey Epstein.",
+     "The override vote took place on Thursday (17 December 2026).",
+     "The House voted to override the veto, and the Senate followed.",
+     "The bill also covers the release of Epstein-related files, and SCMP adds that it strengthens victims' rights to sue.",
+     "Trump's veto came late on Wednesday night, per the Guardian."
+    ],
+    "summary": "All four outlets report the same veto override, but Breitbart mocks and scare-quotes the bill, SCMP and CBC add interpretive claims about crisis and Trump's decline, and the Guardian sticks closest to neutral description."
+   },
+   "scale": 10
+  },
   "e742a8ebb6": {
    "analysed_at": "2026-12-17T16:39:00Z",
    "effort": "high",
@@ -65695,6 +67408,57 @@
      "The story drew wide social media attention and sympathy."
     ],
     "summary": "All four outlets report the same death of the viral macaque Punch, with Breitbart framing it most through emotional reaction and CBS, Fox and the Guardian reporting it in more neutral, zoo-sourced terms."
+   },
+   "scale": 10
+  },
+  "e8b111fed8": {
+   "analysed_at": "2026-12-18T06:42:04Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 6,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline uses loaded descriptors such as \"chaotic bid\", \"'paranoid' antics\" and \"spectacular demise\". These characterize Bruce's conduct as erratic and her fall as dramatic, and the summary gives no source for the claims.",
+      "outlet": "dailymail",
+      "quote": "'paranoid' antics toward staff and pet names led to her spectacular demise"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The piece foregrounds personal and gossipy details, such as the pet names and the alleged paranoia toward staff, and uses a capitalized verb for the firing. This puts personality at the center rather than the institutional story.",
+      "outlet": "dailymail",
+      "quote": "Trump FIRES ex-[outlet] star Tammy Bruce"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The summary claims an exclusive reveal but names no official or document. The allegations about her behavior are presented as fact without any attribution visible in the text.",
+      "outlet": "dailymail",
+      "quote": "the [outlet] can exclusively reveal"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The language is measured and neutral. It says she was \"dismissed\" and attributes the context to \"reports of infighting among top officials\", which keeps the characterization at a remove.",
+      "outlet": "nyt",
+      "quote": "dismissed after less than a year on the job following reports of infighting among top officials"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary leaves out the personal allegations and the bid for the top UN job, and it does not describe her behavior as paranoid or chaotic. That makes the two framings diverge, though it may also reflect a shorter summary.",
+      "outlet": "nyt",
+      "quote": "Trump Fires Tammy Bruce as Deputy U.N. Ambassador"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The Daily Mail text uses sensational and moralizing language such as \"paranoid\", \"chaotic\" and \"spectacular demise\" and emphasizes gossip-style personal detail, possibly to attract tabloid readers. The NYT text is neutral and attributes the context to reports, so the gap is clear, but neither text quotes Bruce or the administration in what is shown, which limits how far either can be judged.",
+    "shared_facts": [
+     "Tammy Bruce was fired as deputy U.S. ambassador to the United Nations by Trump.",
+     "Bruce is a former contributor or star of the outlet named in the texts, which is marked [outlet] in both.",
+     "Her tenure was short, under a year, and the firing followed reports of infighting or turmoil among officials at the U.S. mission to the UN."
+    ],
+    "summary": "The Daily Mail frames Bruce's firing as a personal, chaotic downfall with loaded and unsourced characterizations, while the NYT reports the same dismissal in neutral terms tied to reported infighting."
    },
    "scale": 10
   },
@@ -66254,6 +68018,58 @@
      "Both articles were published on the same day, December 16, 2026."
     ],
     "summary": "Both outlets report the Supreme Court's decision to hear Trump's appeal of the Carroll verdict, but Breitbart omits the amount and the defamation finding, while NBC states them and uses more adversarial phrasing."
+   },
+   "scale": 10
+  },
+  "eabe8aaa4f": {
+   "analysed_at": "2026-12-18T06:42:30Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Fox frames the story around whether the committee kept its stated promise, arguing it fell short. It centers the schedule-strength issue and names USC and UCLA, which gives the piece a concrete, critical argument.",
+      "outlet": "fox",
+      "quote": "the promise fell short"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "Fox describes the Big Ten slates for USC and UCLA as \"brutal,\" a value-laden word that presents the schedules as unfairly hard and supports its critique without attributing the judgment to anyone.",
+      "outlet": "fox",
+      "quote": "brutal Big Ten slates"
+     },
+     {
+      "kind": "word choice",
+      "observation": "NBC uses colorful, evaluative wording such as \"ever-expanding\" and \"whopping 24,\" which emphasizes the scale of growth and reads as skeptical of the format.",
+      "outlet": "nbc",
+      "quote": "a whopping 24 beginning next season"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "NBC characterizes the sport's past as \"constant chaos and hurt feelings\" and states that the expansion failed to fix it. This is an evaluative judgment presented as framing, not a sourced finding.",
+      "outlet": "nbc",
+      "quote": "Once again, that did not happen."
+     },
+     {
+      "kind": "omission",
+      "observation": "The NBC summary does not name the specific teams or the schedule argument that Fox highlights, so its controversy is described in general terms. Neither summary quotes committee members or other sources, so the framing rests on the writers' own voice.",
+      "outlet": "nbc",
+      "quote": "once again there's controversy"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both outlets are critical of the committee and the expanded format, so their core framing is similar. NBC leans more on loaded, evaluative language about chaos and hurt feelings, and Fox leans on a specific schedule argument with the word \"brutal.\" Possibly the difference reflects columnist-style opinion pieces with different angles rather than sourced reporting, but the summaries alone do not show strong partisanship.",
+    "shared_facts": [
+     "The College Football Playoff bracket has been set for the season.",
+     "The bracket has drawn controversy.",
+     "The playoff has expanded from four teams in 2014 to 12 in 2023 and to 24 beginning next season.",
+     "The selection committee said it would reward tough schedules."
+    ],
+    "summary": "Both outlets report that the CFP bracket is set and controversial, but Fox argues the committee failed its tough-schedule promise citing USC and UCLA, while NBC uses sharper evaluative language about the expanded format's failure to end chaos."
    },
    "scale": 10
   },
