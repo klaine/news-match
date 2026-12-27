@@ -3479,6 +3479,64 @@
    },
    "scale": 10
   },
+  "06b016374a": {
+   "analysed_at": "2026-12-27T16:15:46Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline calls it a \"Citizenship Fraud Probe\", which states fraud as the frame. The summary itself says only \"criminal investigation of Rep. Ilhan Omar's immigration history\", so the fraud label is not supported by the text given.",
+      "outlet": "breitbart",
+      "quote": "Citizenship Fraud Probe"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The headline puts a tabloid-style phrase, \"alleged bro marriage\", front and centre. Although \"alleged\" hedges it, the emphasis is on a sensational personal detail over the subpoena facts.",
+      "outlet": "nypost",
+      "quote": "alleged bro marriage"
+     },
+     {
+      "kind": "word choice",
+      "observation": "\"Federal dragnet\" casts the investigation as sweeping and intrusive, a more charged image than the neutral \"subpoenas\" used elsewhere.",
+      "outlet": "nypost",
+      "quote": "federal dragnet"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Frames the story as escalation (\"intensifies\") and as a fight against the government (\"fights subpoena\"). It adds a sourced personal detail, a brain aneurysm claim, attributed to her lawyer, which gives the human side but is still one-sided.",
+      "outlet": "fox",
+      "quote": "citing a brain aneurysm, her lawyer says"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Relies on an unnamed \"report\" with no named source or response from Omar or prosecutors. The NY Post and Fox texts are similarly vague about who reported what.",
+      "outlet": "breitbart",
+      "quote": "according to a report published Saturday"
+     },
+     {
+      "kind": "omission",
+      "observation": "Notes the subpoena was obtained by an outlet but gives no response from Omar or the DOJ, and does not say whether the subpoenaed woman has commented.",
+      "outlet": "nypost",
+      "quote": "revealed in a Nov. 12 subpoena obtained by the [outlet]"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "Breitbart's fraud label and the NY Post's \"alleged bro marriage\" and \"dragnet\" wording show the most loaded framing, while Fox is more neutral with attribution, though its escalation and \"fights\" wording still tilts the story. The differences may reflect the outlets' audiences or tabloid style, and none of the summaries include a response from Omar, so the gap is in tone and emphasis rather than factual contradiction.",
+    "shared_facts": [
+     "Federal prosecutors in Minnesota have issued at least 80 grand jury subpoenas.",
+     "The probe concerns Rep. Ilhan Omar's immigration or citizenship history.",
+     "The subpoena count comes from a report rather than an official announcement.",
+     "A woman tied to Omar, Hindi Omar Mohamed in the Fox text, is connected to the subpoenas."
+    ],
+    "summary": "All three outlets report the same at-least-80-subpoena probe into Ilhan Omar, but Breitbart uses a fraud label, the NY Post leads with a sensational personal detail, and Fox emphasises escalation and attributes a personal claim to a lawyer."
+   },
+   "scale": 10
+  },
   "06d22af99f": {
    "analysed_at": "2026-12-06T17:59:30Z",
    "effort": "high",
@@ -6814,6 +6872,62 @@
    },
    "scale": 10
   },
+  "0c2241bcc6": {
+   "analysed_at": "2026-12-27T16:16:33Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline leads with the deadly blast and the front-runner status. The summary then calls the presidency 'a largely ceremonial role', which downplays what the vote means for the movement and the country.",
+      "outlet": "dailymail",
+      "quote": "a largely ceremonial role"
+     },
+     {
+      "kind": "omission",
+      "observation": "The article text given does not mention Vucic, his party's 14 years in power, or the government being toppled. That background is missing, so the reader gets less context for why the vote matters.",
+      "outlet": "dailymail",
+      "quote": "student-led protest movement's candidate is frontrunner"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The blast is described as an 'arms factory' blast, a more specific detail than NPR's 'factory blasts', which may be a sharper hook for readers.",
+      "outlet": "dailymail",
+      "quote": "deadly arms factory blast"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary frames the vote as important for the student movement, which it says is assuming control over the country's administration. This presents the election as a turning point in the movement's power.",
+      "outlet": "npr",
+      "quote": "is seen as important for Serbia's student movement as it assumes control over the country's administration"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "Vucic is called a 'strongman' and his government is described as 'toppled'. These terms give the background a more dramatic, adversarial tone than a neutral description of his rule would.",
+      "outlet": "npr",
+      "quote": "toppling the government of strongman Aleksandar Vucic"
+     },
+     {
+      "kind": "other",
+      "observation": "NPR's claim that the movement is assuming control of the administration sits uneasily with Daily Mail's description of the presidency as largely ceremonial. The two outlets appear to be describing different levels of power, so the gap may be more about framing than about contradicting facts.",
+      "outlet": "npr",
+      "quote": "assumes control over the country's administration"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The two framings differ mainly in emphasis and background. NPR puts the movement's gains and Vucic's 14-year rule up front, with the loaded term 'strongman', and possibly aims at an audience interested in the democratic story. Daily Mail stresses the blast and the 'largely ceremonial' nature of the office and leaves out the political background, possibly to fit a shorter news-hook format. Neither article quotes sources, so the differences come from wording and selection, and the evidence is limited to two short summaries.",
+    "shared_facts": [
+     "Serbia is holding a presidential election shortly after deadly factory blasts (Daily Mail says an arms factory blast).",
+     "The student-led protest movement has a candidate who is the front-runner.",
+     "The election comes at a time when the student movement is central to Serbia's politics."
+    ]
+   },
+   "scale": 10
+  },
   "0c27865650": {
    "analysed_at": "2026-12-07T22:56:10Z",
    "effort": "high",
@@ -9439,6 +9553,58 @@
    },
    "scale": 10
   },
+  "1132557e88": {
+   "analysed_at": "2026-12-27T16:13:57Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Fox credits the truce to the US president, calling it the \"Trump-brokered Christmas ceasefire\", and stresses the timing with \"an hour after\". This puts the US leader's role at the center of the framing, which the other outlets do not do.",
+      "outlet": "fox",
+      "quote": "Trump-brokered Christmas ceasefire"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox leads with \"deadly ballistic missile attack\" and \"immediately after\", which heightens the sense of an attack as a deliberate betrayal of the truce. Its sourcing rests on a single official, Klitschko.",
+      "outlet": "fox",
+      "quote": "deadly ballistic missile attack"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "ABC pairs the Kyiv strike with a separate Finland airspace probe in the headline, broadening the story to regional tensions. It attributes casualty numbers to Ukrainian authorities, which is a careful sourcing choice.",
+      "outlet": "abc",
+      "quote": "Finland probes suspected Russian airspace breach"
+     },
+     {
+      "kind": "omission",
+      "observation": "Euronews gives the most context: a 48-hour truce, a marked drop in large-scale attacks, and mutual accusations of violations. This balances the account by showing both sides' claims, though it omits casualty figures.",
+      "outlet": "euronews",
+      "quote": "each side had accused the other of violations"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "NPR focuses on infrastructure damage, saying the strike took out \"the water supply in large parts of the city\". It gives no casualty count and no mention of the truce's terms or violation claims.",
+      "outlet": "npr",
+      "quote": "taking out the water supply in large parts of the city"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences mostly come from editorial choices in emphasis and framing rather than conflicting facts. Fox seems the most loaded, through the \"Trump-brokered\" label and \"deadly ballistic\" wording, and possibly reflects an audience-oriented angle, while Euronews gives the most balanced context. The other outlets differ mainly in what they choose to include, such as ABC's Finland item and NPR's water-supply focus.",
+    "shared_facts": [
+     "Russia struck Kyiv with missiles shortly after a Christmas ceasefire or truce ended.",
+     "The strike was deadly, and Ukrainian authorities or officials reported casualties.",
+     "The truce was a Christmas ceasefire that had reduced large-scale attacks for a time.",
+     "Both sides were involved in the truce period, and the strike came as it expired."
+    ],
+    "summary": "All four outlets report a deadly Russian missile strike on Kyiv right after the Christmas truce ended, but Fox foregrounds Trump's role, ABC adds a Finland angle, Euronews gives the most context on violation claims, and NPR stresses the water-supply damage."
+   },
+   "scale": 10
+  },
   "116f17b8c3": {
    "analysed_at": "2026-12-27T08:52:10Z",
    "effort": "high",
@@ -10187,6 +10353,56 @@
    },
    "scale": 10
   },
+  "131136bd43": {
+   "analysed_at": "2026-12-27T16:16:06Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline adds 'War-Torn' to describe Congo, a framing that goes beyond the reported death toll and stresses instability. ABC does not use this descriptor.",
+      "outlet": "breitbart",
+      "quote": "War-Torn Congo’s Runaway Ebola Outbreak"
+     },
+     {
+      "kind": "word choice",
+      "observation": "'Runaway' and 'raced past' suggest an accelerating, out-of-control crisis. ABC's 'surpasses' and 'has claimed' describe the same figure in neutral terms.",
+      "outlet": "breitbart",
+      "quote": "has raced past 7,000 and shows no sign of abatement"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The text stresses that there is 'no sign of abatement', a forward-looking claim that the article does not support with further detail. This adds alarm beyond the reported number.",
+      "outlet": "breitbart",
+      "quote": "shows no sign of abatement"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Breitbart attributes the figure to 'government data showed Saturday', which gives a specific source. ABC gives no attribution in the text provided.",
+      "outlet": "breitbart",
+      "quote": "government data showed Saturday"
+     },
+     {
+      "kind": "word choice",
+      "observation": "ABC uses flat, factual verbs ('surpasses', 'has claimed over 7,000 lives') with no evaluative adjectives, which keeps the tone measured.",
+      "outlet": "abc",
+      "quote": "has claimed over 7,000 lives"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The two texts report the same figure, so the differences lie in tone and framing rather than facts. Breitbart's headline and summary use dramatic and loaded wording ('War-Torn', 'Runaway', 'raced past'), possibly to suit an audience that expects a sharper, more alarmist take on the crisis. ABC's wording is neutral, and the evidence is limited to two short summaries, so the gap is moderate rather than extreme.",
+    "shared_facts": [
+     "The Ebola outbreak in the Democratic Republic of the Congo has caused more than 7,000 deaths.",
+     "Both articles report the death toll as passing 7,000."
+    ],
+    "summary": "Both outlets report the Congo Ebola death toll passing 7,000, but Breitbart uses dramatic, loaded language about a 'war-torn' and 'runaway' outbreak while ABC states the figure neutrally."
+   },
+   "scale": 10
+  },
   "1343d3c8da": {
    "analysed_at": "2026-12-24T03:18:53Z",
    "effort": "high",
@@ -10500,6 +10716,63 @@
      "Funding and timing of the new care service were not fully set out"
     ],
     "summary": "All four outlets report the same Casey interim report and its \"blood boil\" finding, but the Daily Mail frames it around the cost and credibility of the government's plan, while the others focus more on the failings themselves."
+   },
+   "scale": 10
+  },
+  "138c39b2ad": {
+   "analysed_at": "2026-12-27T16:15:10Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Frames the event as an attack on the city and adds background that the group 'struck the city’s international airport in October' with 12 killed and over 300 injured. This puts the Riyadh deaths in a longer pattern of Houthi strikes on the capital.",
+      "outlet": "nyt",
+      "quote": "Two Killed in Houthi Attack on Saudi Capital"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Says the victims were killed by the attack itself, without mentioning that the deaths came from debris of an intercepted missile. The 'Authorities Say' attribution is given without naming who they are.",
+      "outlet": "nyt",
+      "quote": "Houthi Attack on Saudi Capital, Authorities Say"
+     },
+     {
+      "kind": "omission",
+      "observation": "Gives the cause as 'falling shrapnel from an intercepted Houthi missile' and names the victims as women. It also widens the story to civilian deaths in Taiz, which places the Riyadh event within the wider Yemen fighting.",
+      "outlet": "dw",
+      "quote": "killing seven civilians in Taiz"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Puts the Saudi military campaign at the centre of the context: 'the kingdom targets the Iranian-backed rebels’ energy infrastructure and the war escalates.' This presents Saudi strikes as a driver of the escalation, which the other outlets do not do. It also gives no detail on the victims, possibly because the focus is on the strategic picture.",
+      "outlet": "wsj",
+      "quote": "as the kingdom targets the Iranian-backed rebels’ energy infrastructure"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Calls the event a 'missile strike' in the summary and 'Attack' in the headline, which reads as a deliberate hit rather than debris from an interception.",
+      "outlet": "wsj",
+      "quote": "The missile strike comes as"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Attributes the account to 'officials say' and describes the cause neutrally as 'intercepted Houthi missile debris', with the deaths described as 'a consequence of fighting'. This is the most cautious and passive framing of the group.",
+      "outlet": "bbc",
+      "quote": "as a consequence of fighting with the Iran-backed rebel group"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The main differences are in how the cause is described and what context is added. NYT and WSJ headlines use 'Attack' and 'strikes', which is more agentive, while DW and BBC use the more precise 'intercepted missile debris'. WSJ's emphasis on Saudi targeting of Houthi energy infrastructure and NYT's airport background may reflect each outlet's choice of context rather than a clear editorial line, and none of the texts contradicts another.",
+    "shared_facts": [
+     "Two people were killed in Riyadh, Saudi Arabia, by a Houthi missile or its debris.",
+     "The deaths were the first in the Saudi capital linked to the Houthi fighting since October.",
+     "The Houthis are described as Iran-backed or Iran-allied rebels.",
+     "The attack happened amid escalating fighting between Houthis and Saudi-backed or government forces in Yemen."
+    ]
    },
    "scale": 10
   },
@@ -15058,6 +15331,69 @@
      "The reporting frames this as newly declassified or publicly released British assessment of Russian intentions for the coming year."
     ],
     "summary": "All three outlets report the same UK assessment that Russia will likely intensify its war and step up attacks on Europe, but the Daily Mail headline overstates certainty and uses a 'spy chief' label, while ABC stresses that Russia avoids war with NATO and Sky sticks closest to the source wording."
+   },
+   "scale": 10
+  },
+  "1caff36ccc": {
+   "analysed_at": "2026-12-27T16:16:48Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline states the breach as settled fact, while the body rests on intelligence belief. This makes the claim sound more certain than the sourcing supports.",
+      "outlet": "dailymail",
+      "quote": "Russia breaches Poland's airspace"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline frames the story as escalation, stressing growing fears of conflict on Nato territory rather than the crash itself.",
+      "outlet": "dailymail",
+      "quote": "amid growing fears of conflict on Nato territory"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Attribution goes to unnamed Polish intelligence. The summary also adds a specific claim that Ukrainian electronic warfare likely disrupted the drone's flight path, a non-Russian explanation that the ABC text does not mention.",
+      "outlet": "dailymail",
+      "quote": "likely disrupted by the Ukrainian military's electronic warfare, Polish intelligence believes"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary gives a detailed, named location and a vivid account of the strike. The ABC summary is much less specific about where and how the drone landed.",
+      "outlet": "dailymail",
+      "quote": "struck the southeastern border village of Mietkie-Kolonia"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The claim is attributed to a named official, the Polish minister, and hedged with likely. This is more cautious than the Daily Mail headline.",
+      "outlet": "abc",
+      "quote": "was likely Russian, Polish minister says"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary turns to Russian strikes across Ukraine that killed 10 people. This places the drone in a broader war-casualty frame, which is context but not about the Polish incident itself.",
+      "outlet": "abc",
+      "quote": "Russian attacks across Ukraine have killed 10 people"
+     },
+     {
+      "kind": "omission",
+      "observation": "The ABC text does not include the electronic-warfare account of the drone's flight path, so readers get a simpler story of a likely Russian drone.",
+      "outlet": "abc",
+      "quote": "Drone that crashed in southeastern Poland was likely Russian"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The Daily Mail headline presents the Russian breach as established and stresses escalation, while its summary adds a Ukrainian jamming explanation based on unnamed intelligence. ABC hedges with likely and attributes the claim to a named minister, but its summary shifts to casualties in Ukraine. The Daily Mail framing looks more assertive and escalatory, possibly because of tabloid headline conventions or its audience, though these short texts are not enough to be certain.",
+    "shared_facts": [
+     "A drone crashed in southeastern Poland.",
+     "The drone is believed to be Russian.",
+     "The incident has raised concern about Nato territory and the wider war in Ukraine."
+    ],
+    "summary": "Both outlets report a probable Russian drone crash in Poland, but the Daily Mail headline asserts a Russian airspace breach and stresses escalation fears, while ABC attributes the claim to a minister with hedged wording."
    },
    "scale": 10
   },
@@ -19897,6 +20233,110 @@
    },
    "scale": 10
   },
+  "260fda2769": {
+   "analysed_at": "2026-12-27T16:16:12Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames the advice as something that is \"sparking commuter chaos\". The Guardian text has no equivalent language. The phrase emphasises alarm and public disruption more than the advisory itself does.",
+      "outlet": "dailymail",
+      "quote": "sparking commuter chaos"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Mail summary attributes the problem only to train crew availability and does not mention strike action. The Guardian names strike action as a cause, so the Mail gives a narrower account of why services are disrupted.",
+      "outlet": "dailymail",
+      "quote": "more train crew availability issues"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Mail stresses that the problem is long-running (\"which they have been facing for several years\") and centres on two named operators. This gives a story of chronic failure, while the Guardian presents a more specific, event-based account.",
+      "outlet": "dailymail",
+      "quote": "which they have been facing for several years"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The Guardian uses neutral, advisory wording (\"urged to avoid\", \"advised to avoid\") and a regional geographic frame (northern England and into Scotland). It does not use alarm language.",
+      "outlet": "guardian",
+      "quote": "Rail passengers have been advised to avoid travelling on Sunday across northern England"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian gives a wider geographic scope and names both strike action and shortages as the expected causes. This makes its account more complete, though neither text quotes an official or passenger source in the excerpts.",
+      "outlet": "guardian",
+      "quote": "Strike action and train crew shortages expected to cause significant disruption"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both texts report the same advisory with similar facts, so the differences are mostly in tone and scope. The Mail's \"sparking commuter chaos\" headline and its emphasis on years of problems, along with its omission of strikes, probably reflect a tabloid preference for dramatic framing. The Guardian's wording is more neutral, though it is only a short excerpt and the Guardian's own framing is not strongly loaded.",
+    "shared_facts": [
+     "Rail passengers were advised to avoid travelling on Sunday 27 December 2026 because of significant disruption.",
+     "Train crew shortages are a cause of the disruption.",
+     "Northern England is affected, and the Guardian also names routes into Scotland.",
+     "The east coast mainline is a focus of the disruption (named in the Guardian; the Mail names CrossCountry and Northern services)."
+    ],
+    "summary": "Both outlets report the same Sunday rail-disruption advisory caused by crew shortages, but the Daily Mail uses more dramatic language (\"commuter chaos\") and a narrower, long-running framing, while the Guardian gives a more neutral, wider account that includes strike action."
+   },
+   "scale": 10
+  },
+  "263d0ed6bd": {
+   "analysed_at": "2026-12-27T16:14:21Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline leads with the upper bound 'up to 25,000 customers', making the scale the most prominent element. The other outlets put the company's limiting wording first, so this reads as larger in scale.",
+      "outlet": "dailymail",
+      "quote": "data of up to 25,000 customers"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary describes the attacker as 'hacking into its systems', a more active and dramatic verb than the other outlets use for the same event.",
+      "outlet": "dailymail",
+      "quote": "after hacking into its systems"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline adopts the company's minimising language, 'limited information about some customers', which puts Vodafone's own characterisation at the front. Read alone, this framing is more reassuring.",
+      "outlet": "guardian",
+      "quote": "limited information about some customers"
+     },
+     {
+      "kind": "other",
+      "observation": "The Guardian adds wider context the others omit: Vodafone is 'the latest UK company to be hit', and criminals 'stepped up their attacks' over the festive period. This presents the incident as part of a pattern, which may be the outlet's own editorial choice.",
+      "outlet": "guardian",
+      "quote": "Cybercriminals stepped up their attacks on major British businesses through the festive period"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Sky hedges with 'could have compromised' and uses the vaguer 'tens of thousands', which sounds larger and less precise than the 'up to 25,000' or 'fewer than 25,000' used by the other two.",
+      "outlet": "sky",
+      "quote": "could have compromised information about tens of thousands of customers"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis and wording rather than facts. The Daily Mail's headline and 'hacking into' lean toward alarm, the Guardian's headline repeats the company's reassuring phrasing while adding a pattern-of-attacks context, and Sky's vague 'tens of thousands' hedges the figure. These choices may reflect each outlet's house style or the wording of the company's statement, but no outlet shows strongly loaded framing, and the articles are otherwise broadly consistent.",
+    "shared_facts": [
+     "Vodafone suffered a cyber attack shortly before Christmas.",
+     "An unauthorised third party accessed some customers' information.",
+     "The number of affected customers is given as up to or fewer than 25,000 (Sky says 'tens of thousands').",
+     "Vodafone itself disclosed the incident, so the account rests on the company's statement."
+    ],
+    "summary": "All three outlets report the same Vodafone breach affecting up to 25,000 customers, but they differ in emphasis: the Daily Mail stresses scale and an active hack, the Guardian leads with Vodafone's reassuring 'limited information' language and adds context about wider attacks, and Sky uses a vaguer 'tens of thousands' figure."
+   },
+   "scale": 10
+  },
   "2640f6c88a": {
    "analysed_at": "2026-12-09T21:06:47Z",
    "effort": "high",
@@ -20772,6 +21212,64 @@
      "The developments were reported on Tuesday, 1 December 2026."
     ],
     "summary": "All four outlets report the same core story of Eisenkot moving to replace Netanyahu through a coalition deal, but Dailymail's Trump-centred dramatic headline and NYT's inevitability framing differ most from Euronews's neutral, procedural account."
+   },
+   "scale": 10
+  },
+  "28136bd211": {
+   "analysed_at": "2026-12-27T16:13:49Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline and summary use the moral label \"terror chief\" and \"Islamist group\" rather than a neutral title like military commander, which frames the killing in more adversarial terms than the other outlets.",
+      "outlet": "dailymail",
+      "quote": "Funeral held for terror chief targeted in Lebanon airstrike"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The headline states \"Israel kills Hezbollah commander\" as a flat active attribution, while the Guardian attributes the death claim to Hezbollah. The Dailymail text leaves the death confirmation unattributed.",
+      "outlet": "dailymail",
+      "quote": "Israel kills Hezbollah commander"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The Guardian frames the killing as Hezbollah's own announcement (\"the Iran-backed militant group said\") and uses the more neutral term \"militant group\". This is more careful attribution than the Dailymail's flat assertion.",
+      "outlet": "guardian",
+      "quote": "Hezbollah says top commander killed in Israeli strike near Beirut"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The BBC emphasises the strike's political significance by framing it as the most significant Israeli attack on Hezbollah since the new prime minister took office. It gives little detail about the commander's role.",
+      "outlet": "bbc",
+      "quote": "the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The CBC is the only outlet that quotes a Lebanese official, President Joseph Aoun, calling the strikes a \"dangerous escalation\". This adds a government voice and an escalation frame, which the other outlets lack.",
+      "outlet": "cbc",
+      "quote": "a \"dangerous escalation\""
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The CBC stresses proximity to the capital, calling it \"the closest Israeli attack to the Lebanese capital in months\", and reports the wider series of strikes in eastern Lebanon, which the other outlets do not mention.",
+      "outlet": "cbc",
+      "quote": "the closest Israeli attack to the Lebanese capital in months"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The differences look mainly like editorial style and sourcing choices, not factual disagreement. The Dailymail's headline \"terror chief\" is the clearest loaded label, and it is possibly aimed at a readership that expects that framing. The CBC and Guardian rely more on attribution and include a Lebanese government voice or Hezbollah's own claim, while the BBC's emphasis on political significance is more restrained.",
+    "shared_facts": [
+     "An Israeli strike killed Bilal Abu Issa, a senior Hezbollah military figure, in the area south of Beirut or in Mount Lebanon.",
+     "A funeral was held or taking place for the commander.",
+     "The strike is described as a notable Israeli attack on Hezbollah under Israel's new leadership, with Gadi Eisenkot as prime minister (BBC).",
+     "Coverage places the strike on Saturday, with Hezbollah's announcement reported on Sunday (Guardian)."
+    ],
+    "summary": "All four outlets report the same Israeli strike on a senior Hezbollah commander and funeral, but the Dailymail uses the loaded label \"terror chief\", while the CBC adds a Lebanese presidential condemnation and the Guardian attributes the death claim to Hezbollah."
    },
    "scale": 10
   },
@@ -30171,6 +30669,64 @@
    },
    "scale": 10
   },
+  "3af54b5ac6": {
+   "analysed_at": "2026-12-27T16:13:41Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline states the killing as \"murdered\" and frames the suicide attempt as having failed (\"unsuccessfully\"). The hedge \"cops believe\" is placed at the end, so the suspect's guilt is presented more firmly than in the other headlines.",
+      "outlet": "dailymail",
+      "quote": "Man murdered woman and three children inside their Florida home"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary centres on the suspect's 911 call and his words to the dispatcher. This adds a dramatic narrative beat that the other outlets do not lead with.",
+      "outlet": "dailymail",
+      "quote": "told a dispatcher that he had killed his family"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The summary uses \"allegedly\" to qualify the stabbing, which keeps the suspect's responsibility framed as a claim pending legal process.",
+      "outlet": "cbs",
+      "quote": "The suspect allegedly stabbed and killed a woman and three children"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline is a neutral tally of victims (\"3 children, 1 adult killed\"), with no characterisation of the act or the suspect.",
+      "outlet": "cbs",
+      "quote": "3 children, 1 adult killed in Florida stabbing"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The Guardian repeatedly attributes the account to police (\"police said\") and gives the sequence as the man attempting to kill his family and himself before calling 911. The sequence differs from Daily Mail's, which places the 911 call after the killings and suicide attempt.",
+      "outlet": "guardian",
+      "quote": "A man attempted to kill his family and himself on Saturday morning before calling 911, police said."
+     },
+     {
+      "kind": "word choice",
+      "observation": "The text uses the plain description \"Man kills 4\" and \"Florida flat\". It also says the man \"survived what police said were self-inflicted stab wounds\", attributing the injury claim to police. The language is neutral and the attribution is clear.",
+      "outlet": "scmp",
+      "quote": "Man kills 4, including 3 children, in Florida stabbing"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in word choice and emphasis rather than facts. Daily Mail's \"murdered\", its failed-suicide framing and its focus on the 911 call are the most loaded, and possibly reflect a tabloid preference for dramatic detail. CBS's \"allegedly\" is the most cautious, and the Guardian and SCMP attribute claims to police without strong framing.",
+    "shared_facts": [
+     "A man stabbed a woman and three children to death in a Florida home or apartment on a Saturday morning.",
+     "The man then tried to kill himself.",
+     "Two other children were injured.",
+     "Police were the source for the account in every article."
+    ],
+    "summary": "All four outlets report the same Saturday stabbing that killed a woman and three children, but Daily Mail's \"murdered\" and dramatic framing are the most loaded, while CBS and SCMP stay closest to neutral attribution."
+   },
+   "scale": 10
+  },
   "3b1516267b": {
    "analysed_at": "2026-12-21T19:00:16Z",
    "effort": "high",
@@ -32548,6 +33104,63 @@
      "None of the summaries includes a response from Tate or his lawyers."
     ],
     "summary": "All four outlets report the same four new charges against Andrew Tate, but the Daily Mail's headline uses a loaded label and the stronger verb 'abusing', while CBS, NYT and Sky stay closer to neutral legal wording."
+   },
+   "scale": 10
+  },
+  "4013555c6a": {
+   "analysed_at": "2026-12-27T16:16:41Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls Abu Issa a \"terror chief\" and the group an \"Iran-backed Islamist group\", moral and political labels that the Guardian does not use.",
+      "outlet": "dailymail",
+      "quote": "terror chief targeted in Lebanon airstrike"
+     },
+     {
+      "kind": "word choice",
+      "observation": "States the killing as fact in the headline (\"Israel kills Hezbollah commander\") rather than attributing it, which presents the claim as established.",
+      "outlet": "dailymail",
+      "quote": "Israel kills Hezbollah commander"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Attributes the death to Hezbollah (\"Hezbollah says top commander killed\"), keeping the claim tied to its source, and cites the group's statement on Sunday.",
+      "outlet": "guardian",
+      "quote": "the Iran-backed militant group said on Sunday"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Foregrounds the funeral and the 'hideout' detail, giving a more dramatic, narrative framing of the event.",
+      "outlet": "dailymail",
+      "quote": "Funeral held for terror chief"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Places the strike in a wider context of Israel's new leadership and treats it as a first of its kind, which is analytical rather than a personal story.",
+      "outlet": "guardian",
+      "quote": "first such strike on a senior Hezbollah figure under Israel's new leadership"
+     },
+     {
+      "kind": "omission",
+      "observation": "Gives the death as Saturday, while the Guardian reports the announcement as Sunday; the reports do not clearly reconcile the timing, and neither gives Israel's own account of the strike.",
+      "outlet": "dailymail",
+      "quote": "died on Saturday following the strike"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The Daily Mail's headline uses the moral label \"terror chief\" and states Israel's killing as fact, while the Guardian attributes the claim to Hezbollah and uses neutral terms. The difference may reflect the Daily Mail's tabloid, emotive style versus the Guardian's wire-style attribution, but this is a guess. Neither article quotes Israel, so both rely on the same limited sourcing, and the Daily Mail's framing is the stronger of the two.",
+    "shared_facts": [
+     "Bilal Abu Issa, a senior Hezbollah commander (Daily Mail calls him chief of staff, the Guardian military commander), was killed in an Israeli strike south of Beirut.",
+     "The Iran-backed group is the subject of both reports.",
+     "The strike was in the Mount Lebanon or south-of-Beirut area, about 10 miles from the capital (Daily Mail) or near Beirut (Guardian).",
+     "The Guardian's summary calls this the first such strike on a senior Hezbollah figure under Israel's new leadership, and the Daily Mail frames it as a targeted strike on a hideout."
+    ]
    },
    "scale": 10
   },
@@ -35541,6 +36154,56 @@
    },
    "scale": 10
   },
+  "45561a39c8": {
+   "analysed_at": "2026-12-27T16:15:19Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "SCMP characterises Nepal's aviation safety with the evaluative phrase 'woeful track record' and adds a history of 'a spate of deadly light plane and helicopter crashes'. ABC and DW give no such national context, so SCMP frames the event as part of a pattern of failure.",
+      "outlet": "scmp",
+      "quote": "Nepal has a woeful track record on aviation safety"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "SCMP attributes the death toll and the pilot's inclusion to police. ABC and DW state the facts without naming a source, so SCMP's account is more explicitly sourced, though the sourcing is thin.",
+      "outlet": "scmp",
+      "quote": "killing all four people aboard, including the pilot, police said"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "DW gives the purpose of the flight, a helicopter 'carrying equipment for a hydropower project', and a named district. This adds a commercial context that the other two omit.",
+      "outlet": "dw",
+      "quote": "carrying equipment for a hydropower project"
+     },
+     {
+      "kind": "other",
+      "observation": "The location is described differently: SCMP says 'eastern Nepal' and DW says 'northern Dolakha district'. ABC says only 'a mountain in Nepal'. The texts cannot resolve which description is right, and the mismatch may come from different sources or wire copy.",
+      "outlet": "scmp",
+      "quote": "A helicopter crashed in eastern Nepal on Sunday"
+     },
+     {
+      "kind": "omission",
+      "observation": "ABC is the most spare account, with a generic 'on a mountain in Nepal' and no cause, purpose or source. It reports the event with the least added framing.",
+      "outlet": "abc",
+      "quote": "Helicopter crash on a Nepal mountain kills all 4 aboard"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly about what each outlet adds. SCMP's 'woeful track record' and history of crashes is the clearest editorial framing, and it may reflect a regional outlet's wish to place the crash in a wider safety narrative. ABC and DW stick close to the event, with DW adding a neutral commercial detail. The conflicting locations are a factual discrepancy rather than a sign of slant, and the texts are too short to show strong framing from any outlet.",
+    "shared_facts": [
+     "A helicopter crashed in Nepal on 27 December 2026.",
+     "All four people on board died.",
+     "The crash is reported as a single incident with no survivors."
+    ]
+   },
+   "scale": 10
+  },
   "459b19aa2e": {
    "analysed_at": "2026-12-20T06:24:32Z",
    "effort": "high",
@@ -36595,6 +37258,65 @@
      "The information comes from a report, not a team statement."
     ],
     "summary": "Both outlets report that the Knicks are reportedly skipping a White House visit, but the Guardian places it in a Trump-related pattern and names The Athletic, while Breitbart presents it as a team 'Decline' with only a vague report as its source."
+   },
+   "scale": 10
+  },
+  "478f9dff43": {
+   "analysed_at": "2026-12-27T16:14:04Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Calls Vucic a \"strongman,\" a characterization the other outlets do not use. It casts him in a personal-power frame before any detail is given.",
+      "outlet": "npr",
+      "quote": "strongman Aleksandar Vucic"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Says the students \"assume control over the country's administration,\" which stresses the movement's takeover of power more than the other texts do.",
+      "outlet": "npr",
+      "quote": "as it assumes control over the country's administration"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Frames the story as students actively dismantling Vucic's system (\"remove parts of Vucic's power structure\"), a supportive, movement-centred framing, though it stays close to the factual account.",
+      "outlet": "abc",
+      "quote": "students remove parts of Vucic's power structure"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Leads with a horse-race angle (candidate as \"frontrunner\") and adds that the post is \"largely ceremonial.\" This downplays the political stakes that the other outlets stress, and it does not mention Vucic's party boycotting the race.",
+      "outlet": "dailymail",
+      "quote": "largely ceremonial role"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Includes the ruling party's justification for staying out of the race, quoting its \"revolutionary terror\" claim, and pairs it with arrests and corruption investigations. The arrests and investigations are stated without clear attribution, which may be sourced from the government side or may be the outlet's own framing. This is the one text that brings in the party's own voice and the legal context.",
+      "outlet": "euronews",
+      "quote": "revolutionary terror"
+     },
+     {
+      "kind": "omission",
+      "observation": "Says little about the student movement's aims or the candidate. Its focus is on the ruling party's conduct and investigations, so the movement's side gets less space than in the other pieces.",
+      "outlet": "euronews",
+      "quote": "amid a wave of arrests and corruption investigations targeting its members"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis and wording rather than factual disagreement. NPR's \"strongman\" label and the \"assumes control\" phrasing lean most strongly toward the movement's side, and ABC's \"remove\" framing is similar but milder. Euronews adds the ruling party's own justification and the arrest and investigation context, which may reflect a different sourcing mix or an editorial choice, and Dailymail's \"largely ceremonial\" line plays down the stakes. Because the texts are only headlines and summaries, these readings are provisional and the outlets' full sourcing could change them.",
+    "shared_facts": [
+     "Serbia is holding an early presidential election after a deadly arms factory blast.",
+     "The student-led protest movement is central to the vote.",
+     "The student movement toppled the government of Aleksandar Vucic after 14 years of his party's rule.",
+     "The presidency is a largely ceremonial role, and the student movement's candidate is described as the front-runner or as a key test for the movement.",
+     "Vucic's party has stayed out of the presidential race (Euronews)."
+    ],
+    "summary": "All four outlets report the same Serbian presidential election and the student movement's role, with modest differences in tone: NPR uses the loaded label \"strongman\" and ABC uses an active \"remove\" framing, while Dailymail stresses the post's ceremonial nature and Euronews brings in the ruling party's \"revolutionary terror\" claim."
    },
    "scale": 10
   },
@@ -40957,6 +41679,51 @@
      "The lawsuit was filed on a Friday, and the articles were published around 20 to 21 December 2026."
     ],
     "summary": "All four outlets report the same lawsuit, but the Guardian's 'fit of pique' headline frames Trump's motive far more pointedly than the more neutral and attributed BBC, CBC and Fox pieces, which differ mainly in what they include about the Indigenous objection."
+   },
+   "scale": 10
+  },
+  "4f4aadf776": {
+   "analysed_at": "2026-12-27T16:14:34Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline frames the story as \"commuter chaos\", a stronger term than the other outlets use. The summary does not say how severe the disruption will be, so the word \"chaos\" adds drama the other texts do not.",
+      "outlet": "dailymail",
+      "quote": "sparking commuter chaos"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary names CrossCountry and Northern and says the crew problems have lasted for several years, but it does not mention strike action, which the Guardian includes. This is a difference in what is included rather than a clear distortion.",
+      "outlet": "dailymail",
+      "quote": "which they have been facing for several years"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary names strike action alongside crew shortages and points to the east coast mainline. It gives the cause and the route in plain terms and uses no dramatic vocabulary.",
+      "outlet": "guardian",
+      "quote": "Strike action and train crew shortages expected to cause significant disruption"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The warning is attributed to \"Rail authorities\", which makes the advice an official statement. The BBC also quotes the phrase \"extremely busy\" and puts the disruption in the setting of busy services, which is a more measured and attributed framing.",
+      "outlet": "bbc",
+      "quote": "Rail authorities have warned of \"severe disruption\""
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The three texts largely agree on the facts and tone, and the differences are mostly in emphasis and wording. The Daily Mail's \"commuter chaos\" is the most loaded framing, and it leaves out the strike action that the Guardian includes, possibly because of a tabloid preference for dramatic framing. The BBC attributes the warning to rail authorities, which reads as the most measured. No outlet shows strong or opposed framing.",
+    "shared_facts": [
+     "Rail passengers were advised not to travel, or to avoid travel, on Sunday 27 December across northern England and into Scotland.",
+     "The disruption is linked to train crew shortages or availability problems.",
+     "The disruption is expected to be significant or severe on some routes."
+    ],
+    "summary": "All three outlets report the same Sunday rail warning over crew shortages in northern England and Scotland, but the Daily Mail uses the most dramatic language, with \"commuter chaos\", while the Guardian and BBC are more measured and attributed."
    },
    "scale": 10
   },
@@ -47689,6 +48456,64 @@
    },
    "scale": 10
   },
+  "5c87ca68ef": {
+   "analysed_at": "2026-12-27T16:14:54Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "ABC gives only 'several' killed in its headline and summary, while three other outlets report at least 21. The gap is a substantive difference in the reported scale of the disaster, and ABC does not say why it gives a smaller figure.",
+      "outlet": "abc",
+      "quote": "Several killed in stampede"
+     },
+     {
+      "kind": "word choice",
+      "observation": "ABC uses 'stampede', while Euronews, France24 and SCMP use 'crush' or 'crowd crush'. The terms are close, but 'stampede' suggests panicked movement, whereas 'crush' describes crowd pressure at a barrier or entrance.",
+      "outlet": "abc",
+      "quote": "killed in stampede"
+     },
+     {
+      "kind": "omission",
+      "observation": "ABC does not name the stadium, and it omits the injury count (31) given by SCMP.",
+      "outlet": "abc",
+      "quote": "Several people were killed in a stampede in Cameroon's capital"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "France24 opens with a red-dot live marker and a headline that leads with the death toll. This is a live-updates format, which may signal a developing story, but the text itself is neutral.",
+      "outlet": "france24",
+      "quote": "🔴 Cameroon: At least 21 killed in stadium crush"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Euronews gives the most scene detail, saying 'thousands tried to enter the Ngoa-Ekelle military stadium'. This explains the crowd pressure, but it is not clear whether the crowd size is confirmed or estimated.",
+      "outlet": "euronews",
+      "quote": "as thousands tried to enter the Ngoa-Ekelle military stadium"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "SCMP attributes the casualty figures to 'the office of the country's prime minister', which makes the source explicit. It also adds background on the artist, a 27-year-old on a regional tour for a new album. The other outlets do not attribute the toll in the text shown.",
+      "outlet": "scmp",
+      "quote": "the office of the country's prime minister said on Sunday"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The main differences are in the reported death toll and in terminology, not in tone. ABC's 'several' is noticeably vaguer than the 'at least 21' reported by three outlets, possibly because its summary was written from an earlier or incomplete report, though the timestamps do not clearly show that. SCMP's explicit attribution to the prime minister's office is a sourcing strength, not a sign of framing. No outlet uses loaded moral labels or blame, so the framing is close, with ABC's understatement the main outlier.",
+    "shared_facts": [
+     "A crowd crush or stampede happened before a concert by French rapper Tiakola in Cameroon's capital, Yaoundé.",
+     "The concert was due to take place at a stadium in Yaoundé.",
+     "At least 21 people died, according to the Euronews, France24 and SCMP headlines.",
+     "The rapper was scheduled to perform at the venue when the crowd surged."
+    ],
+    "summary": "Three outlets report at least 21 killed in a crush before Tiakola's Yaoundé concert, while ABC reports only 'several', the main difference in an otherwise consistent account."
+   },
+   "scale": 10
+  },
   "5c89ae4af8": {
    "analysed_at": "2026-12-21T08:59:08Z",
    "effort": "high",
@@ -52219,6 +53044,57 @@
    },
    "scale": 10
   },
+  "66a645e318": {
+   "analysed_at": "2026-12-27T16:15:31Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Leads with a knife detail, saying police attended after reports of 'a man armed with a knife', and describes the woman as having 'facial injuries'. This adds graphic, violent detail that the Sky piece does not include, though it is attributed to police reports.",
+      "outlet": "dailymail",
+      "quote": "a man armed with a knife"
+     },
+     {
+      "kind": "other",
+      "observation": "Internal inconsistency in ages: the headline gives the woman's age as 41, while the summary says '47-year-old woman'. This weakens the reliability of the piece and may reflect a late correction or a mix-up in sourcing.",
+      "outlet": "dailymail",
+      "quote": "woman, 41, found dead"
+     },
+     {
+      "kind": "omission",
+      "observation": "The most restrained account: it gives the man's age and the charge and place, but omits the woman's age, the address, the weapon and the injuries. Its headline is generic ('murder of woman'), which makes it the least detailed of the Hartlepool pieces.",
+      "outlet": "sky",
+      "quote": "Man charged with murder of woman on Christmas Day"
+     },
+     {
+      "kind": "other",
+      "observation": "Covers a different incident in Eltham and names both the accused and the victim, with a court appearance date. Because it is not the same story, its framing cannot be fairly compared with the Hartlepool articles. Its 'teen stabbed' wording is the only loaded-sounding label, and it is a plain description of the case.",
+      "outlet": "bbc",
+      "quote": "Man charged with murder of teen stabbed in Eltham"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Names the accused and the victim and gives a court date, while the Hartlepool articles name no one. This may reflect the different stages or release practices of the two cases, not an editorial choice.",
+      "outlet": "bbc",
+      "quote": "Adam Salah is to appear in magistrates' court on Monday"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": false,
+    "score_reason": "The two Hartlepool articles describe the same charge in similar terms. The Dailymail text adds more violent detail (the knife, facial injuries) and contains an age inconsistency, while Sky is the most restrained. The BBC article covers a different case, so its framing says little about bias in the Hartlepool story. Differences are most likely due to the detail each outlet chose to publish, not clear editorial slant, and no outlet shows strong framing.",
+    "shared_facts": [
+     "A 59-year-old man has been charged with murder over a death in Hartlepool on Christmas Day (dailymail and sky).",
+     "The Hartlepool case involves a woman, and the Christmas Day date is common to both of those articles.",
+     "The BBC article concerns a separate case: a teenager stabbed in Eltham, with Adam Salah charged with the murder of Archie Cruxton."
+    ],
+    "summary": "Dailymail and Sky report the same Hartlepool murder charge with differing amounts of detail, with Dailymail adding a knife and injury emphasis and an age inconsistency, while the BBC covers an unrelated Eltham stabbing."
+   },
+   "scale": 10
+  },
   "66bc600871": {
    "analysed_at": "2026-12-20T00:59:56Z",
    "effort": "high",
@@ -52482,6 +53358,64 @@
      "LeBron James is connected to the Nike situation through the Futures Basketball League stake"
     ],
     "summary": "All three outlets report the same termination of Durant's Nike deal over a rival youth league, but Fox emphasizes LeBron and Brown, the Guardian stresses Durant's shock, and CBC highlights his attorney's combative response."
+   },
+   "scale": 10
+  },
+  "6734bf0a30": {
+   "analysed_at": "2026-12-27T16:15:38Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "sourcing",
+      "observation": "Attributes the planned Monday return to her party ('her Awami League party says') and places the prosecutor's warning in the lead, so the return plan is presented as a claim from her side.",
+      "outlet": "guardian",
+      "quote": "Hasina will attempt to enter Bangladesh on Monday, her Awami League party says"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Frames her exile as following a 'mass uprising' in 2024, a characterization that gives context on why she left but is not neutral wording about what happened.",
+      "outlet": "guardian",
+      "quote": "after living in exile in India since fleeing mass uprising in 2024"
+     },
+     {
+      "kind": "omission",
+      "observation": "The headline and summary focus on local unrest and barricades and leave out the prosecutor's arrest warning and the death sentence, so the legal stakes are missing from the framing.",
+      "outlet": "bbc",
+      "quote": "Unrest grows in Bangladesh border town ahead of Sheikh Hasina's planned return"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Describes Awami League activists as the ones erecting barricades, putting the disorder on her supporters while the security response is described as police 'boost[ing]' security.",
+      "outlet": "bbc",
+      "quote": "Awami League activists erect barricades as police boost security"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Adds that Hasina was sentenced to death in absentia for crimes against humanity, a legal fact that gives weight to the arrest warning and is not in the other two summaries.",
+      "outlet": "france24",
+      "quote": "sentenced to death in absentia for crimes against humanity"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses the plain 'ousted prime minister' and 'would be arrested immediately' with the prosecutor as the source, stating the warning without adding interpretation.",
+      "outlet": "france24",
+      "quote": "Bangladesh's chief prosecutor warned on Sunday that ousted prime minister Sheikh Hasina would be arrested immediately"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The three outlets cover the same facts with mostly neutral wording, and the differences come from what each chose to foreground: the Guardian stresses her party's claim and the 2024 uprising, BBC stresses street unrest and omits the legal threat, and France24 includes the death sentence. These choices may reflect different editorial priorities or the wire material each drew on, but no outlet uses strongly loaded labels, so the framing gap is modest.",
+    "shared_facts": [
+     "Sheikh Hasina plans to return to Bangladesh from exile in India on Monday",
+     "Bangladesh's chief prosecutor warned that she would face immediate arrest if she returns",
+     "Hasina is described as ousted or former prime minister",
+     "Awami League activity and security preparations are linked to the planned return"
+    ],
+    "summary": "All three outlets report the same planned return and arrest warning, but they differ in emphasis: the Guardian centers her party's claim and the uprising, BBC centers local unrest, and France24 adds the death sentence for context."
    },
    "scale": 10
   },
@@ -56594,6 +57528,51 @@
      "The disclosure is connected to the family and to his public remarks about it"
     ],
     "summary": "Breitbart frames Timberlake's disclosure as a sexual abuse story set at a church daycare, while NBC reports it more cautiously as abuse he described in an Apple TV docuseries."
+   },
+   "scale": 10
+  },
+  "70efa1abac": {
+   "analysed_at": "2026-12-27T16:15:26Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline and summary use dramatic life-or-death language, which is more emotive than the other outlets' wording about the officers' condition.",
+      "outlet": "dailymail",
+      "quote": "fighting for life"
+     },
+     {
+      "kind": "omission",
+      "observation": "It does not name the police force or say where the crash happened beyond the motorway, and gives no official source for the injury details.",
+      "outlet": "dailymail",
+      "quote": "Two police officers are fighting for their lives after a double motorcycle crash on the M40."
+     },
+     {
+      "kind": "emphasis",
+      "observation": "It describes a clinical status (a serious condition in hospital) and adds a location near Oxford, a neutral, factual framing without dramatic wording.",
+      "outlet": "sky",
+      "quote": "are in a serious condition in hospital"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "It attributes the information to the force, Thames Valley Police, and says the officers were from its motorcycle unit, which anchors the claim to an official source.",
+      "outlet": "bbc",
+      "quote": "Thames Valley Police says two of its motorcycle officers were seriously injured"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis and wording: the Daily Mail's 'fighting for life' is the most emotive phrasing, possibly to draw readers in, while Sky and the BBC use plainer, more clinical wording. The BBC's official attribution to Thames Valley Police is a sourcing difference rather than a bias signal. No outlet shows strong or loaded framing, so the spread is small.",
+    "shared_facts": [
+     "Two police motorcycle officers were injured in a double motorcycle crash on the M40.",
+     "The injuries are described as serious.",
+     "The crash happened on the M40 motorway."
+    ],
+    "summary": "All three outlets report the same facts about two injured police motorcyclists, with the Daily Mail using more emotive life-or-death language and the BBC and Sky using plainer wording."
    },
    "scale": 10
   },
@@ -63921,6 +64900,52 @@
    },
    "scale": 10
   },
+  "805838dac4": {
+   "analysed_at": "2026-12-27T16:16:20Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The Mail's headline leads with the attack and the 'telecoms giant' label, and describes the company as 'hacking into its systems' as settled fact. This makes the story more dramatic and places it as a single corporate incident.",
+      "outlet": "dailymail",
+      "quote": "Vodafone hit by cyber attack days before Christmas"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The Mail gives the customer figure as 'up to 25,000', which stresses the possible maximum. The Guardian says 'fewer than 25,000', which stresses a limit. The two describe the same ceiling with different emphasis.",
+      "outlet": "dailymail",
+      "quote": "data of up to 25,000 customers"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian places Vodafone within a wider trend, saying it is the 'latest UK company to be hit' and that criminals 'stepped up their attacks on major British businesses'. This frames the event as part of a pattern across UK firms.",
+      "outlet": "guardian",
+      "quote": "Cybercriminals stepped up their attacks on major British businesses through the festive period"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The Guardian carries the company's own wording, 'limited information about some customers', in its headline. This reflects the firm's reassuring account, though the text shown does not say whether the Guardian has independent evidence of the scope.",
+      "outlet": "guardian",
+      "quote": "‘limited information about some customers’ accessed"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both outlets report the same confirmed facts, so the differences are about emphasis and wording rather than contradiction. The Mail's headline and 'hacking' phrasing are more dramatic, possibly to suit a mass-market audience, while the Guardian's framing is more measured and places the event within a sector trend. Neither outlet shows strong or loaded framing on the evidence given, and the texts are short, so the comparison is limited.",
+    "shared_facts": [
+     "Vodafone confirmed that an unauthorised third party accessed some customer information.",
+     "The number of affected customers is about 25,000 or fewer.",
+     "The breach came in the days before Christmas, with the Guardian dating it to 22 December.",
+     "The access happened through an attack on Vodafone's customer records or systems."
+    ],
+    "summary": "Both outlets report the same Vodafone breach affecting up to or fewer than 25,000 customers, but the Mail frames it more dramatically as a hack by a telecoms giant while the Guardian uses the company's reassuring 'limited information' line and sets it within a wider trend of UK attacks."
+   },
+   "scale": 10
+  },
   "80e629eae5": {
    "analysed_at": "2026-12-19T22:12:33Z",
    "effort": "high",
@@ -67398,6 +68423,51 @@
    },
    "scale": 10
   },
+  "880c8e78f4": {
+   "analysed_at": "2026-12-27T16:14:14Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline and summary lead with Zelenskyy's warning of a 'massive attack' and the heating outage in about 3,000 apartment buildings. They do not mention deaths or injuries, so the human toll is left out of this framing.",
+      "outlet": "fox",
+      "quote": "warns Russia could launch 'massive attack a few days before New Year's'"
+     },
+     {
+      "kind": "omission",
+      "observation": "This is the only text to give casualty figures (one killed, 13 wounded) and to frame the event around the end of a US-backed Christmas ceasefire. It also notes that two more truces are planned, which adds diplomatic context the other pieces lack.",
+      "outlet": "france24",
+      "quote": "Russian strikes on Kyiv kill 1, wound 13 after Christmas ceasefire ends"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "This text frames the story around the death toll and a week-long tally of weapons, more than 1,750 drones and nearly 1,000 guided aerial bombs. Its focus is the scale of the campaign, and it is dated a day later than the others, so it may reflect a different news moment.",
+      "outlet": "cbs",
+      "quote": "Russian attacks kill 10 in Ukraine"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The piece stays close to Zelenskyy's own wording, using 'massive' in quotation marks and attributing the warning to him. It gives the heating impact and treats the warning as the main news. The tone is neutral and close to the Fox piece.",
+      "outlet": "dw",
+      "quote": "warned that \"massive\" Russian strikes are possible before New Year's Eve"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences mostly come from which facts each outlet puts first: Fox and DW lead with the warning and heating outage, France24 with casualties and the ceasefire, and CBS with the death toll and weapons figures. These choices may reflect different desk priorities or the different publication times. None of the texts uses loaded labels, and each quotes Zelenskyy's warning rather than stating the threat as fact, so no outlet appears to show strong framing.",
+    "shared_facts": [
+     "Zelenskyy warned that Russia could launch a massive strike shortly before New Year's.",
+     "Russian strikes have hit Kyiv and Ukraine in the days around Christmas.",
+     "The reports describe Russian attacks on Ukraine as ongoing, with Zelenskyy as the main source."
+    ],
+    "summary": "All four outlets report Zelenskyy's warning of a massive Russian strike before New Year, but they differ in whether they lead with the warning, the heating outage, casualties or the ceasefire, with no outlet using loaded language."
+   },
+   "scale": 10
+  },
   "880eb4574a": {
    "analysed_at": "2026-12-18T06:41:36Z",
    "effort": "high",
@@ -69328,6 +70398,70 @@
    },
    "scale": 10
   },
+  "8aeef3a183": {
+   "analysed_at": "2026-12-27T16:14:40Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "The headline states as fact that \"Russia breaches Poland's airspace\", while the other outlets attribute the claim to Polish officials. The headline is the most assertive framing in the group.",
+      "outlet": "dailymail",
+      "quote": "Russia breaches Poland's airspace"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The piece adds a Polish intelligence view that the drone's flight path was 'likely disrupted' by Ukrainian electronic warfare. This is a competing explanation that the other outlets leave out, and it complicates the Russian attribution. It is attributed, so it is not a flat assertion.",
+      "outlet": "dailymail",
+      "quote": "after its flight path was 'likely disrupted' by the Ukrainian military's electronic warfare"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The framing of \"growing fears of conflict on Nato territory\" pushes a escalation narrative in the headline.",
+      "outlet": "dailymail",
+      "quote": "amid growing fears of conflict on Nato territory"
+     },
+     {
+      "kind": "omission",
+      "observation": "The summary names the specific village, Mietkie-Kolonia, which the other outlets do not mention. This adds local detail.",
+      "outlet": "dailymail",
+      "quote": "Mietkie-Kolonia"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The claim is attributed to a minister with hedging: 'likely Russian'. This is the most cautious attribution in the headline.",
+      "outlet": "abc",
+      "quote": "was likely Russian, Polish minister says"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The summary turns to Russian attacks across Ukraine that killed 10 people. This is wider context that foregrounds Russian aggression, though it is not directly about the drone.",
+      "outlet": "abc",
+      "quote": "Russian attacks across Ukraine have killed 10 people"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The claim is attributed to the Polish army, and the framing is largely neutral. It includes broader context about incursions from Finland to Romania without adding loaded terms.",
+      "outlet": "scmp",
+      "quote": "the Polish army said"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis and attribution. Dailymail's headline is the most assertive and escalatory, and it also includes a Ukrainian electronic-warfare explanation that the others omit, possibly to add balance or a sensational angle. ABC foregrounds Russian attacks that killed 10 people, and SCMP is the most neutral and attributed, so no outlet shows strong framing.",
+    "shared_facts": [
+     "A drone crashed in southeastern Poland near the Ukrainian border.",
+     "Polish officials or the army say the drone was Russian.",
+     "The incident happened on Saturday, 26 December 2026.",
+     "The reports place the incident within wider tensions on NATO's eastern flank and fears that the war in Ukraine could spread."
+    ],
+    "summary": "All three outlets report a Russian-suspected drone crash in Poland, but Dailymail's flat headline and escalation framing differ from the more attributed reporting by ABC and SCMP."
+   },
+   "scale": 10
+  },
   "8b208c6fcc": {
    "analysed_at": "2026-12-23T10:09:57Z",
    "effort": "high",
@@ -70860,6 +71994,58 @@
      "The explanation is a router-related technical failure, and the FAA is involved in the response."
     ],
     "summary": "All four outlets report the Nov. 13 nationwide ground stop as a router-related failure, but the Guardian's blame on a faulty installation and the NYT's milder 'glitch' framing differ slightly in tone and attribution."
+   },
+   "scale": 10
+  },
+  "8db03262f7": {
+   "analysed_at": "2026-12-27T16:13:13Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Fox calls the operation a \"major strike\" and frames it around Eisenkot's premiership. It does not say whether Abu Issa was killed and does not mention Hezbollah's confirmation, so the reader gets the Israeli account without a counter-confirmation.",
+      "outlet": "fox",
+      "quote": "major strike south of Beirut"
+     },
+     {
+      "kind": "word choice",
+      "observation": "DW's headline states the killing as fact in Israel's voice, with no attribution to the IDF. The body does add Hezbollah's confirmation, but the headline is the most assertive framing in the group.",
+      "outlet": "dw",
+      "quote": "Israel kills Hezbollah chief of staff"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "France 24 quotes the IDF's justification, that Abu Issa was an \"immediate threat\" at a hideout, and labels the group \"Iran-backed\". This gives the Israeli rationale and an Iran link more space than the other texts, though it is still attributed to the military.",
+      "outlet": "france24",
+      "quote": "describing him as an immediate threat"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "CBS attributes the claim explicitly (\"Israel says it targeted\") and describes Hezbollah neutrally as a militant group. It makes the fewest assertive claims of the four, possibly reflecting a more cautious wire-style approach.",
+      "outlet": "cbs",
+      "quote": "Israel says it targeted Hezbollah's chief of staff"
+     },
+     {
+      "kind": "omission",
+      "observation": "Fox's summary omits Hezbollah's confirmation of the death and any attribution beyond the IDF. This is an omission relative to DW and France 24, which both report it.",
+      "outlet": "fox",
+      "quote": "The IDF targeted Hezbollah chief of staff Bilal Abu Issa"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The four texts agree on the core facts and differ mainly in attribution and emphasis. Fox's \"major strike\" framing and omission of Hezbollah's confirmation, and DW's unattributed headline \"Israel kills\", are the most noticeable departures, while CBS is the most hedged. The differences look like ordinary headline and wire-style variation rather than strongly opposed framing, and the reasons are only inferred from the texts.",
+    "shared_facts": [
+     "Israel struck south of Beirut and targeted Hezbollah's chief of staff, Bilal Abu Issa.",
+     "The Israeli military (IDF) said it targeted him.",
+     "Hezbollah confirmed his death, according to the DW and France 24 texts.",
+     "The strike was reported as the first such strike on a senior figure under Prime Minister Gadi Eisenkot, per the Fox and DW texts."
+    ],
+    "summary": "All four outlets report the same Israeli strike on Hezbollah's chief of staff, but they differ in how firmly they state the killing and whether they attribute it, with DW and Fox most assertive and CBS most hedged."
    },
    "scale": 10
   },
@@ -72407,6 +73593,56 @@
      "She announced the decision on Instagram (Guardian)"
     ],
     "summary": "All three outlets report that Lauren Laverne is leaving Desert Island Discs after eight years, but the Daily Mail headline foregrounds her health diagnosis, the Guardian uses her own words, and the BBC gives the plain facts."
+   },
+   "scale": 10
+  },
+  "9097533dda": {
+   "analysed_at": "2026-12-27T16:13:35Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline adds 'War-Torn' and 'Runaway' to the outbreak, which frames it as out of control. ABC and Sky state the death toll with no such adjectives.",
+      "outlet": "breitbart",
+      "quote": "War-Torn Congo's Runaway Ebola Outbreak"
+     },
+     {
+      "kind": "word choice",
+      "observation": "'Raced past' and 'shows no sign of abatement' add urgency and a sense of momentum beyond the plain figure, which the other death-toll reports do not include.",
+      "outlet": "breitbart",
+      "quote": "has raced past 7,000 and shows no sign of abatement"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The headline and summary focus on a nurse surviving an attack on a clinic, not on the death toll. This is a different angle on the outbreak and leaves out the 7,000 figure that the other three lead with.",
+      "outlet": "aljazeera",
+      "quote": "Nurse survives DR Congo clinic attack as Ebola cases soar"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Neutral and factual, stating the toll and attributing nothing beyond the number. It serves as the baseline wording in this group.",
+      "outlet": "abc",
+      "quote": "Congo's Ebola outbreak has claimed over 7,000 lives"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Explicitly attributes the figure to government data in the headline, as the most direct sourcing of the group. Breitbart also cites government data, but later in its text.",
+      "outlet": "sky",
+      "quote": "More than 7,000 dead in DR Congo Ebola outbreak, government data shows"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences look mostly like editorial style and angle rather than dispute over facts. Breitbart's 'War-Torn' and 'Runaway' labels and its 'no sign of abatement' line are the most loaded framing here, and may reflect a more alarmist house style for its audience, though this is a guess. Al Jazeera's shift to the clinic attack is an emphasis choice rather than distortion, and ABC and Sky are close to neutral wire-style reporting.",
+    "shared_facts": [
+     "Congo's (DRC) Ebola outbreak has killed more than 7,000 people",
+     "The toll comes from government data",
+     "The outbreak is ongoing and growing"
+    ]
    },
    "scale": 10
   },
@@ -83293,6 +84529,56 @@
      "The test is presented as a significant development in space-based weapons."
     ],
     "summary": "Fox frames China's space-weapon test through the official's charged term 'brazen' and a surprised tone, while the NYT reports the same test in neutral, attributed language and emphasizes expert warnings and U.S. investment needs."
+   },
+   "scale": 10
+  },
+  "a64622692b": {
+   "analysed_at": "2026-12-27T16:15:54Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 5,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "The headline and summary frame the sighting as a sign of a possible US invasion. The summary says the ship is \"fueling invasion fears\" and the headline says invasion fears \"mount\". The summary does not attribute the invasion idea to any official or analyst, so it reads as the outlet's own interpretation.",
+      "outlet": "fox",
+      "quote": "as invasion fears mount"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Fox stresses military detail, naming the ship and saying it carried \"at least four MH-60 helicopters\". That detail supports the invasion reading and makes the story more alarming.",
+      "outlet": "fox",
+      "quote": "carrying at least four MH-60 helicopters"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The summary says the ship was \"filmed\" but does not say who filmed it or whether any government source commented. The summary gives no official account.",
+      "outlet": "fox",
+      "quote": "was filmed off Cuba near Playa Covarrubias"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "ABC attributes an explanation to the Pentagon, which says the US is conducting \"training events\" in the area. This official account is absent from the Fox summary.",
+      "outlet": "abc",
+      "quote": "The Pentagon said the U.S. is conducting \"training events\" in the area."
+     },
+     {
+      "kind": "omission",
+      "observation": "ABC does not mention invasion fears, the helicopters, or the ship's name. Its summary is neutral and gives the official line. It may underplay the tension the story is about, although the summary is short and the full article may include more.",
+      "outlet": "abc",
+      "quote": "US Navy warship spotted near Cuba"
+     }
+    ],
+    "possible_bias": "notable",
+    "same_event": true,
+    "score_reason": "The two outlets cover the same sighting, but Fox adds an invasion frame and military specifics that its summary does not source to any official, while ABC gives the Pentagon's training explanation. Fox's framing is strongest, with \"fueling invasion fears\" as the main evidence. This may reflect a tabloid-style alarm aimed at readers who expect conflict stories, but the summaries are short, so the full articles could change the picture.",
+    "shared_facts": [
+     "A US Navy warship was spotted or filmed near Cuba around Christmas Eve 2026.",
+     "The reports describe the ship as being in waters near Cuba.",
+     "Both articles were published on 2026-12-26."
+    ]
    },
    "scale": 10
   },
@@ -98646,6 +99932,57 @@
    },
    "scale": 10
   },
+  "c4b15d8e33": {
+   "analysed_at": "2026-12-27T16:16:26Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Fox leads with a forward-looking warning about a possible future attack, framing the story around threat and anticipation. It ties the warning to damage in Kyiv, where strikes left 3,000 apartment buildings without heating.",
+      "outlet": "fox",
+      "quote": "warns Russia could launch 'massive attack a few days before New Year’s'"
+     },
+     {
+      "kind": "omission",
+      "observation": "The Fox summary gives no death toll and no weekly figures for drones or bombs. The casualty and scale details that CBS foregrounds are absent.",
+      "outlet": "fox",
+      "quote": "strikes on Kyiv leave 3,000 apartment buildings without heating"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "CBS leads with the human toll, stating that the attacks killed 10 people. It then gives quantified scale, with more than 1,750 attack drones and nearly 1,000 guided aerial bombs over one week. The framing is retrospective and casualty-focused rather than forward-looking.",
+      "outlet": "cbs",
+      "quote": "Russian attacks kill 10 in Ukraine"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The CBS summary attributes the weapons figures to Zelenskyy's Sunday statement. The 10 deaths are stated without attribution in the summary, so the reader cannot tell whether the toll comes from Ukrainian officials, independent reporting, or the outlet.",
+      "outlet": "cbs",
+      "quote": "Ukrainian President Volodymyr Zelenskyy said Sunday that Russia had launched more than 1,750 attack drones"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The Kyiv heating figure of 3,000 buildings is stated without attribution in the summary. Fox presents Zelenskyy's warning as the main frame, so the damage figure rests on his account too.",
+      "outlet": "fox",
+      "quote": "after strikes on Kyiv leave 3,000 apartment buildings without heating"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": false,
+    "score_reason": "The two outlets differ mainly in emphasis. Fox foregrounds a future threat and infrastructure damage, and CBS foregrounds deaths and weapons totals. Both rely almost entirely on Zelenskyy and neither includes a Russian response, so the gaps may reflect the wire copy or the summaries rather than deliberate slant. Neither piece uses loaded labels or moral language, and the difference in tone is modest. The summaries are short, so these observations are limited.",
+    "shared_facts": [
+     "Volodymyr Zelenskyy is the central source in both pieces, speaking about Russian attacks on Ukraine in late December 2026.",
+     "Russia is presented as carrying out the attacks on Ukrainian territory.",
+     "Both pieces describe a large-scale, ongoing campaign of strikes against Ukraine."
+    ],
+    "summary": "Fox frames the story around Zelenskyy's warning of a coming attack and Kyiv heating damage, while CBS frames it around a death toll and the scale of Russian drone and bomb use, with both drawing on Zelenskyy and neither quoting Russia."
+   },
+   "scale": 10
+  },
   "c4b83e343b": {
    "analysed_at": "2026-12-06T17:58:11Z",
    "effort": "high",
@@ -106439,6 +107776,51 @@
    },
    "scale": 10
   },
+  "d424aec259": {
+   "analysed_at": "2026-12-27T16:16:00Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "word choice",
+      "observation": "Fox states the targeting as fact in its headline and does not attribute it to Israel. CBS attributes the same claim to the Israeli army.",
+      "outlet": "fox",
+      "quote": "Israeli military targets Hezbollah's chief of staff in major strike"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Fox calls the strike \"major\" and adds political context about a \"first strike on a senior figure since Gadi Eisenkot became prime minister.\" That claim is unsourced in the text and CBS does not make it, so Fox gives the event more weight.",
+      "outlet": "fox",
+      "quote": "its first strike on a senior figure since Gadi Eisenkot became prime minister"
+     },
+     {
+      "kind": "other",
+      "observation": "Fox names the official, Bilal Abu Issa, and places the strike \"near Mount Lebanon\", a location detail that differs from CBS's \"south of the Lebanese capital Beirut\" and is not explained.",
+      "outlet": "fox",
+      "quote": "near Mount Lebanon"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "CBS frames the claim as Israel's own statement (\"Israel says\", \"The Israeli army said Saturday\"), which keeps the attribution clear. It describes the target in neutral functional terms, \"head of the militant group Hezbollah's military wing\", and omits the name and the political context.",
+      "outlet": "cbs",
+      "quote": "The Israeli army said Saturday that it targeted"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Neither text quotes anyone, so the difference comes from headline wording, attribution and added context. Fox presents the Israeli claim as established and adds a political framing (\"first strike... since Gadi Eisenkot became prime minister\") that CBS leaves out, possibly to heighten the story for its audience. CBS keeps the claim attributed and stays closer to a wire-style description, so the framing gap is modest rather than strong.",
+    "shared_facts": [
+     "Israel's military carried out or claimed an airstrike targeting Hezbollah's top military figure, described as chief of staff or head of the military wing.",
+     "The strike took place south of Beirut.",
+     "The Israeli army is the source of the targeting claim."
+    ],
+    "summary": "Both outlets report the same Israeli strike on Hezbollah's military chief south of Beirut, but Fox states the claim as fact and adds political context, while CBS attributes it to the Israeli army in neutral terms."
+   },
+   "scale": 10
+  },
   "d471e6fa0b": {
    "analysed_at": "2026-12-21T02:10:23Z",
    "effort": "high",
@@ -111870,6 +113252,52 @@
    },
    "scale": 10
   },
+  "e0e13228c1": {
+   "analysed_at": "2026-12-27T16:15:02Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "NPR characterizes the protests as including \"strong anti-Arab sentiments\" and states as fact that Netanyahu and allies \"sought to portray\" Palestinian citizens as a threat. This attributes motive and frames the protest movement in an interpretive way that the other outlets do not adopt in their summaries.",
+      "outlet": "npr",
+      "quote": "strong anti-Arab sentiments"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "NYT says the protests have \"often targeted the Arab minority and turned violent,\" putting the anti-Arab dimension up front, though with less interpretive language than NPR and without attributing motive to Netanyahu.",
+      "outlet": "nyt",
+      "quote": "often targeted the Arab minority"
+     },
+     {
+      "kind": "omission",
+      "observation": "SCMP focuses on violence (\"some lighting fires and throwing bottles\") and the new prime minister's quoted warnings, including \"plotting murder\". It does not mention the anti-Arab character of the protests that NYT and NPR describe, so its framing centres on public order and the government's response.",
+      "outlet": "scmp",
+      "quote": "some lighting fires and throwing bottles"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "CBS is the most restrained, relying on arrest and injury counts and a factual account of the protest series (\"third consecutive weekly protest\"). It does not characterize the crowd or the protesters' motives, but it is the only one to name Netanyahu as the caller of the protests.",
+      "outlet": "cbs",
+      "quote": "third consecutive weekly protest called by former prime minister Benjamin Netanyahu"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences mostly reflect what each outlet chose to foreground: NPR adds interpretive claims about anti-Arab sentiment and Netanyahu's motives, NYT notes the targeting of the Arab minority, SCMP centres violence and the government's warnings, and CBS sticks to counts and dates. Possibly the NPR and NYT framings reflect a focus on the political and ethnic context, while SCMP's framing may reflect wire or government-sourced copy. NPR shows the strongest framing, though the texts are all short summaries and no outlet makes accusations outright.",
+    "shared_facts": [
+     "Protests against Prime Minister Gadi Eisenkot's government took place in Israel and turned violent.",
+     "Eisenkot warned against incitement, and the protesters are described as right-wing or anti-government supporters.",
+     "Arrests were made, with CBS reporting 100 arrested and 74 injured in Tel Aviv and SCMP reporting several arrests.",
+     "Former prime minister Benjamin Netanyahu is linked to the protests, as CBS says he called them and NPR says he and his allies portrayed Palestinian citizens as a threat."
+    ],
+    "summary": "All four outlets report violent anti-government protests against Eisenkot's government and the warnings against incitement, but NPR and NYT stress anti-Arab targeting, SCMP stresses violence and official warnings, and CBS gives the most neutral, figure-based account."
+   },
+   "scale": 10
+  },
   "e0e339fe24": {
    "analysed_at": "2026-12-05T10:46:57Z",
    "effort": "high",
@@ -114688,6 +116116,58 @@
      "The daughter was about 15 and stayed in the facility while the mother left."
     ],
     "summary": "Both outlets report that Jessica Lancini escaped a Belgian prison by swapping clothes with her daughter, but Fox hedges and attributes the account to police while the NYT states it as fact, with slightly different word choices."
+   },
+   "scale": 10
+  },
+  "e83c0f0d03": {
+   "analysed_at": "2026-12-27T16:13:21Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Frames the sighting around a possible strike, putting the threat of military action at the center of the story. The summary does not include any official explanation for the ship's presence.",
+      "outlet": "nypost",
+      "quote": "amid growing fears of a US military strike"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "Also foregrounds fears of intervention and describes them as intensifying. The wording is slightly more dramatic than the other outlets, and it gives no official explanation.",
+      "outlet": "dailymail",
+      "quote": "fears of American military intervention intensified"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Its summary is the only one to cite an official source, the Pentagon, which describes the activity as ordinary \"training events\". This presents the ship's presence as routine, but it also leaves out the strike-fear context the other outlets stress.",
+      "outlet": "abc",
+      "quote": "The Pentagon said the U.S. is conducting \"training events\" in the area."
+     },
+     {
+      "kind": "word choice",
+      "observation": "Uses a neutral, descriptive frame (\"Tracking\", \"approached\") and gives exact dates. It does not mention strike fears or an official explanation in the summary, so the framing is the most restrained of the four.",
+      "outlet": "aljazeera",
+      "quote": "tracked the USS Hershel 'Woody' Williams as it approached the Cuban coast"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Says the sighting happened \"on Christmas Eve\", while NYPost says \"over Christmas\". This is a small difference in timing wording, and the dates are consistent with Al Jazeera's December 24 and 25.",
+      "outlet": "dailymail",
+      "quote": "on Christmas Eve"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The main difference is whether the story is framed around strike fears or official routine. NYPost and Daily Mail stress possible military action, which may reflect tabloid or news-framing choices aimed at readers who want dramatic angles, while ABC adds a Pentagon explanation and Al Jazeera stays descriptive. The differences are modest, since all four outlets report the same basic facts, and no outlet makes an accusation or uses a moral label.",
+    "shared_facts": [
+     "A US Navy warship, the USS Hershel \"Woody\" Williams, was spotted off the coast of Cuba around Christmas.",
+     "The vessel was about 12 kilometers (roughly seven and a half miles) from the Cuban coast, per the NYPost and Daily Mail figures.",
+     "The sighting took place against a backdrop of tensions over a possible US military action against Cuba.",
+     "The Al Jazeera piece says the ship was tracked on December 24 and 25 as it approached the Cuban coast."
+    ],
+    "summary": "All four outlets report the same sighting of a US warship off Cuba at Christmas, but NYPost and Daily Mail stress fears of a strike, ABC adds the Pentagon's \"training\" explanation, and Al Jazeera gives a neutral tracking account."
    },
    "scale": 10
   },
@@ -120666,6 +122146,57 @@
    },
    "scale": 10
   },
+  "f47ae5bd9c": {
+   "analysed_at": "2026-12-27T16:17:02Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "Fox leads with the timing, \"immediately after Christmas ceasefire ends,\" and its summary says the attack came \"an hour after\" the truce ended. That framing suggests the timing was pointed, though the text does not state intent.",
+      "outlet": "fox",
+      "quote": "immediately after Christmas ceasefire ends"
+     },
+     {
+      "kind": "word choice",
+      "observation": "Fox describes the attack as a \"deadly ballistic missile attack\" and credits the truce to Trump (\"Trump-brokered\"). The Trump attribution is a detail ABC does not include, and it places the story within a US-brokered diplomatic frame.",
+      "outlet": "fox",
+      "quote": "Trump-brokered Christmas ceasefire"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Fox quotes Kyiv Mayor Vitali Klitschko directly, so the account rests on a named official's statement. This sourcing is more specific than ABC's.",
+      "outlet": "fox",
+      "quote": "Kyiv Mayor Vitali Klitschko says"
+     },
+     {
+      "kind": "word choice",
+      "observation": "ABC uses the flatter phrasing \"Russia hits Kyiv after truce ends\" and does not say the strike was immediate or pointed. It states the casualty figures as \"according to Ukrainian authorities,\" which attributes them without adding emphasis.",
+      "outlet": "abc",
+      "quote": "Russia hits Kyiv after truce ends"
+     },
+     {
+      "kind": "omission",
+      "observation": "ABC adds a second story, a Finnish probe of a suspected Russian airspace breach, which Fox does not mention. This broadens ABC's account and places the strike among other border incidents.",
+      "outlet": "abc",
+      "quote": "Finland probes suspected Russian airspace breach"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "Both outlets report the same facts with similar neutral sourcing. Fox's framing is somewhat more dramatic: it stresses timing, calls the attack \"deadly,\" and credits Trump, possibly to suit an audience interested in US diplomacy. ABC is more restrained and adds the Finland item, but neither outlet shows strong loaded language.",
+    "shared_facts": [
+     "Russia launched missile strikes on Kyiv right after a Christmas truce or ceasefire ended.",
+     "The strikes killed at least one person and injured others.",
+     "The reports tie the casualty information to Ukrainian officials."
+    ],
+    "summary": "Both outlets report Russian missile strikes on Kyiv just after a Christmas truce ended, but Fox frames the timing and Trump's role more dramatically, while ABC gives a flatter account that adds a Finland airspace story."
+   },
+   "scale": 10
+  },
   "f48c72a940": {
    "analysed_at": "2026-12-26T13:10:50Z",
    "effort": "high",
@@ -120773,6 +122304,51 @@
      "The deal is linked to Canada's wider trade position, with Trump-era US tariffs and tensions in the background."
     ],
     "summary": "All four outlets report a Canada-India trade deal that cuts tariffs, but NYT and DW stick to the announcement and tariff terms, SCMP stresses China and Trump, and ABC centers a critical ex-adviser quote about Carney's predecessor."
+   },
+   "scale": 10
+  },
+  "f494eb9c10": {
+   "analysed_at": "2026-12-27T16:14:48Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 4,
+    "differences": [
+     {
+      "kind": "emphasis",
+      "observation": "The headline leads with Steve Bannon, a figure from within Trump's own movement, and frames the warning as coming from MAGA ('seen enough wars'). This shifts the story toward intra-right dissent rather than congressional constitutional objections, which the other two outlets foreground.",
+      "outlet": "dailymail",
+      "quote": "Steve Bannon warns Trump that MAGA has 'seen enough wars'"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The summary says a decision 'could come within weeks' and that Washington 'has yet to confirm that an attack is planned.' These hedges add timing and an official-denial angle that the other two summaries do not include.",
+      "outlet": "dailymail",
+      "quote": "Washington has yet to confirm that an attack is planned"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The framing is the most neutral and procedural. It uses 'cautioning' and stresses bipartisan agreement ('Lawmakers from both parties'), presenting the dispute as cross-party rather than partisan.",
+      "outlet": "cbs",
+      "quote": "Lawmakers from both parties are cautioning"
+     },
+     {
+      "kind": "loaded label",
+      "observation": "The summary calls Trump's position a 'threat' and says it 'draws backlash', which is more evaluative than CBS's 'cautioning' or Dailymail's 'ponders'. The explanatory headline ('Why have US lawmakers warned Trump') also casts the story as a critical reaction to Trump's conduct.",
+      "outlet": "aljazeera",
+      "quote": "Trump's threat draws backlash"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences come mostly from editorial choices about which voice leads and how the action is labelled, and the texts are only headlines and summaries, so the analysis is limited. Dailymail's choice to lead with Bannon and the MAGA framing may reflect a focus on the right-wing audience, while Al Jazeera's use of 'threat' and 'backlash' is the most evaluative wording, possibly reflecting a more critical editorial stance. CBS is the most even-handed. No outlet makes a moral accusation, so the gap is modest.",
+    "shared_facts": [
+     "Trump is considering military action against Cuba.",
+     "US lawmakers have warned against a potential military operation there.",
+     "The lawmakers argue that acting without Congress's approval could be unconstitutional.",
+     "Trump has not yet taken a final decision on military action."
+    ]
    },
    "scale": 10
   },
@@ -125727,6 +127303,64 @@
      "All three outlets describe Lutnick as deflecting or disputing blame for the Nvidia chip issue rather than accepting it."
     ],
     "summary": "All three outlets report the same combative Senate testimony by Lutnick on Nvidia chips, but the New York Post frames him most harshly as passing the buck, CBS uses milder scandal language, and the Guardian is most descriptive."
+   },
+   "scale": 10
+  },
+  "fdcc3cf934": {
+   "analysed_at": "2026-12-27T16:13:28Z",
+   "effort": "high",
+   "model": "claude-haiku-5-5",
+   "provider": "anthropic",
+   "result": {
+    "bias_score": 3,
+    "differences": [
+     {
+      "kind": "loaded label",
+      "observation": "Fox uses the vivid verb \"tore through\" and frames the death toll as a headline-grabbing 'killing 14 on Christmas Day', which adds drama beyond what the other outlets use.",
+      "outlet": "fox",
+      "quote": "Fire rips through retirement home, killing 14 on Christmas Day: report"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "Fox states as fact that oxygen cylinders for therapy 'fueled the spread', with no named source or official attribution. The Guardian says the cause is still under investigation, so Fox's causal claim is presented with more certainty than the other texts support.",
+      "outlet": "fox",
+      "quote": "after oxygen cylinders for oxygen therapy fueled the spread"
+     },
+     {
+      "kind": "sourcing",
+      "observation": "The Guardian attributes the death toll to 'a local government official' and the response to the Santa Catarina military fire department, and reports that the blaze is under investigation. This is the most explicitly sourced framing.",
+      "outlet": "guardian",
+      "quote": "a local government official said"
+     },
+     {
+      "kind": "emphasis",
+      "observation": "The Guardian is the only outlet to report the eight injured, giving a fuller picture of casualties.",
+      "outlet": "guardian",
+      "quote": "killed and eight injured"
+     },
+     {
+      "kind": "omission",
+      "observation": "ABC's summary is a single sentence with no sourcing, no injury count, no rescue detail and no cause. It is the thinnest framing, though not slanted.",
+      "outlet": "abc",
+      "quote": "A fire in a retirement home in southern Brazil has killed 14 people"
+     },
+     {
+      "kind": "word choice",
+      "observation": "The BBC uses 'elderly people' in the headline and 'officials say' for the rescue detail. This is a neutral, attributed framing that emphasises the victims' age and the rescue effort rather than the cause.",
+      "outlet": "bbc",
+      "quote": "A number of others were rescued from the facility"
+     }
+    ],
+    "possible_bias": "slight",
+    "same_event": true,
+    "score_reason": "The differences are mostly in emphasis and sourcing rather than tone. Fox shows the strongest framing, with the dramatic verb 'tore through' and an unattributed causal claim about oxygen cylinders that the other outlets do not make, possibly reflecting a wish for a sharper news hook or a wire or social-media source it does not cite. The Guardian and BBC attribute their figures to officials, and ABC is simply brief, so the gap is modest.",
+    "shared_facts": [
+     "A fire at a retirement home in southern Brazil killed at least 14 people.",
+     "The fire happened on Christmas Day (Friday).",
+     "The home is in Santa Catarina state, per the Guardian and BBC; Fox names the town as Porto Belo.",
+     "Some residents were rescued or injured, and the cause is under investigation by local authorities (Guardian)."
+    ],
+    "summary": "All four outlets report the same fatal Christmas Day retirement home fire in southern Brazil that killed at least 14, but Fox adds a dramatic framing and an unsourced cause while the others are more neutral and attributed."
    },
    "scale": 10
   },
