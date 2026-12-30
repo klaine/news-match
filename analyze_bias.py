@@ -8,7 +8,8 @@ Providers (ANALYSIS_PROVIDER, default "opencode"):
   opencode   OpenCode Go, OPENCODE_API_KEY and OPENCODE_MODEL
   anthropic  the Claude API, ANTHROPIC_API_KEY and ANTHROPIC_MODEL; optional ANTHROPIC_EFFORT
              (low, medium, high, xhigh or max; unset leaves the model's default)
-Optional base URL overrides: OPENCODE_BASE_URL, ANTHROPIC_BASE_URL.
+  gemini     the Gemini API, GEMINI_API_KEY and GEMINI_MODEL
+Optional base URL overrides: OPENCODE_BASE_URL, ANTHROPIC_BASE_URL, GEMINI_BASE_URL.
 
 Standard library only. Only rounds without an analysis are sent: the ones in the current
 rounds.json first, then the newest archived. A round's id changes whenever its articles change,
@@ -35,6 +36,7 @@ USER_AGENT = "news-match/1.0"
 # Long enough for the full JSON: a 1024-token limit cut replies off before the score. Claude's
 # thinking counts against it too, and more of it at a higher effort.
 MAX_REPLY_TOKENS = 6000
+GEMINI_MAX_REPLY_TOKENS = 16000  # Gemini's thinking counts too, and is on by default
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
 SCALE = 10  # bias_score runs from 0 to SCALE; each record says so in "scale"
 RETRY_DELAYS = (2, 4, 8, 16)  # seconds, for rate limits and server errors
@@ -52,6 +54,13 @@ PROVIDERS = {
         "base_env": "ANTHROPIC_BASE_URL",
         "key_env": "ANTHROPIC_API_KEY",
         "model_env": "ANTHROPIC_MODEL",
+    },
+    "gemini": {
+        # Google's OpenAI-compatible endpoint, so requests and replies have OpenCode's shape.
+        "base": "https://generativelanguage.googleapis.com/v1beta/openai",
+        "base_env": "GEMINI_BASE_URL",
+        "key_env": "GEMINI_API_KEY",
+        "model_env": "GEMINI_MODEL",
     },
 }
 
@@ -140,6 +149,8 @@ def prompt_for(entry):
 def headers_for(provider, key, session):
     if provider == "anthropic":
         return {"x-api-key": key, "anthropic-version": "2023-06-01"}
+    if provider == "gemini":
+        return {"Authorization": f"Bearer {key}"}
     # OpenCode Go wants a session per conversation; one per run is enough.
     return {"Authorization": f"Bearer {key}", "x-opencode-session": session}
 
@@ -164,7 +175,9 @@ def call(base, headers, path, body=None, method="POST"):
 
 
 def list_models(provider, base, headers):
-    return [m["id"] for m in call(base, headers, "/models", method="GET").get("data", [])]
+    # Gemini lists its models as "models/<id>".
+    return [m["id"].removeprefix("models/")
+            for m in call(base, headers, "/models", method="GET").get("data", [])]
 
 
 def ask(provider, base, headers, model, turns, effort=""):
@@ -180,11 +193,15 @@ def ask(provider, base, headers, model, turns, effort=""):
             body["output_config"] = {"effort": effort}
         reply = call(base, headers, "/messages", body)
         return "".join(b.get("text", "") for b in reply["content"] if b.get("type") == "text")
-    reply = call(base, headers, "/chat/completions", {
-        "model": model, "temperature": 0.2, "max_tokens": MAX_REPLY_TOKENS,
-        "messages": [{"role": "system", "content": SYSTEM}] + messages,
-    })
-    return reply["choices"][0]["message"]["content"]
+    body = {"model": model, "max_tokens": MAX_REPLY_TOKENS,
+            "messages": [{"role": "system", "content": SYSTEM}] + messages}
+    if provider == "gemini":
+        body["max_tokens"] = GEMINI_MAX_REPLY_TOKENS  # no temperature: Google advises the default
+    else:
+        body["temperature"] = 0.2
+    reply = call(base, headers, "/chat/completions", body)
+    # The content is missing or null when the limit ran out before any text, or a filter stopped it.
+    return reply["choices"][0]["message"].get("content") or ""
 
 
 def read_score(raw):
@@ -282,7 +299,7 @@ def main():
         return 1
     cfg = PROVIDERS[provider]
     key = os.environ.get(cfg["key_env"], "").strip()
-    model = os.environ.get(cfg["model_env"], "").strip()
+    model = os.environ.get(cfg["model_env"], "").strip().removeprefix("models/")
     base = os.environ.get(cfg["base_env"], cfg["base"]).rstrip("/")
     effort = os.environ.get("ANTHROPIC_EFFORT", "").strip().lower() if provider == "anthropic" else ""
     if effort and effort not in EFFORTS:
@@ -337,7 +354,7 @@ def main():
             result, problem = check_reply(text)
             if result is None:
                 # Send it back once with what was wrong; most replies that fail are close to valid.
-                turns += [("assistant", text), ("user",
+                turns += [("assistant", text or "(empty reply)"), ("user",
                            f"That reply was not valid in the required shape ({problem}). "
                            "Reply again with only the corrected JSON object.")]
                 text = ask(provider, base, headers, model, turns, effort)

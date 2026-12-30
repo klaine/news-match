@@ -39,10 +39,11 @@ file in the repo root holds that domain for Pages: keep it.
   is skipped when an id in its `supersedes` was analysed (an earlier version of the story is close
   enough); a round on the page is analysed as shown, so a live story that grows is analysed again.
   The provider is the repository variable `ANALYSIS_PROVIDER`: `opencode` (default, OpenCode Go at
-  `https://opencode.ai/zen/go/v1`, secret `OPENCODE_API_KEY`, variable `OPENCODE_MODEL`) or
+  `https://opencode.ai/zen/go/v1`, secret `OPENCODE_API_KEY`, variable `OPENCODE_MODEL`),
   `anthropic` (the Claude API, secret `ANTHROPIC_API_KEY`, variable `ANTHROPIC_MODEL`, optional
   variable `ANTHROPIC_EFFORT`: `low` to `max`, unset keeps the model's default, recorded as
-  `effort` on each analysis). With a key
+  `effort` on each analysis) or `gemini` (the Gemini API through its OpenAI-compatible endpoint,
+  secret `GEMINI_API_KEY`, variable `GEMINI_MODEL`). With a key
   set but no model, the step lists the models that key can use and does nothing. Without the key
   the step does nothing. Each analysis has `bias_score` (an integer 0-10: how far apart the most and least
   loaded framings in the group are; the bands are 0-2, 3-4, 5-6, 7-8, 9-10) and `score_reason`
