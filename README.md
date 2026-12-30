@@ -41,6 +41,6 @@ tell them apart.
 
 A GitHub Action reruns it hourly (when GitHub runs the schedule) and commits `rounds.json` when it changed. Each run
 also adds its groups to a monthly archive in `archive/`, one entry per story. When an AI provider
-key (OpenCode Go or the Claude API) is set as a repository secret, it also asks an AI model about
+key (OpenCode Go, the Claude API or the Gemini API) is set as a repository secret, it also asks an AI model about
 the framing in new groups and stores the answers in `analysis/`. GitHub Pages serves `index.html`
 and `rounds.json` from the repository root.

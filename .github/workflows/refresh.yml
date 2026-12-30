@@ -27,17 +27,19 @@ jobs:
       - name: Fetch and group stories
         run: python3 fetch_news.py
       - name: Analyse framing with AI
-        # Optional. Does nothing unless the OPENCODE_API_KEY secret is set. A failure here must not
+        # Optional. Does nothing unless the chosen provider's API key secret is set. A failure here must not
         # stop the stories from being committed, so the step may fail without failing the job.
         continue-on-error: true
         env:
           LIMIT: ${{ inputs.analysis_limit || 40 }}
-          ANALYSIS_PROVIDER: ${{ vars.ANALYSIS_PROVIDER }}  # "opencode" (default) or "anthropic"
+          ANALYSIS_PROVIDER: ${{ vars.ANALYSIS_PROVIDER }}  # "opencode" (default), "anthropic" or "gemini"
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
           ANTHROPIC_EFFORT: ${{ vars.ANTHROPIC_EFFORT }}  # optional: low, medium, high, xhigh, max
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: python3 analyze_bias.py --limit "$LIMIT"
       - name: Commit rounds, archive and analysis
         run: |
